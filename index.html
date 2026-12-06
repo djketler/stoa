@@ -68,11 +68,11 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 .light-switch button.on,.tongue button.on{color:var(--ink);border-color:var(--hair)}
 .button{display:inline-block;font-weight:500;border:.1rem solid var(--grey);padding:.4rem .6rem;line-height:1.1;cursor:pointer;background:none;color:inherit;font-family:inherit;font-size:inherit}
 
-/* a panel: half the window, from the right, over a light shadow; a click outside closes it */
+/* a panel: the whole window, its paper a little clear, the front page blurred beneath (his ask, 2026-12-06, after the template's Information page) */
 .shade{position:fixed;inset:0;z-index:20;visibility:hidden}
-.panel{position:fixed;top:0;right:0;bottom:0;width:50%;z-index:21;background:var(--paper);box-shadow:0 0 5rem var(--shadow);transition:background .5s;
-  overflow:auto;opacity:0;transform:translateX(3rem);visibility:hidden;transition:opacity .5s ease,transform .5s cubic-bezier(.3,0,.2,1),visibility 0s .5s}
-.panel.open{opacity:1;transform:none;visibility:visible;transition:opacity .5s ease,transform .5s cubic-bezier(.3,0,.2,1)}
+.panel{position:fixed;inset:0;z-index:21;background:color-mix(in srgb,var(--paper) 72%,transparent);-webkit-backdrop-filter:blur(1.4rem);backdrop-filter:blur(1.4rem);
+  overflow:auto;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
+.panel.open{opacity:1;visibility:visible;transition:opacity .4s ease}
 .shade.open{visibility:visible}
 .panel .in{min-height:100%;padding:1rem;display:flex;flex-direction:column}
 .p-head{display:grid;grid-template-columns:9fr 3fr;gap:2rem}
@@ -82,8 +82,7 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 /* photographs in a wide panel, at the live site's place and size (Eikona's server will not be shown in a frame) */
 .panel .show.big{height:auto;aspect-ratio:1600/1067;margin:5.5em 0}
 /* a site shown live: its front page, working, at the size it is made for (a 1440 laptop, a 390 phone) scaled to the panel's width.
-   The panel opens wider for it (his ask, 2026-12-05: larger), and links that leave the front page do nothing. */
-.panel.wide{width:75%}
+   The panel is the whole window (his asks, 2026-12-05 and -06), and links that leave the front page do nothing. */
 .live{position:relative;overflow:hidden;margin:5.5em 0;aspect-ratio:1440/900;background:var(--faint)}
 .live iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;background:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -115,7 +114,6 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
   .foot .tools{justify-content:flex-start;margin-top:.8rem}
   .crown{top:.7rem;right:.7rem}
   .button{font-size:1rem}
-  .panel,.panel.wide{width:100%}
   .live{aspect-ratio:390/844}
   .live iframe{width:390px;height:844px}
   .panel .show{height:auto;aspect-ratio:3/2}
