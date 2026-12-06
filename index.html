@@ -41,16 +41,16 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 .index a{cursor:pointer}
 /* the projects as cards (his ask, 2026-12-05, after a public demo; made as our freeform-01): a picture of each site on a card,
    laid loose and a little turned; on a computer a card can be picked up and moved, and a click that does not move it opens the project */
-.pile{position:relative;margin-top:3.3rem;container-type:inline-size}
+.pile{position:relative;margin-top:3.3rem;container-type:inline-size;isolation:isolate} /* isolate: a card raised by dragging stays above the other card, never above an open page */
 .pile figure{position:absolute;left:0;top:0;margin:0;width:calc(var(--s) * 1%);transform:translate(calc(var(--x) * 1cqw),calc(var(--y) * 1cqw)) rotate(calc(var(--r) * 1deg));
   padding:.45rem .45rem .5rem;border:1px solid var(--grey);border-radius:.7rem;background:var(--paper);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .5s}
 .pile figure.held{cursor:grabbing}
 .pile img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:.35rem;pointer-events:none}
 .pile figcaption{margin-top:.45rem}
 /* each card has the site by day and by night, and shows the one that matches Stoa's own light (his ask, 2026-12-05) */
-.pile .night{display:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pile .day{display:none}:root:not([data-theme="light"]) .pile .night{display:block}}
-:root[data-theme="dark"] .pile .day{display:none}:root[data-theme="dark"] .pile .night{display:block}
+.pile .night,.plates .night{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pile .day,:root:not([data-theme="light"]) .plates .day{display:none}:root:not([data-theme="light"]) .pile .night,:root:not([data-theme="light"]) .plates .night{display:block}}
+:root[data-theme="dark"] .pile .day,:root[data-theme="dark"] .plates .day{display:none}:root[data-theme="dark"] .pile .night,:root[data-theme="dark"] .plates .night{display:block}
 /* Chinese is not set in italics: in 中文 the index and the italic words stand upright */
 :root:lang(zh) .index h1,:root:lang(zh) i{font-style:normal}
 
@@ -91,6 +91,42 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 .panel .spacer{height:2.2em}
 .updated{color:var(--faint);margin-top:5.5em}
 
+/* the details below a live site (his ask, 2026-12-06, after a studio's project pages): a contents list, then the site's pages as numbered plates,
+   one wide with its caption held at the left, three across for the phone, and a run of three with Previous and Next */
+.panel .p-head{position:sticky;top:-1rem;z-index:3;margin:-1rem -1rem 0;padding:1rem;background:color-mix(in srgb,var(--paper) 60%,transparent);-webkit-backdrop-filter:blur(1rem);backdrop-filter:blur(1rem)}
+.contents{margin-top:3.3em}
+.contents ol{list-style:none;margin:0;padding:0}
+.contents a{display:grid;grid-template-columns:5em 1fr;cursor:pointer}
+.contents a:hover{color:var(--grey)}
+.plates .n{color:var(--grey);font-variant-numeric:tabular-nums}
+.plates{margin-top:8em}
+.plates .ground{background:color-mix(in srgb,var(--ink) 7%,transparent);display:flex;align-items:center;justify-content:center}
+.plates .ground img{vertical-align:top;width:100%;height:auto;box-shadow:0 .15rem 1.4rem rgba(0,0,0,.1)}
+.plate{margin:0}
+.plate.wide{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1rem;margin-bottom:8em}
+.plate.wide .cap{grid-column:1/3;align-self:start;position:sticky;top:3.6rem}
+.plate.wide .ground{grid-column:3/11;aspect-ratio:16/11;padding:3.5% 6%}
+.cap .t{margin-top:.25em}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1rem;margin-bottom:8em}
+.trio .cap{display:grid;grid-template-columns:5em 1fr;margin-bottom:.6em}.trio .cap .t{margin:0}
+.trio .ground{aspect-ratio:4/5;padding:6% 0}
+.trio .ground img{width:auto;height:100%}
+.carousel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1rem;row-gap:1rem;margin-bottom:8em}
+.carousel .ground{grid-column:3/11;aspect-ratio:16/11;padding:3.5% 6%;position:relative}
+.carousel .slide{width:100%}.carousel .slide[hidden]{display:none}
+.carousel .prev,.carousel .next{align-self:center;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.carousel .prev{grid-column:1/3;justify-self:start}.carousel .next{grid-column:12/13;justify-self:end}
+.carousel .prev:hover,.carousel .next:hover{color:var(--grey)}
+.carousel .count{grid-column:1/3;grid-row:2}
+.carousel .list{grid-column:3/11;grid-row:2}
+.carousel ol{list-style:none;margin:0 0 .9rem;padding:0}
+.carousel li{display:grid;grid-template-columns:5em 1fr;color:var(--faint);cursor:pointer}
+.carousel li .n{color:inherit}.carousel li.on{color:var(--ink)}.carousel li.on .n{color:var(--grey)}
+.carousel .thumbs{display:flex;gap:.4rem}
+.carousel .thumbs button{width:6.5rem;padding:.3rem;border:0;background:color-mix(in srgb,var(--ink) 7%,transparent);cursor:pointer;opacity:.45;transition:opacity .2s}
+.carousel .thumbs button.on,.carousel .thumbs button:hover{opacity:1}
+.carousel .thumbs img{display:block;width:100%;height:auto}
+
 /* the panel's slideshow: one picture at a time, the halves step back and on; buttons on a phone */
 .ss{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
 .ss .slide{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start}
@@ -119,6 +155,12 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
   .panel .show{height:auto;aspect-ratio:3/2}
   .ss .btn{display:block;}.ss .btn.b-prev{left:10px}.ss .btn.b-next{right:10px}
   .ss.prev,.ss.next{cursor:auto}
+  .contents a,.carousel li,.trio .cap{grid-template-columns:4.5em 1fr}
+  .plates{margin-top:5em}
+  .plate.wide,.carousel{display:block;margin-bottom:5em}
+  .plate.wide .cap{position:static;display:grid;grid-template-columns:4.5em 1fr;margin-bottom:.6em}.plate.wide .cap .t{margin:0}
+  .trio{grid-template-columns:1fr;row-gap:2.5em;margin-bottom:5em}
+  .carousel{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1.2em}.carousel .ground{order:-1;width:100%;margin-bottom:.6em}.carousel .count{margin-left:auto}.carousel .list{width:100%;margin-top:.6em}
 }
 </style>
 </head>
@@ -144,12 +186,14 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
   <div class="in">
     <div class="p-head"><div data-zh="温欣，2026">Xin Wen, 2026</div><a class="x" data-close>[ X ]</a></div>
     <hr>
-    <div class="live" data-live="/xin-wen/index.html#home" data-title="Xin Wen's site, its front page"></div>
+    <div class="live" id="xw-1" data-live="/xin-wen/index.html#home" data-title="Xin Wen's site, its front page"></div>
     <hr>
     <div class="two">
       <div data-zh="温欣，画家<br><i>绘画、展览、书法、教学</i><br>方案：<i>Studio</i><br><i>中英双语</i>">Xin Wen, Painter<br><i>Paintings, Exhibitions, Calligraphy, Education</i><br>Tier: <i>Studio</i><br><i>In English and Chinese</i></div>
       <div data-zh="一位画家的网站，排得像一本画册：一次一幅画，每幅都有自己的展台。她的书法和教学各有专页，中英两种语言。<br><br>在我们的工作室里，她可以在我们设定的选项内调整网站：纸色、光线、页边，以及画作倾斜的方式。">A painter's site, set like a monograph: one painting at a time, each on its own stage. Her calligraphy and her teaching have pages of their own, in both her tongues.<br><br>From our studio she adjusts it within the options we set: the paper, the light, the margins, the way a painting leans.</div>
     </div>
+    <div class="two contents"><div data-zh="目录">Contents</div><ol><li><a data-goto="xw-1"><span class="n">01.1</span><span data-zh="首页，在线">Front page, live</span></a></li><li><a data-goto="xw-2"><span class="n">01.2</span><span data-zh="绘画">Paintings</span></a></li><li><a data-goto="xw-3"><span class="n">01.3</span><span data-zh="书法">Calligraphy</span></a></li><li><a data-goto="xw-4"><span class="n">01.4</span><span data-zh="首页，手机上">Front page, on a phone</span></a></li><li><a data-goto="xw-5"><span class="n">01.5</span><span data-zh="绘画，手机上">Paintings, on a phone</span></a></li><li><a data-goto="xw-6"><span class="n">01.6</span><span data-zh="书法，手机上">Calligraphy, on a phone</span></a></li><li><a data-goto="xw-7"><span class="n">01.7</span><span data-zh="展览">Exhibitions</span></a></li><li><a data-goto="xw-8"><span class="n">01.8</span><span data-zh="教学">Education</span></a></li><li><a data-goto="xw-9"><span class="n">01.9</span><span data-zh="关于">About</span></a></li><li><a data-goto="xw-10"><span class="n">01.10</span><span data-zh="首页，中文">Front page, in Chinese</span></a></li></ol></div>
+    <section class="plates"><figure class="plate wide" id="xw-2"><figcaption class="cap"><div class="n">01.2</div><div class="t" data-zh="绘画">Paintings</div></figcaption><div class="ground"><img class="day" src="img/plates/xw-paintings-day.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Paintings page" loading="lazy"><img class="night" src="img/plates/xw-paintings-night.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Paintings page, by night" loading="lazy"></div></figure><figure class="plate wide" id="xw-3"><figcaption class="cap"><div class="n">01.3</div><div class="t" data-zh="书法">Calligraphy</div></figcaption><div class="ground"><img class="day" src="img/plates/xw-calligraphy-day.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Calligraphy page" loading="lazy"><img class="night" src="img/plates/xw-calligraphy-night.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Calligraphy page, by night" loading="lazy"></div></figure><div class="trio"><figure class="plate" id="xw-4"><figcaption class="cap"><div class="n">01.4</div><div class="t" data-zh="首页，手机上">Front page, on a phone</div></figcaption><div class="ground phone"><img class="day" src="img/plates/xw-phone-home-day.jpg" width="780" height="1688" alt="Xin Wen&#x27;s front page on a phone" loading="lazy"><img class="night" src="img/plates/xw-phone-home-night.jpg" width="780" height="1688" alt="Xin Wen&#x27;s front page on a phone, by night" loading="lazy"></div></figure><figure class="plate" id="xw-5"><figcaption class="cap"><div class="n">01.5</div><div class="t" data-zh="绘画，手机上">Paintings, on a phone</div></figcaption><div class="ground phone"><img class="day" src="img/plates/xw-phone-paintings-day.jpg" width="780" height="1688" alt="Xin Wen&#x27;s Paintings page on a phone" loading="lazy"><img class="night" src="img/plates/xw-phone-paintings-night.jpg" width="780" height="1688" alt="Xin Wen&#x27;s Paintings page on a phone, by night" loading="lazy"></div></figure><figure class="plate" id="xw-6"><figcaption class="cap"><div class="n">01.6</div><div class="t" data-zh="书法，手机上">Calligraphy, on a phone</div></figcaption><div class="ground phone"><img class="day" src="img/plates/xw-phone-calligraphy-day.jpg" width="780" height="1688" alt="Xin Wen&#x27;s Calligraphy page on a phone" loading="lazy"><img class="night" src="img/plates/xw-phone-calligraphy-night.jpg" width="780" height="1688" alt="Xin Wen&#x27;s Calligraphy page on a phone, by night" loading="lazy"></div></figure></div><div class="carousel" data-carousel><button type="button" class="prev" data-zh="上一页">Previous</button><div class="ground"><div class="slide" id="xw-7"><img class="day" src="img/plates/xw-exhibitions-day.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Exhibitions page" loading="lazy"><img class="night" src="img/plates/xw-exhibitions-night.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Exhibitions page, by night" loading="lazy"></div><div class="slide" id="xw-8" hidden><img class="day" src="img/plates/xw-education-day.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Education page" loading="lazy"><img class="night" src="img/plates/xw-education-night.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Education page, by night" loading="lazy"></div><div class="slide" id="xw-9" hidden><img class="day" src="img/plates/xw-about-day.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s About page" loading="lazy"><img class="night" src="img/plates/xw-about-night.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s About page, by night" loading="lazy"></div></div><button type="button" class="next" data-zh="下一页">Next</button><div class="count">1/3</div><div class="list"><ol><li class=on data-i="0"><div class="n">01.7</div><div class="t" data-zh="展览">Exhibitions</div></li><li data-i="1"><div class="n">01.8</div><div class="t" data-zh="教学">Education</div></li><li data-i="2"><div class="n">01.9</div><div class="t" data-zh="关于">About</div></li></ol><div class="thumbs"><button type="button" data-i="0" class=on aria-label="Exhibitions"><img src="img/plates/xw-exhibitions-day.jpg" alt="" loading="lazy"></button><button type="button" data-i="1" aria-label="Education"><img src="img/plates/xw-education-day.jpg" alt="" loading="lazy"></button><button type="button" data-i="2" aria-label="About"><img src="img/plates/xw-about-day.jpg" alt="" loading="lazy"></button></div></div></div><figure class="plate wide" id="xw-10"><figcaption class="cap"><div class="n">01.10</div><div class="t" data-zh="首页，中文">Front page, in Chinese</div></figcaption><div class="ground"><img class="day" src="img/plates/xw-zh-day.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s front page in Chinese" loading="lazy"><img class="night" src="img/plates/xw-zh-night.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s front page in Chinese, by night" loading="lazy"></div></figure></section>
     <div class="spacer"></div>
   </div>
 </aside>
@@ -158,7 +202,7 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
   <div class="in">
     <div class="p-head"><div>Eikona, 2026</div><a class="x" data-close>[ X ]</a></div>
     <hr>
-    <div class="live" data-live="https://eikona-preview.stoapress.workers.dev/" data-title="Eikona's site, its front page"></div>
+    <div class="live" id="ek-1" data-live="https://eikona-preview.stoapress.workers.dev/" data-title="Eikona's site, its front page"></div>
     <div class="show big" data-slides data-speed="0">
       <img src="img/ek-laptop.jpg" width="1600" height="1067" alt="Eikona's Rooms page: a room's name across a dark screen">
       <img src="img/ek-arts.jpg" width="1600" height="1067" alt="Eikona's Arts page: a painting under the search bar">
@@ -169,6 +213,8 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
       <div data-zh="Eikona，艺术之家<br><i>展室、艺术、文本</i><br>方案：<i>House</i><br><i>中英双语</i>">Eikona, an Art House<br><i>Rooms, Arts, Texts</i><br>Tier: <i>House</i><br><i>In English and Chinese</i></div>
       <div data-zh="一座分成多个展室的艺术之家，各门艺术同在一条从花园到城市的旅程上。每个展室跟随本家的一篇文本，一次一部分；文本排成书，并有朗读。<br><br>随手而来的边栏和抽屉，一位与读者同行的向导，一份日历，以及一种给予的方式。">An art house in rooms, the arts on one journey from the Garden to the City. Each room follows one of the house's texts, a part at a time; the texts are set as books and read aloud.<br><br>Rails and drawers that come to the hand, a guide that walks with the reader, a calendar, and a way to give.</div>
     </div>
+    <div class="two contents"><div data-zh="目录">Contents</div><ol><li><a data-goto="ek-1"><span class="n">02.1</span><span data-zh="首页，在线">Front page, live</span></a></li><li><a data-goto="ek-2"><span class="n">02.2</span><span data-zh="展室">Rooms</span></a></li><li><a data-goto="ek-3"><span class="n">02.3</span><span data-zh="花园，一处地方">The Garden, a place</span></a></li><li><a data-goto="ek-4"><span class="n">02.4</span><span data-zh="首页，手机上">Front page, on a phone</span></a></li><li><a data-goto="ek-5"><span class="n">02.5</span><span data-zh="洞穴，手机上">The Cave, on a phone</span></a></li><li><a data-goto="ek-6"><span class="n">02.6</span><span data-zh="巴兰与约萨法特，手机上">Barlaam and Josaphat, on a phone</span></a></li><li><a data-goto="ek-7"><span class="n">02.7</span><span data-zh="艺术">Arts</span></a></li><li><a data-goto="ek-8"><span class="n">02.8</span><span data-zh="一件作品：Ambrosia">A work: Ambrosia</span></a></li><li><a data-goto="ek-9"><span class="n">02.9</span><span data-zh="一篇文本：《宝藏洞》">A text: The Cave of Treasures</span></a></li></ol></div>
+    <section class="plates"><figure class="plate wide" id="ek-2"><figcaption class="cap"><div class="n">02.2</div><div class="t" data-zh="展室">Rooms</div></figcaption><div class="ground"><img class="day" src="img/plates/ek-rooms-day.jpg" width="1600" height="1000" alt="Eikona&#x27;s Rooms page" loading="lazy"><img class="night" src="img/plates/ek-rooms-night.jpg" width="1600" height="1000" alt="Eikona&#x27;s Rooms page, by night" loading="lazy"></div></figure><figure class="plate wide" id="ek-3"><figcaption class="cap"><div class="n">02.3</div><div class="t" data-zh="花园，一处地方">The Garden, a place</div></figcaption><div class="ground"><img class="day" src="img/plates/ek-garden-day.jpg" width="1600" height="1000" alt="Eikona&#x27;s page for the Garden" loading="lazy"><img class="night" src="img/plates/ek-garden-night.jpg" width="1600" height="1000" alt="Eikona&#x27;s page for the Garden, by night" loading="lazy"></div></figure><div class="trio"><figure class="plate" id="ek-4"><figcaption class="cap"><div class="n">02.4</div><div class="t" data-zh="首页，手机上">Front page, on a phone</div></figcaption><div class="ground phone"><img class="day" src="img/plates/ek-phone-home-day.jpg" width="780" height="1688" alt="Eikona&#x27;s front page on a phone" loading="lazy"><img class="night" src="img/plates/ek-phone-home-night.jpg" width="780" height="1688" alt="Eikona&#x27;s front page on a phone, by night" loading="lazy"></div></figure><figure class="plate" id="ek-5"><figcaption class="cap"><div class="n">02.5</div><div class="t" data-zh="洞穴，手机上">The Cave, on a phone</div></figcaption><div class="ground phone"><img class="day" src="img/plates/ek-phone-cave-day.jpg" width="780" height="1688" alt="Eikona&#x27;s page for the Cave on a phone" loading="lazy"><img class="night" src="img/plates/ek-phone-cave-night.jpg" width="780" height="1688" alt="Eikona&#x27;s page for the Cave on a phone, by night" loading="lazy"></div></figure><figure class="plate" id="ek-6"><figcaption class="cap"><div class="n">02.6</div><div class="t" data-zh="巴兰与约萨法特，手机上">Barlaam and Josaphat, on a phone</div></figcaption><div class="ground phone"><img class="day" src="img/plates/ek-phone-josaphat-day.jpg" width="780" height="1688" alt="Eikona&#x27;s page for Barlaam and Josaphat on a phone" loading="lazy"><img class="night" src="img/plates/ek-phone-josaphat-night.jpg" width="780" height="1688" alt="Eikona&#x27;s page for Barlaam and Josaphat on a phone, by night" loading="lazy"></div></figure></div><div class="carousel" data-carousel><button type="button" class="prev" data-zh="上一页">Previous</button><div class="ground"><div class="slide" id="ek-7"><img class="day" src="img/plates/ek-arts-day.jpg" width="1600" height="1000" alt="Eikona&#x27;s Arts page" loading="lazy"><img class="night" src="img/plates/ek-arts-night.jpg" width="1600" height="1000" alt="Eikona&#x27;s Arts page, by night" loading="lazy"></div><div class="slide" id="ek-8" hidden><img class="day" src="img/plates/ek-ambrosia-day.jpg" width="1600" height="1000" alt="Eikona&#x27;s page for Ambrosia, a painting by Xin Wen" loading="lazy"><img class="night" src="img/plates/ek-ambrosia-night.jpg" width="1600" height="1000" alt="Eikona&#x27;s page for Ambrosia, a painting by Xin Wen, by night" loading="lazy"></div><div class="slide" id="ek-9" hidden><img class="day" src="img/plates/ek-cave-day.jpg" width="1600" height="1000" alt="Eikona&#x27;s page for The Cave of Treasures" loading="lazy"><img class="night" src="img/plates/ek-cave-night.jpg" width="1600" height="1000" alt="Eikona&#x27;s page for The Cave of Treasures, by night" loading="lazy"></div></div><button type="button" class="next" data-zh="下一页">Next</button><div class="count">1/3</div><div class="list"><ol><li class=on data-i="0"><div class="n">02.7</div><div class="t" data-zh="艺术">Arts</div></li><li data-i="1"><div class="n">02.8</div><div class="t" data-zh="一件作品：Ambrosia">A work: Ambrosia</div></li><li data-i="2"><div class="n">02.9</div><div class="t" data-zh="一篇文本：《宝藏洞》">A text: The Cave of Treasures</div></li></ol><div class="thumbs"><button type="button" data-i="0" class=on aria-label="Arts"><img src="img/plates/ek-arts-day.jpg" alt="" loading="lazy"></button><button type="button" data-i="1" aria-label="A work: Ambrosia"><img src="img/plates/ek-ambrosia-day.jpg" alt="" loading="lazy"></button><button type="button" data-i="2" aria-label="A text: The Cave of Treasures"><img src="img/plates/ek-cave-day.jpg" alt="" loading="lazy"></button></div></div></div></section>
     <div class="spacer"></div>
   </div>
 </aside>
@@ -272,7 +318,8 @@ document.querySelectorAll('[data-close]').forEach(x => x.addEventListener('click
 addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
 /* live sites: the frame loads when its panel first opens, is scaled to fit, and keeps to the front page.
-   Eikona is served live only on this Mac (through Stoa's server at eikona.localhost); elsewhere its photographs stand in. */
+   Eikona comes through its preview relay online (eikona-preview.stoapress.workers.dev, ~/Code/stoa/relay), here and on the shared link alike.
+   A frame marked data-local-only shows only on this Mac; elsewhere the photographs after it stand in. */
 const HERE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 document.querySelectorAll('[data-live]').forEach(box => {
   const photos = box.nextElementSibling && box.nextElementSibling.matches('.show') ? box.nextElementSibling : null;
@@ -293,6 +340,21 @@ document.querySelectorAll('[data-live]').forEach(box => {
     new ResizeObserver(() => fit(f)).observe(box);
   };
   document.querySelectorAll(`[data-open="${panel.id}"]`).forEach(a => a.addEventListener('click', load));
+});
+
+/* the details: a contents line glides its panel to the plate; a run of plates turns with Previous, Next, its list or its thumbnails */
+document.querySelectorAll('[data-goto]').forEach(a => a.addEventListener('click', () => {
+  const t = document.getElementById(a.dataset.goto), panel = a.closest('.panel'); if (!t || !panel) return;
+  if (t.matches('.slide')) { const c = t.closest('[data-carousel]'); c.show([...c.querySelectorAll('.slide')].indexOf(t)); }
+  const at = (t.matches('.slide') ? t.closest('[data-carousel]') : t);
+  panel.scrollTo({ top: at.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - 64, behavior: 'smooth' });
+}));
+document.querySelectorAll('[data-carousel]').forEach(c => {
+  const slides = [...c.querySelectorAll('.slide')], lis = [...c.querySelectorAll('li')], th = [...c.querySelectorAll('.thumbs button')], n = slides.length; let i = 0;
+  c.show = k => { i = (k + n) % n; slides.forEach((x, j) => x.hidden = j !== i); [...lis, ...th].forEach(x => x.classList.toggle('on', +x.dataset.i === i)); c.querySelector('.count').textContent = (i + 1) + '/' + n; };
+  c.querySelector('.prev').addEventListener('click', () => c.show(i - 1));
+  c.querySelector('.next').addEventListener('click', () => c.show(i + 1));
+  [...lis, ...th].forEach(x => x.addEventListener('click', () => c.show(+x.dataset.i)));
 });
 
 /* slideshows: [data-slides] holds the pictures; data-speed is the slide in seconds (0 = a cut) */
