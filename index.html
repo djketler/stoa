@@ -100,6 +100,10 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 .contents a:hover{color:var(--grey)}
 .plates .n{color:var(--grey);font-variant-numeric:tabular-nums}
 .plates{margin-top:8em}
+/* the divider under a live site keeps the same distance as the one above it */
+.panel .live + hr{margin-top:.5rem}
+/* the live site: the wide plates' place (columns 3 to 10) and never taller than the window, so the page scrolls beside it (his ask, 2026-12-06) */
+.panel .live{width:min(calc((100% - 11rem) / 12 * 8 + 7rem),calc((100vh - 10rem) * 1.6));margin-left:calc((100% - 11rem) / 12 * 2 + 2rem)}
 .plates .ground{background:color-mix(in srgb,var(--ink) 7%,transparent);display:flex;align-items:center;justify-content:center}
 .plates .ground img{vertical-align:top;width:100%;height:auto;box-shadow:0 .15rem 1.4rem rgba(0,0,0,.1)}
 .plate{margin:0}
@@ -151,6 +155,7 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
   .crown{top:.7rem;right:.7rem}
   .button{font-size:1rem}
   .live{aspect-ratio:390/844}
+  .panel .live{width:min(75%,calc((100svh - 14rem) * 390 / 844));margin-left:auto;margin-right:auto}
   .live iframe{width:390px;height:844px}
   .panel .show{height:auto;aspect-ratio:3/2}
   .ss .btn{display:block;}.ss .btn.b-prev{left:10px}.ss .btn.b-next{right:10px}
