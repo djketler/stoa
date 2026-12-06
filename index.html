@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Stoa · A Modern Press</title>
+<link rel="preload" href="fonts/geist/GeistSerif-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Adobe Kis Display (Robert Slimbach, Adobe Originals), italic and upright, from Adobe Fonts: the index (his ask, 2026-12-05: "Try Adobe Kis for this") -->
+<link rel="stylesheet" href="https://use.typekit.net/zja8zoy.css">
+<style>
+/* Stoa's own front page, set on template graphic-03 as Daniel asked (2026-12-05), in Geist Serif from Vercel. It has no italic of its own: the italics are the browser slanting the upright.
+   An index set as a colophon in large italics on grainy paper; each line opens a panel from the right.
+   Type: Geist Serif and Geist Mono (SIL Open Font License, fonts/geist/OFL.txt). Pictures: our own photographs of the sites we built.
+   Day and night, and English and Chinese, switch as on Xin Wen's site (his ask, 2026-12-05): the same icons, the same words, kept on the device.
+   The words, and their Chinese, are a draft for Daniel's reading. */
+@font-face{font-family:"Geist Serif";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist/GeistSerif-Variable.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist/GeistMono-Variable.woff2) format("woff2")}
+:root{--ink:rgba(0,0,0,.75);--grey:rgba(0,0,0,.4);--faint:rgba(0,0,0,.25);--rule:rgba(0,0,0,.6);--hair:rgba(0,0,0,.18);--paper:#fbf8f6;--shadow:rgba(0,0,0,.25);--grain:.08;--blend:multiply;color-scheme:light;
+  --serif:"Geist Serif","Songti SC","Noto Serif SC",Georgia,serif;--kis:"adobe-kis-display","Geist Serif","Songti SC","Noto Serif SC",Georgia,serif;--mono:"Geist Mono","PingFang SC","Hiragino Sans GB","Noto Sans SC",ui-monospace,Menlo,monospace}
+/* night: the light follows the computer unless the reader chooses Day or Night (Xin Wen's night paper and ink) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:hsl(48 25% 92% / .82);--grey:hsl(48 25% 92% / .4);--faint:hsl(48 25% 92% / .25);--rule:hsl(48 25% 92% / .5);--hair:hsl(48 25% 92% / .18);--paper:hsl(60 4% 6%);--shadow:rgba(0,0,0,.6);--grain:.05;--blend:screen;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:hsl(48 25% 92% / .82);--grey:hsl(48 25% 92% / .4);--faint:hsl(48 25% 92% / .25);--rule:hsl(48 25% 92% / .5);--hair:hsl(48 25% 92% / .18);--paper:hsl(60 4% 6%);--shadow:rgba(0,0,0,.6);--grain:.05;--blend:screen;color-scheme:dark}
+/* 1rem is 0.9% of the width on a computer, a fixed 11.2px on a phone */
+html{font-size:.9vw}
+@media (max-width:767px){html{font-size:11.2px}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:450 .85rem/1.1 var(--mono);-webkit-font-smoothing:antialiased;min-height:100vh;transition:background .5s,color .5s}
+/* the paper's grain: a fine noise laid over everything, drawn here, no file */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:var(--grain);mix-blend-mode:var(--blend);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+a:active{opacity:.7}
+img{display:block;max-width:100%;height:auto}
+h1,h2,p,figure,ul{margin:0;font:inherit}
+hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
+
+/* the index: our name, large; under it the projects, set as a book's contents (a number, the title, its tier and year), in columns (his ask, 2026-12-05) */
+.index{padding:1rem 1rem 6rem}
+.index h1{font:italic 400 6rem/1.05 var(--kis);letter-spacing:-.01em}
+.index a{cursor:pointer}
+/* the projects as cards (his ask, 2026-12-05, after a public demo; made as our freeform-01): a picture of each site on a card,
+   laid loose and a little turned; on a computer a card can be picked up and moved, and a click that does not move it opens the project */
+.pile{position:relative;margin-top:3.3rem;container-type:inline-size}
+.pile figure{position:absolute;left:0;top:0;margin:0;width:calc(var(--s) * 1%);transform:translate(calc(var(--x) * 1cqw),calc(var(--y) * 1cqw)) rotate(calc(var(--r) * 1deg));
+  padding:.45rem .45rem .5rem;border:1px solid var(--grey);border-radius:.7rem;background:var(--paper);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .5s}
+.pile figure.held{cursor:grabbing}
+.pile img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:.35rem;pointer-events:none}
+.pile figcaption{margin-top:.45rem}
+/* each card has the site by day and by night, and shows the one that matches Stoa's own light (his ask, 2026-12-05) */
+.pile .night{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pile .day{display:none}:root:not([data-theme="light"]) .pile .night{display:block}}
+:root[data-theme="dark"] .pile .day{display:none}:root[data-theme="dark"] .pile .night{display:block}
+/* Chinese is not set in italics: in 中文 the index and the italic words stand upright */
+:root:lang(zh) .index h1,:root:lang(zh) i{font-style:normal}
+
+/* the foot, pinned: two framed buttons and two lines */
+.foot{position:fixed;left:0;right:0;bottom:0;padding:1rem;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1rem;align-items:start;z-index:5}
+.foot .btns{grid-column:span 3;display:flex;gap:.45rem}
+.foot .txt{grid-column:span 6}
+/* Xin Wen's two switches: the light (Night, Day, Same as the computer) and the tongue (EN, 中文) */
+.foot .tools{grid-column:span 3;display:flex;justify-content:flex-end;gap:.9rem;align-items:center}
+.light-switch,.tongue{display:flex;gap:2px;align-items:center}
+.light-switch button,.tongue button{display:flex;align-items:center;justify-content:center;height:24px;padding:0;border:1px solid transparent;background:none;color:var(--grey);cursor:pointer;font:inherit;line-height:1;transition:color .2s,border-color .2s}
+.light-switch button{width:26px}.tongue button{padding:0 7px}
+.light-switch button:hover,.tongue button:hover{color:var(--ink)}
+.light-switch button.on,.tongue button.on{color:var(--ink);border-color:var(--hair)}
+.button{display:inline-block;font-weight:500;border:.1rem solid var(--grey);padding:.4rem .6rem;line-height:1.1;cursor:pointer;background:none;color:inherit;font-family:inherit;font-size:inherit}
+
+/* a panel: half the window, from the right, over a light shadow; a click outside closes it */
+.shade{position:fixed;inset:0;z-index:20;visibility:hidden}
+.panel{position:fixed;top:0;right:0;bottom:0;width:50%;z-index:21;background:var(--paper);box-shadow:0 0 5rem var(--shadow);transition:background .5s;
+  overflow:auto;opacity:0;transform:translateX(3rem);visibility:hidden;transition:opacity .5s ease,transform .5s cubic-bezier(.3,0,.2,1),visibility 0s .5s}
+.panel.open{opacity:1;transform:none;visibility:visible;transition:opacity .5s ease,transform .5s cubic-bezier(.3,0,.2,1)}
+.shade.open{visibility:visible}
+.panel .in{min-height:100%;padding:1rem;display:flex;flex-direction:column}
+.p-head{display:grid;grid-template-columns:9fr 3fr;gap:2rem}
+.p-head .x{text-align:right;cursor:pointer}
+.panel h2{font:400 2rem/1.1 var(--serif);letter-spacing:-.014em;text-align:center;margin:5.5em 0 3.3em}
+.panel .show{height:25rem;margin-bottom:5.5em}
+/* photographs in a wide panel, at the live site's place and size (Eikona's server will not be shown in a frame) */
+.panel .show.big{height:auto;aspect-ratio:1600/1067;margin:5.5em 0}
+/* a site shown live: its front page, working, at the size it is made for (a 1440 laptop, a 390 phone) scaled to the panel's width.
+   The panel opens wider for it (his ask, 2026-12-05: larger), and links that leave the front page do nothing. */
+.panel.wide{width:75%}
+.live{position:relative;overflow:hidden;margin:5.5em 0;aspect-ratio:1440/900;background:var(--faint)}
+.live iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.two.tight{gap:.5rem}
+.panel section{margin-top:3.3em}
+.panel .spacer{height:2.2em}
+.updated{color:var(--faint);margin-top:5.5em}
+
+/* the panel's slideshow: one picture at a time, the halves step back and on; buttons on a phone */
+.ss{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
+.ss .slide{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start}
+.ss .slide img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.ss .slide[hidden]{display:none}
+.ss.prev{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M19 9l-7 7 7 7' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath d='M19 9l-7 7 7 7' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") 16 16,w-resize}
+.ss.next{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M13 9l7 7-7 7' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath d='M13 9l7 7-7 7' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") 16 16,e-resize}
+.ss .btn{display:none;position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;border:0;padding:0;border-radius:50%;background:rgba(87,87,87,.35);cursor:pointer;z-index:2}
+.ss .btn::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border:solid rgba(255,255,255,.9);border-width:0 0 1.5px 1.5px}
+.ss .btn.b-prev{left:15px}.ss .btn.b-prev::before{transform:translate(-30%,-50%) rotate(45deg)}
+.ss .btn.b-next{right:15px}.ss .btn.b-next::before{transform:translate(-70%,-50%) rotate(-135deg)}
+
+@media (max-width:767px){
+  body{font-size:1rem}
+  .index{padding:.7rem .7rem 9rem}
+  .index h1{font-size:4rem}
+  .pile{margin-top:2.2rem;height:auto!important;display:flex;flex-direction:column;gap:1.4rem}
+  .pile figure{position:relative;width:100%;transform:rotate(calc(var(--r) * .5deg));cursor:pointer}
+  .foot{padding:.7rem;display:block}
+  .foot .btns{margin-bottom:.8rem}
+  .foot .tools{justify-content:flex-start;margin-top:.8rem}
+  .button{font-size:1rem}
+  .panel,.panel.wide{width:100%}
+  .live{aspect-ratio:390/844}
+  .live iframe{width:390px;height:844px}
+  .panel .show{height:auto;aspect-ratio:3/2}
+  .ss .btn{display:block;}.ss .btn.b-prev{left:10px}.ss .btn.b-next{right:10px}
+  .ss.prev,.ss.next{cursor:auto}
+}
+</style>
+</head>
+<body>
+<header class="index">
+  <h1><a data-open="about">Stoa</a></h1>
+  <div class="pile" data-pile>
+    <figure data-open="xin-wen" style="--x:4;--y:0;--s:34;--r:-2;z-index:2"><img class="day" src="img/xw-day.jpg" width="1600" height="1066" alt="Xin Wen's front page by day"><img class="night" src="img/xw-night.jpg" width="1600" height="1066" alt="Xin Wen's front page by night"><figcaption data-zh="01—温欣，画家">01—Xin Wen, Painter</figcaption></figure>
+    <figure data-open="eikona" style="--x:30;--y:3.2;--s:34;--r:2;z-index:3"><img class="day" src="img/ek-day.jpg" width="1600" height="1066" alt="Eikona's front page by day"><img class="night" src="img/ek-night.jpg" width="1600" height="1066" alt="Eikona's front page by night"><figcaption data-zh="02—Eikona，艺术之家">02—Eikona, an Art House</figcaption></figure>
+  </div>
+</header>
+
+<footer class="foot">
+  <div class="btns"><a class="button" data-open="about" data-zh="关于">About</a><a class="button" href="https://studio.stoapress.workers.dev/sign-in" data-zh="登录">Sign in</a></div>
+  <div class="txt" data-zh="Stoa，一家现代出版社<br>网站，日后还有书。">Stoa, a modern press<br>Websites, and in time, books.</div>
+  <div class="tools"><div class="light-switch" role="radiogroup" aria-label="Light"><button type="button" data-theme-set="dark" role="radio" aria-checked="false" aria-label="Night" title="Night"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M13.2 10.4A5.6 5.6 0 0 1 5.6 2.8a5.6 5.6 0 1 0 7.6 7.6z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></button><button type="button" data-theme-set="light" role="radio" aria-checked="false" aria-label="Day" title="Day"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8H3M13 8h1.8M3.2 3.2l1.3 1.3M11.5 11.5l1.3 1.3M3.2 12.8l1.3-1.3M11.5 4.5l1.3-1.3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" data-theme-set="system" role="radio" aria-checked="true" aria-label="Same as the computer" title="Same as the computer" class="on"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.8" y="2.6" width="12.4" height="8.4" rx=".6" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5.6 14h4.8M8 11v3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button></div><div class="tongue"><button type="button" class="en on">EN</button><button type="button" class="zh">中文</button></div></div>
+</footer>
+
+<div class="shade" data-close></div>
+
+<aside class="panel wide" id="xin-wen" aria-hidden="true">
+  <div class="in">
+    <div class="p-head"><div data-zh="温欣，2026">Xin Wen, 2026</div><a class="x" data-close>[ X ]</a></div>
+    <hr>
+    <div class="live" data-live="/xin-wen/index.html#home" data-title="Xin Wen's site, its front page"></div>
+    <hr>
+    <div class="two">
+      <div data-zh="温欣，画家<br><i>绘画、展览、书法、教学</i><br>方案：<i>Studio</i><br><i>中英双语</i>">Xin Wen, Painter<br><i>Paintings, Exhibitions, Calligraphy, Education</i><br>Tier: <i>Studio</i><br><i>In English and Chinese</i></div>
+      <div data-zh="一位画家的网站，排得像一本画册：一次一幅画，每幅都有自己的展台。她的书法和教学各有专页，中英两种语言。<br><br>在我们的工作室里，她可以在我们设定的选项内调整网站：纸色、光线、页边，以及画作倾斜的方式。">A painter's site, set like a monograph: one painting at a time, each on its own stage. Her calligraphy and her teaching have pages of their own, in both her tongues.<br><br>From our studio she adjusts it within the options we set: the paper, the light, the margins, the way a painting leans.</div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+</aside>
+
+<aside class="panel wide" id="eikona" aria-hidden="true">
+  <div class="in">
+    <div class="p-head"><div>Eikona, 2026</div><a class="x" data-close>[ X ]</a></div>
+    <hr>
+    <div class="live" data-live="http://eikona.localhost:8787/" data-local-only data-title="Eikona's site, its front page"></div>
+    <div class="show big" data-slides data-speed="0">
+      <img src="img/ek-laptop.jpg" width="1600" height="1067" alt="Eikona's Rooms page: a room's name across a dark screen">
+      <img src="img/ek-arts.jpg" width="1600" height="1067" alt="Eikona's Arts page: a painting under the search bar">
+      <img src="img/ek-texts.jpg" width="1600" height="1067" alt="Eikona's front page with its Arts drawer open">
+    </div>
+    <hr>
+    <div class="two">
+      <div data-zh="Eikona，艺术之家<br><i>展室、艺术、文本</i><br>方案：<i>House</i><br><i>中英双语</i>">Eikona, an Art House<br><i>Rooms, Arts, Texts</i><br>Tier: <i>House</i><br><i>In English and Chinese</i></div>
+      <div data-zh="一座分成多个展室的艺术之家，各门艺术同在一条从花园到城市的旅程上。每个展室跟随本家的一篇文本，一次一部分；文本排成书，并有朗读。<br><br>随手而来的边栏和抽屉，一位与读者同行的向导，一份日历，以及一种给予的方式。">An art house in rooms, the arts on one journey from the Garden to the City. Each room follows one of the house's texts, a part at a time; the texts are set as books and read aloud.<br><br>Rails and drawers that come to the hand, a guide that walks with the reader, a calendar, and a way to give.</div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+</aside>
+
+<aside class="panel" id="about" aria-hidden="true">
+  <div class="in">
+    <div class="p-head"><div data-zh="关于">About</div><a class="x" data-close>[ X ]</a></div>
+    <div class="spacer"></div>
+    <hr>
+    <div class="two">
+      <div data-zh="© <span data-year>2026</span><br>Stoa<br>一家现代出版社<br>温哥华">© <span data-year>2026</span><br>Stoa<br>A Modern Press<br>Vancouver</div>
+      <div data-zh="Stoa 是一家出版社。我们做网站，就像出版社印制传单、海报和书籍：小小的形式，用心排印，走出去，在它们所为的人中间做工。<br>我们的图书馆与出版社同行，日后我们也会印刷。">Stoa is a press. We make websites as a press makes its leaflets, posters and books: small forms, set with care, that go out and do their work among the people they are for.<br>Our library goes with the press, and in time we will print as well.</div>
+    </div>
+    <section><hr><div class="two tight"><div data-zh="方案">Tiers</div><div data-zh="Folio<br>一个人，一组作品，一种语言。<br>首页、作品、关于、联系。<br><br>Studio<br>常规页面，作品各有展台，<br>日夜两种光线，两种语言。<br><br>House<br>一座有展室、边栏和抽屉的家，<br>一位向导、朗读、会员。">Folio<br>One person, one body of work, one tongue.<br>A front page, the works, About, Contact.<br><br>Studio<br>General pages, works on stages,<br>day and night, two tongues.<br><br>House<br>A house with rooms, rails and drawers,<br>a guide, readings, members.</div></div></section>
+    <section><hr><div class="two tight"><div data-zh="网站">Sites</div><div data-zh="<i>温欣，画家</i><br>Studio<br>2026<br><br><i>Eikona，艺术之家</i><br>House<br>2026"><i>Xin Wen, Painter</i><br>Studio<br>2026<br><br><i>Eikona, an Art House</i><br>House<br>2026</div></div></section>
+    <section><hr><div class="two tight"><div data-zh="合作方式">Working with Us</div><div data-zh="每个网站都由我们亲手建造。你在我们的工作室里，用你自己的登录看到你的网站，并在我们给出的选项内调整。<br><br>如你愿意，可按月维护。">We build every site ourselves. You see yours in our studio, behind your own sign-in, and adjust it within the options we give.<br><br>Kept by the month, if you wish.</div></div></section>
+    <section><hr></section>
+    <p class="updated" data-zh="最后更新 05.12.26">Last Updated 05.12.26</p>
+    <div class="spacer"></div>
+  </div>
+</aside>
+<script>
+const year = () => document.querySelectorAll('[data-year]').forEach(y => y.textContent = new Date().getFullYear());
+year();
+
+/* the light, as on Xin Wen's site: 'system' follows the computer (the default); Day and Night are the reader's own, kept on this device */
+const root = document.documentElement;
+/* the sites shown live follow Stoa's light: Xin Wen's (same address) is set directly, without touching her own saved choice;
+   Eikona's (another address) is told by message, and its page turns its own switch */
+const DARK = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && DARK.matches);
+function lightFrames() {
+  const dark = isDark();
+  document.querySelectorAll('.live iframe').forEach(f => {
+    let d = null; try { d = f.contentDocument; } catch (e) {}
+    if (d && d.documentElement) {
+      d.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      d.querySelectorAll('[data-theme-set]').forEach(x => { const on = x.dataset.themeSet === (dark ? 'dark' : 'light'); x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+    } else if (f.contentWindow) f.contentWindow.postMessage({ stoa: 'light', dark }, '*');
+  });
+}
+DARK.addEventListener('change', () => lightFrames());
+function setLight(m) {
+  if (m === 'system') delete root.dataset.theme; else root.dataset.theme = m;
+  lightFrames();
+  document.querySelectorAll('[data-theme-set]').forEach(x => { const on = x.dataset.themeSet === m; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+  try { localStorage.setItem('stoa-theme', m); } catch (e) {}
+}
+try { setLight(localStorage.getItem('stoa-theme') || 'system'); } catch (e) { setLight('system'); }
+/* the tongue: each [data-zh] holds its Chinese; the English is kept on first switch */
+const TITLE = { en: document.title, zh: 'Stoa · 一家现代出版社' };
+function tongue(t) {
+  document.querySelectorAll('[data-zh]').forEach(el => { if (el.dataset.enHtml === undefined) el.dataset.enHtml = el.innerHTML; el.innerHTML = t === 'zh' ? el.dataset.zh : el.dataset.enHtml; });
+  document.querySelectorAll('[data-theme-set]').forEach(x => { const L = { dark: ['Night', '夜间'], light: ['Day', '日间'], system: ['Same as the computer', '跟随电脑设置'] }[x.dataset.themeSet][t === 'zh' ? 1 : 0]; x.title = L; x.setAttribute('aria-label', L); });
+  root.lang = t === 'zh' ? 'zh-Hans' : 'en'; document.title = TITLE[t]; year();
+  document.querySelectorAll('.tongue .en').forEach(b => b.classList.toggle('on', t === 'en'));
+  document.querySelectorAll('.tongue .zh').forEach(b => b.classList.toggle('on', t === 'zh'));
+  try { localStorage.setItem('stoa-lang', t); } catch (e) {}
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.themeSet) setLight(b.dataset.themeSet);
+  if (b.matches('.tongue .en')) tongue('en');
+  if (b.matches('.tongue .zh')) tongue('zh');
+});
+try { if (localStorage.getItem('stoa-lang') === 'zh') tongue('zh'); } catch (e) {}
+
+/* the cards: the pile's height follows the lowest card; a card picked up comes to the top and moves with the hand.
+   Set before the panels below, so a card that was moved does not also open its project. */
+const pile = document.querySelector('[data-pile]');
+const phone = () => matchMedia('(max-width:767px)').matches;
+const fitPile = () => {
+  if (phone()) { pile.style.height = ''; return; }
+  const top = pile.getBoundingClientRect().top;
+  pile.style.height = Math.ceil(Math.max(...[...pile.children].map(f => f.getBoundingClientRect().bottom - top))) + 'px';
+};
+fitPile(); addEventListener('load', fitPile); addEventListener('resize', fitPile);
+let zTop = 10;
+pile.querySelectorAll('figure').forEach(f => {
+  let moved = false;
+  f.addEventListener('click', e => { if (moved) { e.stopImmediatePropagation(); e.preventDefault(); moved = false; } });
+  f.addEventListener('pointerdown', e => {
+    if (phone()) return;
+    e.preventDefault(); f.setPointerCapture(e.pointerId); f.classList.add('held'); f.style.zIndex = ++zTop; moved = false;
+    const w = pile.clientWidth / 100, x0 = e.clientX, y0 = e.clientY;
+    const sx = parseFloat(f.style.getPropertyValue('--x')), sy = parseFloat(f.style.getPropertyValue('--y'));
+    const move = m => { if (Math.hypot(m.clientX - x0, m.clientY - y0) > 4) moved = true; f.style.setProperty('--x', sx + (m.clientX - x0) / w); f.style.setProperty('--y', sy + (m.clientY - y0) / w); };
+    const up = () => { f.classList.remove('held'); f.removeEventListener('pointermove', move); f.removeEventListener('pointerup', up); fitPile(); };
+    f.addEventListener('pointermove', move); f.addEventListener('pointerup', up);
+  });
+});
+
+/* panels: a link with data-open opens the panel of that id; [ X ], a click outside, or Escape closes it */
+const shade = document.querySelector('.shade');
+const close = () => { document.querySelectorAll('.panel.open').forEach(p => { p.classList.remove('open'); p.setAttribute('aria-hidden', 'true'); }); shade.classList.remove('open'); };
+document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); close();
+  const p = document.getElementById(a.dataset.open); p.scrollTop = 0; p.classList.add('open'); p.setAttribute('aria-hidden', 'false'); shade.classList.add('open');
+}));
+document.querySelectorAll('[data-close]').forEach(x => x.addEventListener('click', e => { e.preventDefault(); close(); }));
+addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+/* live sites: the frame loads when its panel first opens, is scaled to fit, and keeps to the front page.
+   Eikona is served live only on this Mac (through Stoa's server at eikona.localhost); elsewhere its photographs stand in. */
+const HERE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+document.querySelectorAll('[data-live]').forEach(box => {
+  const photos = box.nextElementSibling && box.nextElementSibling.matches('.show') ? box.nextElementSibling : null;
+  if (box.hasAttribute('data-local-only') && !HERE) { box.remove(); return; }
+  if (photos) photos.remove();
+  const panel = box.closest('.panel');
+  const fit = f => { const phone = matchMedia('(max-width:767px)').matches; f.style.transform = `scale(${box.clientWidth / (phone ? 390 : 1440)})`; };
+  const keepHome = f => {
+    const w = f.contentWindow, d = f.contentDocument; if (!d) return;
+    d.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (a && a.getAttribute('href') !== '#home') { e.preventDefault(); e.stopPropagation(); } }, true);
+    d.querySelectorAll('a[href]').forEach(a => { if (a.getAttribute('href') !== '#home') a.style.cursor = 'default'; });
+    w.addEventListener('hashchange', () => { if (!/^#?(home)?$/.test(w.location.hash)) w.location.hash = '#home'; });
+  };
+  const load = () => {
+    if (box.firstChild) return;
+    const f = document.createElement('iframe'); f.title = box.dataset.title; f.src = box.dataset.live;
+    f.addEventListener('load', () => { keepHome(f); lightFrames(); }); box.appendChild(f); fit(f);
+    new ResizeObserver(() => fit(f)).observe(box);
+  };
+  document.querySelectorAll(`[data-open="${panel.id}"]`).forEach(a => a.addEventListener('click', load));
+});
+
+/* slideshows: [data-slides] holds the pictures; data-speed is the slide in seconds (0 = a cut) */
+document.querySelectorAll('[data-slides]').forEach(box => {
+  const pics = [...box.children], n = pics.length, ms = parseFloat(box.dataset.speed || 0) * 1000;
+  const slides = pics.map((p, k) => { const s = document.createElement('div'); s.className = 'slide'; s.hidden = k > 0; box.appendChild(s); s.appendChild(p); return s; });
+  box.classList.add('ss');
+  let i = 0, busy = false;
+  const go = d => {
+    if (busy || n < 2) return;
+    const a = slides[i]; i = (i + d + n) % n; const b = slides[i];
+    if (!ms) { a.hidden = true; b.hidden = false; return; }
+    busy = true; b.hidden = false;
+    b.style.transition = 'none'; b.style.transform = `translateX(${d * 100}%)`; b.getBoundingClientRect();
+    a.style.transition = b.style.transition = `transform ${ms}ms cubic-bezier(.45,0,.2,1)`;
+    a.style.transform = `translateX(${-d * 100}%)`; b.style.transform = 'translateX(0)';
+    setTimeout(() => { a.hidden = true; a.style.cssText = b.style.cssText = ''; busy = false; }, ms);
+  };
+  ['prev', 'next'].forEach((w, k) => { const b = document.createElement('button'); b.className = 'btn b-' + w; b.setAttribute('aria-label', w === 'prev' ? 'Previous' : 'Next');
+    b.addEventListener('click', e => { e.stopPropagation(); go(k ? 1 : -1); }); box.appendChild(b); });
+  const half = e => { const r = box.getBoundingClientRect(); return e.clientX < r.left + r.width / 2 ? -1 : 1; };
+  box.addEventListener('mousemove', e => { const d = half(e); box.classList.toggle('prev', d < 0); box.classList.toggle('next', d > 0); });
+  box.addEventListener('click', e => { if (matchMedia('(max-width:767px)').matches) return; go(half(e)); });
+  let x0 = null;
+  box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
+});
+</script>
+</body>
+</html>
