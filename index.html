@@ -101,8 +101,10 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
    The panel is the whole window (his asks, 2026-12-05 and -06), and links that leave the front page do nothing. */
 /* the live site in the card shape it has on the front page (his ask, 2026-12-06: "the same card shape as before opening, since it looks like a screen"):
    a frame of paper with the grey line and round corners, the site inside with its own smaller corners */
-.live{position:relative;overflow:hidden;margin:5.5em 0;aspect-ratio:1440/900;box-sizing:content-box;padding:.45rem;border:1px solid var(--grey);border-radius:.7rem;background:var(--paper);transition:background .5s}
-.live iframe{position:absolute;left:.45rem;top:.45rem;width:1440px;height:900px;border:0;transform-origin:0 0;background:#fff}
+/* the frame, and inside it the screen, which alone keeps the ratio: Safari measured aspect-ratio from the frame's outer edge and cut its foot (his word, 2026-12-07) */
+.live{position:relative;margin:5.5em 0;box-sizing:content-box;padding:.45rem;border:1px solid var(--grey);border-radius:.7rem;background:var(--paper);transition:background .5s}
+.live .screen{position:relative;overflow:hidden;aspect-ratio:1440/900;border-radius:.35rem}
+.live iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;background:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .two.tight{gap:.5rem}
 .panel section{margin-top:3.3em}
@@ -206,7 +208,7 @@ a.c-card:hover{border-color:var(--ink)}
   .foot .tools{justify-content:flex-start;margin-top:.8rem}
   .crown{top:.7rem;right:.7rem}
   .button{font-size:var(--reading)}
-  .live{aspect-ratio:390/844}
+  .live .screen{aspect-ratio:390/844}
   .panel .live{width:min(75%,calc((100svh - 14rem) * 390 / 844));margin-left:auto;margin-right:auto}
   .live iframe{width:390px;height:844px}
   .panel .show{height:auto;aspect-ratio:3/2}
@@ -544,8 +546,8 @@ document.querySelectorAll('[data-live]').forEach(box => {
   if (photos) photos.remove();
   const panel = box.closest('.panel');
   const fit = f => {   /* the site scaled to the card's inner screen; its corners drawn at .35rem whatever the scale */
-    const phone = matchMedia('(max-width:767px)').matches, cs = getComputedStyle(box), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const k = (box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / (phone ? 390 : 1440);
+    const phone = matchMedia('(max-width:767px)').matches, rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const k = f.parentElement.clientWidth / (phone ? 390 : 1440);
     f.style.transform = `scale(${k})`; f.style.borderRadius = (.35 * rem / k) + 'px';
   };
   const keepHome = f => {
@@ -556,8 +558,9 @@ document.querySelectorAll('[data-live]').forEach(box => {
   };
   const load = () => {
     if (box.firstChild) return;
+    const screen = document.createElement('div'); screen.className = 'screen';
     const f = document.createElement('iframe'); f.title = box.dataset.title; f.src = box.dataset.live;
-    f.addEventListener('load', () => { keepHome(f); lightFrames(); }); box.appendChild(f); fit(f);
+    f.addEventListener('load', () => { keepHome(f); lightFrames(); }); screen.appendChild(f); box.appendChild(screen); fit(f);
     new ResizeObserver(() => fit(f)).observe(box);
   };
   document.querySelectorAll(`[data-open="${panel.id}"]`).forEach(a => a.addEventListener('click', load));
