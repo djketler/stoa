@@ -254,6 +254,15 @@ html.veiled,html.veiled body{overflow:hidden}
     nameEl.style.setProperty('--at', 2.35);
     veil.classList.add('drawing');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return after(1.2);
+    /* the plate ends in its sheen: at 2.06 s the wet ink lies over the whole plate and the crisp print is three-quarters across, and nothing follows
+       (his word, 2026-12-06: "At 2.06s is best", then "Let nothing follow from 2.06s"). The name still comes into focus, and the veil lifts as before. */
+    const END = 2060;
+    const watch = () => {
+      const a = svg.getAnimations({ subtree: true });
+      if (Math.max(0, ...a.map(x => +x.currentTime || 0)) >= END) a.forEach(x => { x.pause(); x.currentTime = END; });
+      else requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
     /* it waits for the drawing itself, not the clock: a tab opened behind others holds its animations */
     const focus = nameEl.querySelector('.l').getAnimations()[0];
     if (!focus) return after(1.2);
