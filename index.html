@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Stoa · A Modern Press</title>
+<title>Stoa · A New Press</title>
 <!-- the tab icon: identity II, the corners (his "let's do version II", 2026-12-07, in place of IV) -->
 <link rel="icon" type="image/png" sizes="32x32" href="mark/icon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="64x64" href="mark/icon-64.png?v=2">
@@ -321,7 +321,7 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 #begin-sheet .b-field input:focus,#begin-sheet .b-field textarea:focus{border-bottom-color:var(--ink)}
 #begin-sheet .b-note{color:var(--grey);margin:0 0 .4em}
 #begin-sheet .b-step[data-step="4"] .b-note{margin-top:1.6em}
-#begin-sheet .b-price{display:grid;grid-template-columns:minmax(10em,1fr) 1.3fr;margin:1.8em 0 0;color:var(--grey)}
+#begin-sheet .b-price{display:grid;grid-template-columns:minmax(10em,1fr) 1.3fr;column-gap:1.5rem;margin:1.8em 0 0;color:var(--grey)}
 #begin-sheet .b-price > div{display:contents}
 #begin-sheet .b-price > div[hidden]{display:none}
 #begin-sheet .b-price dt,#begin-sheet .b-price dd{margin:0;padding:.3rem 0}
@@ -337,6 +337,52 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){#begin-sheet .b-step{animation:none}}
 @media (max-width:767px){#begin-sheet .b-steps{margin-top:6vh}#begin-sheet .b-q{font-size:2.3rem}#begin-sheet .b-price{grid-template-columns:1fr 1fr}
   #begin-sheet .b-field input,#begin-sheet .b-field textarea{font-size:16px}#begin-sheet .b-row{margin-bottom:9rem}}
+</style>
+<style id="reel-cards">
+/* the cards abut: no margin between them, so there is no ground to rest on between two cards */
+.offer.reel > .card,.offer.reel > section.card:first-child{margin:0}
+/* the number stands over its heading, at the same left edge */
+.reel .card > .c-no{margin-left:0;padding-left:0;grid-column:1/-1}
+/* the cards (2026-12-07, after Eikona's reel): each part of the page a screen of its own, read whole; larger type; no dividers */
+.reel{padding:0 1rem}
+.reel .card{box-sizing:border-box;min-height:100vh;min-height:100svh;padding:22vh 0 26vh;transition:opacity .9s cubic-bezier(.3,0,.2,1),filter .9s cubic-bezier(.3,0,.2,1)}
+.reel .card.thin{opacity:.2;filter:blur(3px)}
+.reel .card > *{margin-left:calc((100vw - 2rem) / 6);max-width:calc((100vw - 2rem) / 6 * 4)}
+.reel .c-no{font:450 var(--reading)/1.3 var(--mono);color:var(--grey);margin-top:0;margin-bottom:1.6rem;font-variant-numeric:tabular-nums}
+.reel .c-h{font:400 3.6rem/1.02 var(--mono);letter-spacing:-.035em;margin:0 0 2.2rem}
+.reel .c-lead{font:400 2.5rem/1.22 var(--mono);letter-spacing:-.02em;margin:0;max-width:calc((100vw - 2rem) / 6 * 4)}
+.reel .c-sub{font-size:calc(var(--reading) * 1.3);line-height:1.4;margin:0 0 2rem;max-width:34em}
+.reel .c-list{list-style:none;margin:0;padding:0;font-size:calc(var(--reading) * 1.3);line-height:1.4;max-width:34em}
+.reel .c-list li{display:grid;grid-template-columns:2.4em 1fr;margin-bottom:1em}
+.reel .c-list li > span:first-child{color:var(--grey);font-variant-numeric:tabular-nums}
+.reel .c-more{margin-top:1.6rem;font-size:calc(var(--reading) * 1.3)}
+.reel .c-begin{font-size:calc(var(--reading) * 1.3);padding:.6rem 1rem}
+.reel .c-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2.4rem}
+.reel .c-tiers .n{font:400 2.2rem/1.05 var(--mono);letter-spacing:-.02em;margin-bottom:.8rem}
+.reel .c-tiers p{margin:0;font-size:calc(var(--reading) * 1.15);line-height:1.45}
+.reel .c-prices{font-size:calc(var(--reading) * 1.15);max-width:44em}
+/* the carets: the house's arrows, a turn down at the foot when a card has been read and another follows, a turn up at the head */
+.reel-mark{position:fixed;left:50%;z-index:20;width:2.6rem;height:2.6rem;margin-left:-1.3rem;border:0;padding:0;background:none;color:var(--grey);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .18s}
+.reel-mark svg{display:block;width:100%;height:100%}
+.reel-mark.on{opacity:1;pointer-events:auto}
+.reel-mark:hover{color:var(--ink)}
+.reel-mark.down{bottom:4.2rem}.reel-mark.up{top:.8rem}
+.reel-mark.on.nudge.down svg{animation:nudge-d .6s cubic-bezier(.3,0,.2,1)}.reel-mark.on.nudge.up svg{animation:nudge-u .6s cubic-bezier(.3,0,.2,1)}
+@keyframes nudge-d{50%{transform:translateY(.35rem)}}@keyframes nudge-u{50%{transform:translateY(-.35rem)}}
+@media (max-width:767px){
+  .reel{padding:0 .7rem}
+  .reel .card{min-height:0;padding:4.5rem 0 1rem}
+  .reel .card > *{margin-left:0;max-width:none}
+  .reel .c-h{font-size:2.4rem;margin-bottom:1.4rem}
+  .reel .c-lead{font-size:1.8rem}
+  .reel .c-sub,.reel .c-list,.reel .c-more{font-size:var(--reading)}
+  .reel .c-tiers{grid-template-columns:1fr;row-gap:1.6rem}
+  .reel .c-tiers .n{font-size:1.8rem}
+  .reel .c-tiers p,.reel .c-prices{font-size:var(--reading)}
+  .reel #begin{padding-bottom:14rem}
+  .reel-mark{display:none}
+}
+@media (prefers-reduced-motion:reduce){.reel .card{transition:none}}
 </style>
 </head>
 <body>
@@ -406,8 +452,8 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 <div class="crown"><div class="tongue"><button type="button" class="en on">EN</button><button type="button" class="zh">中文</button></div></div>
 <header class="index">
   <h1><a data-open="about" class="sheen">Stoa</a></h1>
-  <p class="tag" data-zh="一家现代出版社">A modern press</p>
-  <p class="tag plain" data-zh="为聚集众人的地方制作网站和印刷品，亲手制作，长久照看。">Websites and print for places that gather people, made by hand and kept.</p>
+  <p class="tag" data-zh="一家新的出版社">A new press</p>
+  <p class="tag plain" data-zh="为相聚的地方制作网站和印刷品，亲手制作，长久照看。">Websites and print for places that gather, made by hand and looked after.</p>
   <div class="pile" data-pile>
     <figure data-open="xin-wen" style="--x:4;--y:0;--s:34;--r:-2;z-index:2"><img class="day" src="img/xw-day.jpg" width="1600" height="1066" alt="Xin Wen's front page by day"><img class="night" src="img/xw-night.jpg" width="1600" height="1066" alt="Xin Wen's front page by night"></figure>
     <figure data-open="eikona" style="--x:30;--y:3.2;--s:34;--r:2;z-index:3"><img class="day" src="img/ek-day.jpg" width="1600" height="1066" alt="Eikona's front page by day"><img class="night" src="img/ek-night.jpg" width="1600" height="1066" alt="Eikona's front page by night"></figure>
@@ -415,49 +461,69 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
   </div>
 </header>
 
-<div class="offer" id="offer">
-  <section><div class="two tight">
-    <div><div class="k" data-zh="出版社">The Press</div><div data-zh="Stoa<br>一家现代出版社<br>温哥华<br>2026">Stoa<br>A Modern Press<br>Vancouver<br>2026</div></div>
-    <div><div class="k" data-zh="概述">Overview</div><div class="ov" data-zh="每个网站都是你自己的，用你自己的域名。每一个都由我们亲手建造；无论是画家、商店、礼拜场所、学校，还是写作的人，我们都以同一种设计语言为它排印。">Every site is your own, at your own address. We build each one ourselves and set it, whether for a painter, a shop, a house of worship, a school or a writer, in one design language.</div></div>
-  </div></section>
-  <section><hr><div class="two tight"><div data-zh="方案">Tiers</div><!-- by who each serves, not by the sites built so far (his pick, 2026-12-06) --><div class="cols">
-    <div class="tier"><div class="n">Folio</div><div data-zh="为一个人和一组作品。作品完整地呈现在几页之中，让人看见、找到。">For one person and one body of work. The work set out whole, in a few pages, so it can be seen and found.</div></div>
-    <div class="tier"><div class="n">Studio</div><div data-zh="为不断创作的实践。作品、消息与文字汇于一处，随着实践的成长而保持更新。">For a practice that keeps making. Work, news and writing in one place, kept current as the practice grows.</div></div>
-    <div class="tier"><div class="n">House</div><div data-zh="为聚集众人的地方。一个屋檐下的许多声音：会员、活动、可读之物与可买之物。">For a place that gathers people. Many voices under one roof: members, events, things to read and to buy.</div></div>
-  </div></div></section>
-  <section><hr><div class="two tight"><div data-zh="合作方式">Working with Us</div><ol>
-    <li><span>01</span><span data-zh="每个网站都由我们亲手建造。">We build every site ourselves.</span></li>
-    <li><span>02</span><span data-zh="你在我们的工作室里，用你自己的登录看到你的网站。">You see yours in our studio, behind your own sign-in.</span></li>
-    <li><span>03</span><span data-zh="你在我们给出的选项内调整它。">You adjust it within the options we give.</span></li>
-    <li><span>04</span><span data-zh="在你的工作室里，你可以在自己的网站上留下便条；我们会在原处一一回复。三种方案都可以。">From your studio you can leave notes on your own site; we answer each one there. In every tier.</span></li>
-    <li><span>05</span><span data-zh="如你愿意，可<a data-open=&quot;kept&quot; class=&quot;u&quot; href=&quot;#kept&quot;>按月维护</a>。"><a data-open="kept" class="u" href="#kept">Kept by the month</a>, if you wish.</span></li>
-  </ol></div></section>
+<div class="offer reel" id="offer">
+  <!-- the page below as cards (2026-12-07, his "a more engaging way to convey this information than stacking everything between dividers.
+       Use the scroll logic of Eikona… we want people to actually read things"): a card a screen, read whole, then a push turns to the next -->
+  <section class="card" data-card>
+    <p class="c-no" data-zh="Stoa · 一家新的出版社 · 温哥华 · 2026">Stoa &middot; A new press &middot; Vancouver &middot; 2026</p>
+    <p class="c-lead" data-zh="每个网站都是你自己的，用你自己的域名。每一个都由我们亲手建造：无论是画家、商店、礼拜场所、学校，还是写作的人，都用同一种设计语言。">Every site is your own, at your own address. We build each one ourselves, whether for a painter, a shop, a house of worship, a school or a writer, in one design language.</p>
+  </section>
+  <section class="card" data-card>
+    <p class="c-no">01</p>
+    <h2 class="c-h" data-zh="三种网站">Three kinds of site</h2>
+    <div class="c-tiers"><!-- by who each serves, not by the sites built so far (his pick, 2026-12-06) -->
+      <div><div class="n">Folio</div><p data-zh="为一个人和一组作品。作品完整地呈现在几页之中，让人看见、找到。">For one person and one body of work. The work set out whole, in a few pages, so it can be seen and found.</p></div>
+      <div><div class="n">Studio</div><p data-zh="为不断创作的实践。作品、消息与文字汇于一处，随着实践的成长而保持更新。">For a practice that keeps making. Work, news and writing in one place, kept current as the practice grows.</p></div>
+      <div><div class="n">House</div><p data-zh="为聚集众人的地方。一个屋檐下的许多声音：会员、活动、可读之物与可买之物。">For a place that gathers people. Many voices under one roof: members, events, things to read and to buy.</p></div>
+    </div>
+  </section>
+  <section class="card" data-card>
+    <p class="c-no">02</p>
+    <h2 class="c-h" data-zh="我们怎样与你合作">How we work with you</h2>
+    <ol class="c-list">
+      <li><span>01</span><span data-zh="每个网站都由我们亲手建造。">We build every site ourselves.</span></li>
+      <li><span>02</span><span data-zh="你在我们的工作室里，用你自己的登录看到你的网站。">You see yours in our studio, behind your own sign-in.</span></li>
+      <li><span>03</span><span data-zh="你在我们给出的选项内调整它。">You adjust it within the options we give.</span></li>
+      <li><span>04</span><span data-zh="在你的工作室里，你可以在自己的网站上留下便条；我们会在原处一一回复。每种网站都可以。">From your studio you can leave notes on your own site, and we answer each one there. On every kind of site.</span></li>
+    </ol>
+  </section>
   <!-- Kept by the month (his "I want to build what you say", 2026-12-07): the promise in four lines, the whole of it in its panel -->
-  <section><hr><div class="two tight"><div data-zh="按月维护">Kept by the Month</div><div><ol>
-    <li><span>01</span><span data-zh="两个工作日内修好，不另收费。">Repairs within two working days, at no cost.</span></li>
-    <li><span>02</span><span data-zh="域名登记在你名下，每年由我们续期。">Your address in your name, renewed every year.</span></li>
-    <li><span>03</span><span data-zh="网站的做法本身就安全，一切都有副本。">Safe by how it is made, with a copy of everything.</span></li>
-    <li><span>04</span><span data-zh="创始成员的价格始终不变。">Founding members keep their price.</span></li>
-  </ol><p style="margin:.4em 0 0 2.6em"><a data-open="kept" class="u" href="#kept" data-zh="阅读全文">Read it in full</a></p></div></div></section>
-  <!-- Prices (2026-12-07, overnight, his "think in business terms… think about our offerings"): one rule, no stacking, the arithmetic shown.
-       Online on his "Do it all for me" (2026-12-07); the figures are mine, his to change. -->
-  <section id="prices"><hr><div class="two tight"><div data-zh="价格">Prices</div><div>
-    <p class="ov" style="margin:0 0 1em" data-zh="一条规则：网站按页建造，之后按月维护。三种方案价格相同，不另叠加。">One rule: the site is built by the page, then kept by the month. The same in every tier, with nothing stacked on top.</p>
-    <dl class="price-rows">
+  <section class="card" data-card>
+    <p class="c-no">03</p>
+    <h2 class="c-h" data-zh="按月维护">Kept by the month</h2>
+    <p class="c-sub" data-zh="网站建好之后，如果你愿意，由我们照看。">Once your site is built, we look after it, if you wish.</p>
+    <ol class="c-list">
+      <li><span>01</span><span data-zh="网站上任何地方坏了，我们在两个工作日内修好，不另收费。">If anything breaks, we fix it within two working days, at no cost.</span></li>
+      <li><span>02</span><span data-zh="你的域名登记在你名下，每年由我们续期。">Your address is in your name, and we renew it every year.</span></li>
+      <li><span>03</span><span data-zh="网站的做法本身就安全，我们保留一切的副本。">It is safe because of how it is made, and we keep a copy of everything.</span></li>
+      <li><span>04</span><span data-zh="我们最早的八位成员，月费永远不涨。">For our first eight members, the monthly price never goes up.</span></li>
+    </ol>
+    <p class="c-more"><a data-open="kept" class="u" href="#kept" data-zh="阅读全文">Read it in full</a></p>
+  </section>
+  <!-- Prices (2026-12-07): one rule, no stacking, the arithmetic shown; the figures are mine, his to change -->
+  <section class="card" data-card id="prices">
+    <p class="c-no">04</p>
+    <h2 class="c-h" data-zh="费用">What it costs</h2>
+    <p class="c-sub" data-zh="网站按页付费，之后按月维护。每种网站都一样，没有额外的费用。">You pay for your site by the page, then by the month to keep it. The same for every kind of site, with nothing added on top.</p>
+    <dl class="price-rows c-prices">
       <dt data-zh="第一页">The first page</dt><dd>$900</dd>
       <dt data-zh="之后每页">Each page after</dt><dd>$300</dd>
       <dt data-zh="六页的网站">A site of six pages</dt><dd>$2,400</dd>
       <dt data-zh="按月维护">Kept by the month</dt><dd data-zh="每月 50 美元或每年 500 美元，含每月一小时的修改">$50 a month, or $500 a year, with an hour of changes</dd>
       <dt data-zh="海报或卡片">A poster or a card</dt><dd>$150</dd>
       <dt data-zh="节目单">A programme</dt><dd>$450</dd>
-      <dt data-zh="第二种语言">A second language</dt><dd data-zh="建造费用的一半">Half the build again</dd>
+      <dt data-zh="第二种语言">A second language</dt><dd data-zh="另加建站费用的一半">Half the building price again, added on</dd>
       <dt data-zh="其他一切">Anything else</dt><dd data-zh="每小时 110 美元，事先报价">$110 an hour, quoted first</dd>
-      <dt data-zh="前八位创始成员">The first eight founding members</dt><dd data-zh="建造费用的一半；月费永久不变">Half the build; their monthly price kept</dd>
-    </dl></div></div></section>
-  <!-- Begin (2026-12-07, overnight): the one way in; it lands on Daniel's desk as an enquiry, and he writes back -->
-  <section id="begin"><hr><div class="two tight"><div data-zh="开始">Begin</div><div>
-    <p class="ov" style="margin:0 0 1em" data-zh="告诉我们你的地方，以及它需要什么。Daniel 会在两个工作日内亲自回信。">Tell us about your place and what it needs. Daniel writes back himself, within two working days.</p>
-    <p class="row"><a class="button" data-open="begin-sheet" data-zh="开始 &rarr;">Begin &rarr;</a></p></div></div></section>
+      <dt data-zh="我们最早的八位成员">Our first eight members</dt><dd data-zh="建站半价，同样完整的工作；月费永远不涨">Half price to build, for the same work; their monthly price never goes up</dd>
+    </dl>
+  </section>
+  <!-- Begin: the one way in; the sheet lands on Daniel's desk as an enquiry, and he writes back -->
+  <section class="card" data-card id="begin">
+    <p class="c-no">05</p>
+    <h2 class="c-h" data-zh="开始">Begin</h2>
+    <p class="c-sub" data-zh="告诉我们你需要什么。Daniel 会在两个工作日内亲自给你回信。">Tell us what you need. Daniel will write back to you himself, within two working days.</p>
+    <p class="c-more"><a class="button c-begin" data-open="begin-sheet" data-zh="开始 &rarr;">Begin &rarr;</a></p>
+  </section>
 </div>
 
 <main class="commons" id="commons" hidden>
@@ -545,7 +611,7 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
     <div class="spacer"></div>
     <hr>
     <div class="two">
-      <div data-zh="© <span data-year>2026</span><br>Stoa<br>一家现代出版社<br>温哥华">© <span data-year>2026</span><br>Stoa<br>A Modern Press<br>Vancouver</div>
+      <div data-zh="© <span data-year>2026</span><br>Stoa<br>一家新的出版社<br>温哥华">© <span data-year>2026</span><br>Stoa<br>A New Press<br>Vancouver</div>
       <div class="prose"><div class="pg"><div class="fns"><div class="fn" data-n="1" data-zh="<span class=n>1</span>《箴言》9:1，武加大拉丁文译本，引自 Henry Corbin，<i>Temple and Contemplation</i>（Routledge &amp; Kegan Paul，1986），注96：“智慧建造房屋，凿成七根柱子”（和合本）。"><span class=n>1</span>Proverbs 9:1 in the Vulgate, as quoted by Henry Corbin, <i>Temple and Contemplation</i> (Routledge &amp; Kegan Paul, 1986), n. 96: &ldquo;Wisdom hath builded her house, she hath hewn out her seven pillars&rdquo; (King James Version).</div></div><div class="para epi" data-zh="<i>Sapientia aedificavit sibi domum, excidit columnas septem.</i><sup tabindex=0>1</sup>"><i>Sapientia aedificavit sibi domum, excidit columnas septem.</i><sup tabindex=0>1</sup></div></div><div class="pg"><div class="fns"><div class="fn" data-n="2" data-zh="<span class=n>2</span>雅典集市的柱廊：阿塔罗斯柱廊里排满商铺；彩绘柱廊挂着波利格诺托斯和米孔的画（保萨尼亚斯，《希腊志》1.15）；宙斯·埃琉忒里俄斯柱廊立在这位神的圣域里（保萨尼亚斯，1.3）；芝诺在彩绘柱廊授课（见注9）。参见 John M. Camp, <i>The Athenian Agora</i>（Thames &amp; Hudson，1986）。"><span class=n>2</span>The stoas of the Athenian agora: shops lined the Stoa of Attalos; the Painted Stoa hung pictures by Polygnotus and Mikon (Pausanias, <i>Description of Greece</i> 1.15); the Stoa of Zeus Eleutherios stood in the god&rsquo;s sanctuary (Pausanias 1.3); Zeno taught in the Painted Stoa (note 9). See John M. Camp, <i>The Athenian Agora</i> (Thames &amp; Hudson, 1986).</div></div><div class="para" data-zh="斯多亚是一道门廊，一排柱子撑起的长廊顶，向古希腊的集市敞开；商人在那里买卖，画家挂出画作，人们敬拜，教师授课：<sup tabindex=0>2</sup>一座城为它要展示的一切所搭起的舞台。">A stoa was a portico, a long roof on pillars open to a Greek marketplace, where merchants sold, painters hung their pictures, people worshipped and teachers taught:<sup tabindex=0>2</sup> the stage a city set for whatever it had to show.</div></div><div class="pg"><div class="fns"><div class="fn" data-n="3" data-zh="<span class=n>3</span>瓦尔特·本雅明，《拱廊计划》，Howard Eiland、Kevin McLaughlin 英译（Harvard，1999），第3页，引自1852年的《巴黎图解指南》；又见卷宗 A，[A1,1]。"><span class=n>3</span>Walter Benjamin, <i>The Arcades Project</i>, tr. Howard Eiland and Kevin McLaughlin (Harvard, 1999), p. 3, quoting an <i>Illustrated Guide to Paris</i> of 1852; again in Convolute A, [A1,1].</div><div class="fn" data-n="4" data-zh="<span class=n>4</span>本雅明，《单行道》（1928），〈加油站〉，Edmund Jephcott 英译，引自 Robin Kinross 为《新文字设计》所写的〈英文版导言〉（见注6），第 xv 页，出自 <i>Einbahnstra&szlig;e</i>（柏林：Rowohlt，1928），第7页。"><span class=n>4</span>Benjamin, <i>One-Way Street</i> (1928), &ldquo;Filling Station,&rdquo; tr. Edmund Jephcott, as quoted by Robin Kinross in his &ldquo;Introduction to the English-Language Edition&rdquo; of <i>The New Typography</i> (note 6), p. xv, citing <i>Einbahnstra&szlig;e</i> (Berlin: Rowohlt, 1928), p. 7.</div><div class="fn" data-n="5" data-zh="<span class=n>5</span>本雅明，〈机械复制时代的艺术作品〉（1936），第十节，谈报纸的读者来信，Harry Zohn 英译，收于 <i>Illuminations</i>（Schocken，1968）；同样的想法见〈作为生产者的作者〉（1934）。"><span class=n>5</span>Benjamin, &ldquo;The Work of Art in the Age of Mechanical Reproduction&rdquo; (1936), section X, on the letters to the editor, tr. Harry Zohn, in <i>Illuminations</i> (Schocken, 1968); the same thought in &ldquo;The Author as Producer&rdquo; (1934).</div><div class="fn" data-n="6" data-zh="<span class=n>6</span>扬·契肖尔德，<i>Die neue Typographie</i>（柏林：Bildungsverband der Deutschen Buchdrucker，即德国印刷工会的教育协会，1928）；<i>The New Typography</i>，Ruari McLean 英译（University of California Press，1995），“主要字体设计类别”，第109–217页：商业信笺、明信片、广告品（包括传单）、字体海报、报纸和新书。"><span class=n>6</span>Jan Tschichold, <i>Die neue Typographie</i> (Berlin: Bildungsverband der Deutschen Buchdrucker, 1928), the educational society of the printing-trade union; <i>The New Typography</i>, tr. Ruari McLean (University of California Press, 1995), its &ldquo;Principal Typographic Categories,&rdquo; pp. 109&ndash;217: the business letterhead, the postcard, advertising matter with leaflets among it, the typo-poster, the newspaper and the new book.</div></div><div class="para" data-zh="瓦尔特·本雅明在巴黎的拱廊里重新找到了它：玻璃顶的通道，两旁排满商店，每一条都是“一个微缩的世界”。<sup tabindex=0>3</sup>他看到文字在“传单、小册子、文章和海报”中发挥作用，<sup tabindex=0>4</sup>也看到，自从报纸刊登读者来信，人人都能发表：读者“随时准备成为作者”。<sup tabindex=0>5</sup>1928年，扬·契肖尔德的《新文字设计》为这些形式定下了现代的字体。<sup tabindex=0>6</sup>">Walter Benjamin found it again in the arcades of Paris, glass-roofed passages lined with shops, each &ldquo;a world in miniature.&rdquo;<sup tabindex=0>3</sup> He saw writing do its work in &ldquo;leaflets, brochures, articles, and posters,&rdquo;<sup tabindex=0>4</sup> and saw that once newspapers printed their readers&rsquo; letters, anyone could publish: the reader was &ldquo;ready to turn into a writer.&rdquo;<sup tabindex=0>5</sup> In 1928 Jan Tschichold&rsquo;s <i>The New Typography</i> gave those forms their modern type.<sup tabindex=0>6</sup></div></div><div class="pg"><div class="fns"><div class="fn" data-n="7" data-zh="<span class=n>7</span>关于出版社何以是现代的：Robin Kinross，<i>Modern Typography: An Essay in Critical History</i>，第二版（Hyphen，2004），第15–16页，印刷“随着关于自身的知识的传播而成为现代的”；把现代性看作“对实践的讨论、描述与整理”，第19页。"><span class=n>7</span>On what makes a press modern: Robin Kinross, <i>Modern Typography: An Essay in Critical History</i>, 2nd ed. (Hyphen, 2004), pp. 15&ndash;16, where printing &ldquo;becomes modern with the spreading of knowledge about itself&rdquo;; modernity as &ldquo;the discussion, description and ordering of practice,&rdquo; p. 19.</div></div><div class="para" data-zh="Stoa 重新立起那些柱子，为那些通过自己的事业建立群体、并愿意属于一个更大群体的商家而设。<sup tabindex=0>7</sup>我们亲手设计、建造你的网站，用你自己的域名和名字，并把它放在我们做的其他网站旁边：商店挨着画家，学校挨着礼拜场所。在网上市场里，你只是千万条商品中的一条，套着它的模板；在这里，每一家在柱子之间都有自己的位置，它们共用的设计语言，说出了这个整体的品格。你的消息和活动，也会和他们的一起出现在我们的首页上；来看其中一处的人，也会找到其余各处。">Stoa raises those pillars again, for businesses that build a community through their work and want to belong to a wider one.<sup tabindex=0>7</sup> We design and build your site ourselves, at your own address and under your own name, and set it beside the others we make: a shop beside a painter, a school beside a house of worship. A marketplace makes you one listing among thousands, in its template; here each has its own place between the pillars, and the design language they share speaks for the character of the whole. Your news and events reach our front page beside theirs, so whoever comes for one finds the rest.</div></div><div class="pg"><div class="fns"><div class="fn" data-n="8" data-zh="<span class=n>8</span>瓦尔特·格罗皮乌斯，<i>Programm des Staatlichen Bauhauses in Weimar</i>（1919年4月）的第一句：“一切造型活动的最终目的是建筑”，常译作“完整的建筑是视觉艺术的最终目的”。全文引于 Renato De Fusco，<i>Hist&oacute;ria da arte contempor&acirc;nea</i>（葡萄牙文），第264页。"><span class=n>8</span>Walter Gropius, <i>Programm des Staatlichen Bauhauses in Weimar</i> (April 1919), its first line: &ldquo;the final aim of all shaping work is the building,&rdquo; often rendered &ldquo;the complete building is the final aim of the visual arts.&rdquo; Quoted in full in Renato De Fusco, <i>Hist&oacute;ria da arte contempor&acirc;nea</i> (in Portuguese), p. 264.</div></div><div class="para epi" data-zh="<i>Das Endziel aller bildnerischen T&auml;tigkeit ist der Bau!</i><sup tabindex=0>8</sup>"><i>Das Endziel aller bildnerischen T&auml;tigkeit ist der Bau!</i><sup tabindex=0>8</sup></div></div></div>
     </div>
     <section><hr><div class="two tight"><div data-zh="名字">The Name</div><div class="prose"><div class="pg"><div class="fns"><div class="fn" data-n="9" data-zh="<span class=n>9</span>第欧根尼·拉尔修，《名哲言行录》7.2–5，C. D. Yonge 英译（Bohn，1853），第259–261页。"><span class=n>9</span>Diogenes La&euml;rtius, <i>Lives of Eminent Philosophers</i> 7.2&ndash;5, tr. C. D. Yonge (Bohn, 1853), pp. 259&ndash;61.</div></div><div class="para" data-zh="斯多亚学派的名字就来自一道门廊。芝诺是贩卖紫色染料的商人，在雅典附近遇上船难，在一个书摊旁找到了哲学，后来在彩绘柱廊里、在画作之间授课。<sup tabindex=0>9</sup>">The Stoics took their name from one. Zeno, a trader in purple dye, was shipwrecked near Athens, found philosophy at a bookseller&rsquo;s stall, and taught in the Painted Stoa among its pictures.<sup tabindex=0>9</sup></div></div></div></div></section>
@@ -562,42 +628,42 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
     <div class="p-head"><div><span data-zh="开始">Begin</span> <span class="b-count" aria-live="polite"></span></div><a class="x" data-close>[ X ]</a></div>
     <form class="b-steps" id="begin-form" novalidate>
       <fieldset class="b-step" data-step="1">
-        <legend class="b-q" data-zh="你的地方需要什么？">What does your place need?</legend>
+        <legend class="b-q" data-zh="你需要什么？">What do you need?</legend>
         <label class="b-opt"><input type="radio" name="needs" value="A website"><span data-zh="一个网站">A website</span></label>
-        <label class="b-opt"><input type="radio" name="needs" value="Print"><span data-zh="印刷品：海报、卡片、节目单">Print: a poster, a card, a programme</span></label>
-        <label class="b-opt"><input type="radio" name="needs" value="Both"><span data-zh="两者都要">Both</span></label>
+        <label class="b-opt"><input type="radio" name="needs" value="Print"><span data-zh="印刷品：海报、卡片或节目单">Printed things: posters, cards or programmes</span></label>
+        <label class="b-opt"><input type="radio" name="needs" value="Both"><span data-zh="两者都要">Both a website and print</span></label>
         <dl class="b-price" hidden>
-          <div data-for="site"><dt data-zh="六页的网站">A site of six pages</dt><dd data-zh="2,400 美元（第一页 900 美元，之后每页 300 美元）">$2,400 ($900 the first page, $300 each after)</dd></div>
-          <div data-for="site"><dt data-zh="按月维护">Kept by the month</dt><dd data-zh="每月 50 美元，含一小时的修改">$50 a month, with an hour of changes</dd></div>
+          <div data-for="site"><dt data-zh="一个六页的网站">A website of six pages</dt><dd data-zh="2,400 美元：第一页 900 美元，之后每页 300 美元">$2,400: $900 for the first page, $300 for each one after</dd></div>
+          <div data-for="site"><dt data-zh="之后由我们照看">Then we look after it</dt><dd data-zh="每月 50 美元，包括每月一小时的修改">$50 a month, with an hour of changes each month</dd></div>
           <div data-for="print"><dt data-zh="海报或卡片">A poster or a card</dt><dd>$150</dd></div>
           <div data-for="print"><dt data-zh="节目单">A programme</dt><dd>$450</dd></div>
-          <div data-for="site print"><dt data-zh="前八位创始成员">The first eight founding members</dt><dd data-zh="建造费用的一半">Half the build</dd></div>
+          <div data-for="site print"><dt data-zh="如果你是最早的八位之一">If you are one of our first eight</dt><dd data-zh="建站只收半价，同样完整的工作">We build it at half price: the same work, for half the cost</dd></div>
         </dl>
       </fieldset>
       <fieldset class="b-step" data-step="2" hidden>
-        <legend class="b-q" data-zh="是什么样的地方？">What kind of place is it?</legend>
+        <legend class="b-q" data-zh="你的人在哪里相聚？">Where do your people gather?</legend>
         <label class="b-opt"><input type="radio" name="kind" value="A studio"><span data-zh="画室或工作室">A studio</span></label>
         <label class="b-opt"><input type="radio" name="kind" value="A tea room or café"><span data-zh="茶室或咖啡馆">A tea room or café</span></label>
         <label class="b-opt"><input type="radio" name="kind" value="A house of worship"><span data-zh="礼拜的场所">A house of worship</span></label>
         <label class="b-opt"><input type="radio" name="kind" value="A school"><span data-zh="学校">A school</span></label>
         <label class="b-opt"><input type="radio" name="kind" value="A shop"><span data-zh="商店">A shop</span></label>
         <label class="b-opt"><input type="radio" name="kind" value="other"><span data-zh="别的地方">Somewhere else</span></label>
-        <label class="b-field b-other" hidden><span data-zh="是什么样的地方">What kind</span><input name="kindOther" maxlength="100"></label>
-        <label class="b-field"><span data-zh="它的名字">Its name</span><input name="place" maxlength="160"></label>
+        <label class="b-field b-other" hidden><span data-zh="是什么样的地方？">What kind of place?</span><input name="kindOther" maxlength="100"></label>
+        <label class="b-field"><span data-zh="它叫什么名字？">What is it called?</span><input name="place" maxlength="160"></label>
       </fieldset>
       <fieldset class="b-step" data-step="3" hidden>
-        <legend class="b-q" data-zh="还有什么我们该知道的？">Anything we should know?</legend>
-        <p class="b-note" data-zh="都可以留空。">All of these may stay empty.</p>
-        <label class="b-field"><span data-zh="用你自己的话">In your own words</span><textarea name="words" rows="4" maxlength="2800"></textarea></label>
-        <label class="b-field"><span data-zh="现有的网站">A website you have now</span><input name="website" type="url" inputmode="url" maxlength="300"></label>
-        <label class="b-field"><span data-zh="需要在何时之前完成">By when</span><input name="whenby" maxlength="120"></label>
+        <legend class="b-q" data-zh="还有什么想告诉我们的吗？">Is there anything else you would like us to know?</legend>
+        <p class="b-note" data-zh="这些都可以留空。">You can leave any of these empty.</p>
+        <label class="b-field"><span data-zh="用你自己的话告诉我们">Tell us in your own words</span><textarea name="words" rows="4" maxlength="2800"></textarea></label>
+        <label class="b-field"><span data-zh="你现在的网站，如果有">Your website now, if you have one</span><input name="website" type="url" inputmode="url" maxlength="300"></label>
+        <label class="b-field"><span data-zh="你需要在什么时候之前完成？">When do you need it by?</span><input name="whenby" maxlength="120"></label>
       </fieldset>
       <fieldset class="b-step" data-step="4" hidden>
-        <legend class="b-q" data-zh="Daniel 该写信到哪里？">Where can Daniel write to you?</legend>
+        <legend class="b-q" data-zh="Daniel 怎样联系你？">How can Daniel reach you?</legend>
         <label class="b-field"><span data-zh="你的名字">Your name</span><input name="name" autocomplete="name" maxlength="120"></label>
         <label class="b-field"><span data-zh="电子邮件">Your email</span><input name="email" type="email" autocomplete="email" maxlength="200"></label>
         <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
-        <p class="b-note" data-zh="Daniel 会在两个工作日内亲自回信。">Daniel writes back himself, within two working days.</p>
+        <p class="b-note" data-zh="Daniel 会在两个工作日内亲自给你回信。">Daniel will write back to you himself, within two working days.</p>
       </fieldset>
       <p class="b-row"><a class="b-back" href="#" hidden data-zh="&larr; 上一步">&larr; Back</a><span class="said" id="begin-said" role="status"></span><button type="submit" class="button b-next" data-zh="下一步 &rarr;">Next &rarr;</button></p>
     </form>
@@ -676,7 +742,7 @@ try { setLight(localStorage.getItem('stoa-theme') || 'system'); } catch (e) { se
 })();
 /* Begin: the enquiry goes to the studio, which keeps it for Daniel and says when he will write back */
 /* the tongue: each [data-zh] holds its Chinese; the English is kept on first switch */
-const TITLE = { en: document.title, zh: 'Stoa · 一家现代出版社' };
+const TITLE = { en: document.title, zh: 'Stoa · 一家新的出版社' };
 function tongue(t) {
   document.querySelectorAll('[data-zh]').forEach(el => { if (el.dataset.enHtml === undefined) el.dataset.enHtml = el.innerHTML; el.innerHTML = t === 'zh' ? el.dataset.zh : el.dataset.enHtml; });
   document.querySelectorAll('[data-theme-set]').forEach(x => { const L = { dark: ['Night', '夜间'], light: ['Day', '日间'], system: ['Same as the computer', '跟随电脑设置'] }[x.dataset.themeSet][t === 'zh' ? 1 : 0]; x.title = L; x.setAttribute('aria-label', L); });
@@ -801,31 +867,44 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   box.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
 });
 
-/* the reel (his ask, 2026-12-06): one gesture down from the front page glides a whole screen to the commons; at the commons' top,
-   a fresh gesture up glides back. Inside the commons the page scrolls as usual. On a computer only: on a phone or a touch tablet the page
-   scrolls freely, and the commons still begins on a screen of its own. Nothing moves while a page (About, a site) is open over it. */
+/* the reel (his ask, 2026-12-06; every card, after Eikona's, 2026-12-07): the front page is a screen, and each part below it a card. A card taller
+   than the screen scrolls as usual; its end is a stop; a fresh push turns to the next card, gliding a second, the card left thinning and the one
+   arriving coming clear. A fresh push up at a card's head goes back. The boundary holds whatever moved the page (his word: "I shouldn't be able
+   to sit between sections"). Carets at the foot and head say there is more. On a computer only: a phone or touch tablet scrolls freely. */
 (() => {
-  const next = document.getElementById('offer'); if (!next) return;   /* the screen under the front page (was the commons, before the offer came between) */
+  const offer = document.getElementById('offer'); if (!offer) return;
   const desk = matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
   const still = matchMedia('(prefers-reduced-motion:reduce)');
+  const cards = () => [document.querySelector('header.index'), ...offer.querySelectorAll('[data-card]'), ...[document.getElementById('commons')].filter(c => c && !c.hidden)];
   let busy = false, last = 0;
-  const at = () => next.getBoundingClientRect().top + scrollY;
-  const on = () => desk.matches && !next.hidden && !document.querySelector('.panel.open') && !document.documentElement.classList.contains('veiled');
+  const on = () => desk.matches && !document.querySelector('.panel.open') && !document.documentElement.classList.contains('veiled');
+  const top = c => Math.round(c.getBoundingClientRect().top + scrollY);
+  const end = c => Math.max(top(c), Math.round(c.getBoundingClientRect().bottom + scrollY - innerHeight));
+  const at = () => { const cs = cards(), y = scrollY; let i = 0; cs.forEach((c, k) => { if (top(c) <= y + 2) i = k; }); return i; };
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const free = () => { if (performance.now() - last > 220) busy = false; else setTimeout(free, 60); };   /* wait out a trackpad's coasting */
-  const glide = to => {
-    busy = true;
-    if (still.matches) { scrollTo(0, to); setTimeout(free, 60); return; }
-    const from = scrollY, d = to - from, t0 = performance.now(), ms = 1000;
-    const step = now => { const k = Math.min(1, (now - t0) / ms); scrollTo(0, from + d * ease(k)); k < 1 ? requestAnimationFrame(step) : free(); };
+  const free = () => { if (performance.now() - last > 220) { busy = false; mark(); } else setTimeout(free, 60); };   /* wait out a trackpad's coasting */
+  const glide = (to, from, into) => {
+    busy = true; mark(true);
+    if (from) from.classList.add('thin');
+    if (into) { into.classList.add('thin'); requestAnimationFrame(() => requestAnimationFrame(() => into.classList.remove('thin'))); }
+    const done = () => { if (from) from.classList.remove('thin'); free(); };
+    if (still.matches) { scrollTo(0, to); setTimeout(done, 60); return; }
+    const y0 = scrollY, d = to - y0, t0 = performance.now(), ms = 1000;
+    const step = now => { const k = Math.min(1, (now - t0) / ms); scrollTo(0, y0 + d * ease(k)); k < 1 ? requestAnimationFrame(step) : done(); };
     requestAnimationFrame(step);
   };
-  /* true when the reel takes the gesture. A long gesture up inside the commons stops at its top; the next one glides home */
-  const turn = (dir, fresh, px = 0) => {
-    const t = at(), y = scrollY;
-    if (dir > 0 && y < t - 2) { glide(t); return true; }
-    if (dir < 0 && y > t + 2) { if (y - px < t) { scrollTo(0, t); return true; } return false; }
-    if (dir < 0 && y > 0) { if (fresh) glide(0); return true; }
+  /* true when the reel takes the movement */
+  const turn = (dir, fresh, px) => {
+    const cs = cards(), i = at(), c = cs[i], y = scrollY;
+    if (dir > 0) {
+      const e = end(c);
+      if (y < e - 2) { if (y + px > e) { scrollTo(0, e); mark(); return true; } return false; }
+      if (i < cs.length - 1) { if (fresh) glide(top(cs[i + 1]), c, cs[i + 1]); return true; }
+      return false;
+    }
+    const t = top(c);
+    if (y > t + 2) { if (y - px < t) { scrollTo(0, t); mark(); return true; } return false; }
+    if (i > 0) { if (fresh) glide(end(cs[i - 1]), c, cs[i - 1]); return true; }
     return false;
   };
   addEventListener('wheel', e => {
@@ -840,6 +919,32 @@ document.querySelectorAll('[data-slides]').forEach(box => {
     if (!dir) return;
     if (busy || turn(dir, true, e.key.startsWith('Arrow') ? 40 : innerHeight * .9)) e.preventDefault();
   });
+  /* the boundary: a view resting across two cards is put back at the edge it came from */
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (on() && !busy) {
+      const cs = cards();
+      for (let k = 0; k < cs.length - 1; k++) {
+        const e = end(cs[k]), t = top(cs[k + 1]);
+        if (y > e + 1 && y < t - 1) { scrollTo(0, lastY >= t - 1 ? t : lastY <= e + 1 ? e : (y - e < t - y ? e : t)); break; }
+      }
+    }
+    lastY = scrollY; if (!busy) mark();
+  }, { passive: true });
+  /* the carets */
+  const svg = d => `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
+  const make = (cls, d, label, dir) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'reel-mark ' + cls; b.setAttribute('aria-label', label); b.innerHTML = svg(d);
+    b.addEventListener('click', () => { if (!busy) turn(dir, true, 0); }); document.body.appendChild(b); return b; };
+  const down = make('down', 'M9 13l7 7 7-7', 'Next', 1), up = make('up', 'M9 19l7-7 7 7', 'Back', -1);
+  function mark(hide) {
+    const show = (b, yes) => { if (yes && !b.classList.contains('on')) { b.classList.add('on', 'nudge'); setTimeout(() => b.classList.remove('nudge'), 700); } else if (!yes) b.classList.remove('on'); };
+    if (hide || !on()) { show(down, false); show(up, false); return; }
+    const cs = cards(), i = at(), y = scrollY;
+    show(down, i > 0 && i < cs.length - 1 && y >= end(cs[i]) - 2);
+    show(up, i > 0 && y <= top(cs[i]) + 2);
+  }
+  addEventListener('resize', () => mark()); setTimeout(() => mark(), 500);
 })();
 </script>
 <script>
@@ -882,7 +987,7 @@ document.querySelectorAll('[data-slides]').forEach(box => {
       if (!r.ok) throw new Error(j.error || 'not sent');
       sent = true; f.querySelectorAll('input,textarea').forEach(x => x.disabled = true); back.hidden = true;
       next.innerHTML = L('Sent', '已发送'); next.dataset.enHtml = 'Sent'; next.dataset.zh = '已发送'; said.classList.add('ok');
-      said.textContent = L(`Received. Daniel will write back by ${j.reply || 'two working days from now'}.`, '已收到。Daniel 会在两个工作日内回信。');
+      said.textContent = L(`Thank you. Daniel will write back to you by ${j.reply || 'two working days from now'}.`, '谢谢你。Daniel 会在两个工作日内给你回信。');
     } catch (err) { said.textContent = L(`Not sent (${err.message}). Please try again in a moment.`, '没有发出。请稍后再试。'); next.disabled = false; }
   });
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-open="begin-sheet"]')) setTimeout(() => show(at), 30); });
