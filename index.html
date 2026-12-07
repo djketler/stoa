@@ -326,6 +326,9 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 #begin-sheet .b-price > div[hidden]{display:none}
 #begin-sheet .b-price dt,#begin-sheet .b-price dd{margin:0;padding:.3rem 0}
 #begin-sheet .b-price dd{color:var(--ink);font-variant-numeric:tabular-nums}
+/* the places left among the first eight, read from the studio as the page opens */
+.places-left{display:block;font-variant-numeric:tabular-nums}
+.places-left[hidden]{display:none}
 #begin-sheet .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #begin-sheet .b-row{display:flex;align-items:baseline;gap:1em;margin:2.4em 0 4rem}
 #begin-sheet .b-row .said{flex:1;color:var(--grey)}#begin-sheet .b-row .said.ok{color:var(--ink)}
@@ -514,7 +517,7 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
       <dt data-zh="节目单">A programme</dt><dd>$450</dd>
       <dt data-zh="第二种语言">A second language</dt><dd data-zh="另加建站费用的一半">Half the building price again, added on</dd>
       <dt data-zh="其他一切">Anything else</dt><dd data-zh="每小时 110 美元，事先报价">$110 an hour, quoted first</dd>
-      <dt data-zh="我们最早的八位成员">Our first eight members</dt><dd data-zh="建站半价，同样完整的工作；月费永远不涨">Half price to build, for the same work; their monthly price never goes up</dd>
+      <dt><span data-zh="我们最早的八位成员">Our first eight members</span><span class="places-left" hidden></span></dt><dd data-zh="建站半价，同样完整的工作；月费永远不涨">Half price to build, for the same work; their monthly price never goes up</dd>
     </dl>
   </section>
   <!-- Begin: the one way in; the sheet lands on Daniel's desk as an enquiry, and he writes back -->
@@ -637,16 +640,17 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
           <div data-for="site"><dt data-zh="之后由我们照看">Then we look after it</dt><dd data-zh="每月 50 美元，包括每月一小时的修改">$50 a month, with an hour of changes each month</dd></div>
           <div data-for="print"><dt data-zh="海报或卡片">A poster or a card</dt><dd>$150</dd></div>
           <div data-for="print"><dt data-zh="节目单">A programme</dt><dd>$450</dd></div>
-          <div data-for="site print"><dt data-zh="如果你是最早的八位之一">If you are one of our first eight</dt><dd data-zh="建站只收半价，同样完整的工作">We build it at half price: the same work, for half the cost</dd></div>
+          <div data-for="site print"><dt><span data-zh="如果你是最早的八位之一">If you are one of our first eight</span><span class="places-left" hidden></span></dt><dd data-zh="建站只收半价，同样完整的工作">We build it at half price: the same work, for half the cost</dd></div>
         </dl>
       </fieldset>
       <fieldset class="b-step" data-step="2" hidden>
         <legend class="b-q" data-zh="你的人在哪里相聚？">Where do your people gather?</legend>
-        <label class="b-opt"><input type="radio" name="kind" value="A studio"><span data-zh="画室或工作室">A studio</span></label>
-        <label class="b-opt"><input type="radio" name="kind" value="A tea room or café"><span data-zh="茶室或咖啡馆">A tea room or café</span></label>
-        <label class="b-opt"><input type="radio" name="kind" value="A house of worship"><span data-zh="礼拜的场所">A house of worship</span></label>
+        <!-- in order of who usually has most to spend (his word, 2026-12-07) -->
         <label class="b-opt"><input type="radio" name="kind" value="A school"><span data-zh="学校">A school</span></label>
+        <label class="b-opt"><input type="radio" name="kind" value="A house of worship"><span data-zh="礼拜的场所">A house of worship</span></label>
         <label class="b-opt"><input type="radio" name="kind" value="A shop"><span data-zh="商店">A shop</span></label>
+        <label class="b-opt"><input type="radio" name="kind" value="A tea room or café"><span data-zh="茶室或咖啡馆">A tea room or café</span></label>
+        <label class="b-opt"><input type="radio" name="kind" value="A studio"><span data-zh="画室或工作室">A studio</span></label>
         <label class="b-opt"><input type="radio" name="kind" value="other"><span data-zh="别的地方">Somewhere else</span></label>
         <label class="b-field b-other" hidden><span data-zh="是什么样的地方？">What kind of place?</span><input name="kindOther" maxlength="100"></label>
         <label class="b-field"><span data-zh="它叫什么名字？">What is it called?</span><input name="place" maxlength="160"></label>
@@ -955,6 +959,13 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   const steps = [...f.querySelectorAll('.b-step')], next = f.querySelector('.b-next'), back = f.querySelector('.b-back'), count = document.querySelector('#begin-sheet .b-count');
   const said = document.getElementById('begin-said'), zh = () => document.documentElement.lang.startsWith('zh');
   const L = (en, z) => zh() ? z : en;
+  /* the first eight, counted live: "6 of 8 places left"; nothing is shown if the studio cannot be reached */
+  fetch(API + '/api/places').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || typeof d.left !== 'number') return;
+    const en = d.left ? `${d.left} of ${d.of} place${d.left === 1 ? '' : 's'} left` : `All ${d.of} places are taken`;
+    const z = d.left ? `${d.of} 个名额，还剩 ${d.left} 个` : `${d.of} 个名额都已满`;
+    document.querySelectorAll('.places-left').forEach(el => { el.dataset.enHtml = en; el.dataset.zh = z; el.innerHTML = L(en, z); el.hidden = false; });
+  }).catch(() => {});
   let at = 0, sent = false;
   const need = () => (f.querySelector('input[name="needs"]:checked') || {}).value;
   const ready = () => at === 0 ? !!need() : at === 3 ? !!f.elements.namedItem('name').value.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.elements.namedItem('email').value.trim()) : true;
