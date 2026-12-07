@@ -15,7 +15,8 @@
    The words, and their Chinese, are a draft for Daniel's reading. */
 @font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist/GeistMono-Variable.woff2) format("woff2")}
 :root{--ink:rgba(0,0,0,.75);--grey:rgba(0,0,0,.4);--faint:rgba(0,0,0,.25);--rule:rgba(0,0,0,.6);--hair:rgba(0,0,0,.18);--paper:#fbf8f6;--shadow:rgba(0,0,0,.25);--grain:.08;--blend:multiply;color-scheme:light;
-  --kis:"adobe-kis-display","Songti SC","Noto Serif SC",Georgia,serif;--serif:var(--kis);--mono:"Geist Mono","PingFang SC","Hiragino Sans GB","Noto Sans SC",ui-monospace,Menlo,monospace}
+  /* Geist Mono in place of Adobe Kis, for now (his word, 2026-12-06: "replace every Adobe Kis text with Geist Mono for now"); Kis was 'adobe-kis-display','Songti SC','Noto Serif SC',Georgia,serif */
+  --kis:var(--mono);--serif:var(--kis);--mono:"Geist Mono","PingFang SC","Hiragino Sans GB","Noto Sans SC",ui-monospace,Menlo,monospace}
 /* night: the light follows the computer unless the reader chooses Day or Night (Xin Wen's night paper and ink) */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:hsl(48 25% 92% / .82);--grey:hsl(48 25% 92% / .4);--faint:hsl(48 25% 92% / .25);--rule:hsl(48 25% 92% / .5);--hair:hsl(48 25% 92% / .18);--paper:hsl(60 4% 6%);--shadow:rgba(0,0,0,.6);--grain:.05;--blend:screen;color-scheme:dark}}
 :root[data-theme="dark"]{--ink:hsl(48 25% 92% / .82);--grey:hsl(48 25% 92% / .4);--faint:hsl(48 25% 92% / .25);--rule:hsl(48 25% 92% / .5);--hair:hsl(48 25% 92% / .18);--paper:hsl(60 4% 6%);--shadow:rgba(0,0,0,.6);--grain:.05;--blend:screen;color-scheme:dark}
@@ -38,26 +39,16 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 
 /* the index: our name, large; under it the projects, set as a book's contents (a number, the title, its tier and year), in columns (his ask, 2026-12-05) */
 .index{padding:1rem 1rem 6rem}
-/* the front page's detail, under the pile (his ask, 2026-12-06: "explanatory detail below in the style of our other pages", after 1of1studio's project pages):
-   a colophon, an overview, the tiers, how we work and the contents, on the foot's twelve columns, resting above the foot */
-.index{display:flex;flex-direction:column}
-.detail{margin-top:auto;padding-top:3.3rem;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1rem;align-items:start}
-.detail > div{grid-column:span 2}.detail > .wide{grid-column:span 3}
-.detail .k{color:var(--grey)}
-.detail ol{list-style:none;margin:0;padding:0}
-.detail ol a{display:grid;grid-template-columns:2.6em 1fr;cursor:pointer}
-.detail ol a:hover{color:var(--grey)}
-@media (max-width:767px){.detail{grid-template-columns:1fr;row-gap:1.1em}.detail > div,.detail > .wide{grid-column:1}}
-.index h1{font:italic 400 6rem/1.05 var(--kis);letter-spacing:-.01em}
+.index h1{font:400 6rem/1.05 var(--kis);letter-spacing:-.01em}
 .index a{cursor:pointer}
 /* the projects as cards (his ask, 2026-12-05, after a public demo; made as our freeform-01): a picture of each site on a card,
    laid loose and a little turned; on a computer a card can be picked up and moved, and a click that does not move it opens the project */
 .pile{position:relative;margin-top:3.3rem;container-type:inline-size;isolation:isolate} /* isolate: a card raised by dragging stays above the other card, never above an open page */
 .pile figure{position:absolute;left:0;top:0;margin:0;width:calc(var(--s) * 1%);transform:translate(calc(var(--x) * 1cqw),calc(var(--y) * 1cqw)) rotate(calc(var(--r) * 1deg));
-  padding:.45rem .45rem .5rem;border:1px solid var(--grey);border-radius:.7rem;background:var(--paper);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .5s}
+  padding:.45rem;border:1px solid var(--grey);border-radius:.7rem;background:var(--paper);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .5s}
 .pile figure.held{cursor:grabbing}
 .pile img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:.35rem;pointer-events:none}
-.pile figcaption{margin-top:.45rem}
+/* the screens alone (his ask, 2026-12-06: "get rid of the little titles and leave the images alone: they look like screens"): no caption; the card's frame stays, even on all four sides (his "No, not frame off"); the name is in each picture's alt and its panel */
 /* each card has the site by day and by night, and shows the one that matches Stoa's own light (his ask, 2026-12-05) */
 .pile .night,.plates .night{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pile .day,:root:not([data-theme="light"]) .plates .day{display:none}:root:not([data-theme="light"]) .pile .night,:root:not([data-theme="light"]) .plates .night{display:block}}
@@ -72,11 +63,14 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 /* Xin Wen's two switches: the light (Night, Day, Same as the computer) at the foot's right, the tongue (EN, 中文) at the top right */
 .crown{position:fixed;top:1rem;right:1rem;z-index:5}
 .foot .tools{grid-column:span 3;display:flex;justify-content:flex-end;gap:.9rem;align-items:center}
-.light-switch,.tongue{display:flex;gap:2px;align-items:center}
-.light-switch button,.tongue button{display:flex;align-items:center;justify-content:center;height:24px;padding:0;border:1px solid transparent;background:none;color:var(--grey);cursor:pointer;font:inherit;line-height:1;transition:color .2s,border-color .2s}
-.light-switch button{width:26px}.tongue button{padding:0 7px}
+/* the light switch and the tongue on the buttons' measure (his ask, 2026-12-06: "appropriate sizes and shapes, relative to the rest of the site"):
+   the frame, padding and line of About and Sign in, in rem so they grow with the type; the icons one line high, their strokes as thick as the frame */
+.light-switch,.tongue{display:flex;gap:.3rem;align-items:center}
+.light-switch button,.tongue button{display:flex;align-items:center;justify-content:center;padding:.4rem .6rem;border:.1rem solid transparent;background:none;color:var(--grey);cursor:pointer;font:inherit;font-weight:500;line-height:1.1;transition:color .2s,border-color .2s}
+.light-switch button{padding:.4rem}
+.light-switch svg{display:block;width:1.1em;height:1.1em}
 .light-switch button:hover,.tongue button:hover{color:var(--ink)}
-.light-switch button.on,.tongue button.on{color:var(--ink);border-color:var(--hair)}
+.light-switch button.on,.tongue button.on{color:var(--ink);border-color:var(--grey)}
 .button{display:inline-block;font-weight:500;border:.1rem solid var(--grey);padding:.4rem .6rem;line-height:1.1;cursor:pointer;background:none;color:inherit;font-family:inherit;font-size:inherit}
 
 /* a panel: the whole window, its paper a little clear, the front page blurred beneath (his ask, 2026-12-06, after the template's Information page) */
@@ -154,6 +148,20 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 .ss .btn.b-prev{left:15px}.ss .btn.b-prev::before{transform:translate(-30%,-50%) rotate(45deg)}
 .ss .btn.b-next{right:15px}.ss .btn.b-next::before{transform:translate(-70%,-50%) rotate(-135deg)}
 
+/* what we offer (his ask, 2026-12-06: "these should be below… more information on what we offer in practice"): a screen of its own
+   under the front page, before the commons, in 1of1studio's project manner: labelled columns, then the tiers and how working with us goes */
+.offer{box-sizing:border-box;min-height:100vh;min-height:100svh;padding:3.3rem 1rem 9rem}
+.offer section{margin-top:3.3em}.offer section:first-child{margin-top:0}
+.offer .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1rem;align-items:start}
+.offer .cols > div{grid-column:span 4}.offer .cols > .half{grid-column:span 6}
+.offer .k{color:var(--grey)}
+.offer ol{list-style:none;margin:0;padding:0}
+.offer ol li{display:grid;grid-template-columns:2.6em 1fr;margin-bottom:.8em}
+.offer ol a{cursor:pointer}.offer ol a:hover,.offer .eg a:hover{color:var(--grey)}
+.offer .tier .n{font:400 1.9rem/1.08 var(--kis);letter-spacing:-.005em;margin-bottom:.4rem}
+.offer .eg{margin-top:.6rem;color:var(--grey)}.offer .eg a{color:var(--ink);cursor:pointer}
+@media (max-width:767px){.offer{padding:3.3rem .7rem 14rem}.offer .cols{grid-template-columns:1fr;row-gap:1.6em}.offer .cols > div,.offer .cols > .half{grid-column:1}.offer .two{grid-template-columns:1fr;gap:.6rem}}
+
 /* the commons (his "Yes, build them", 2026-12-06): the guild's roll, what is on, notices, and things for sale, beneath Stoa's own work.
    It comes from the studio's board, only what Stoa has read; a part with nothing in it is not shown. The foot takes a ground of paper so the band passes under it. */
 .foot{background:color-mix(in srgb,var(--paper) 72%,transparent);-webkit-backdrop-filter:blur(1rem);backdrop-filter:blur(1rem)}
@@ -177,7 +185,7 @@ a.c-card:hover{border-color:var(--ink)}
 @media (max-width:767px){.commons{padding:0 .7rem 12rem}.c-cards{grid-template-columns:1fr}.commons .two{grid-template-columns:1fr;gap:.6rem}}
 @media (max-width:767px){
   body{font-size:var(--reading)}
-  .index{padding:.7rem .7rem 14rem}  /* clear of the foot, with the detail at the page's end */
+  .index{padding:.7rem .7rem 9rem}
   .index h1{font-size:4rem}
   .pile{margin-top:2.2rem;height:auto!important;display:flex;flex-direction:column;gap:1.4rem}
   .pile figure{position:relative;width:100%;transform:rotate(calc(var(--r) * .5deg));cursor:pointer}
@@ -275,17 +283,30 @@ html.veiled,html.veiled body{overflow:hidden}
 <header class="index">
   <h1><a data-open="about">Stoa</a></h1>
   <div class="pile" data-pile>
-    <figure data-open="xin-wen" style="--x:4;--y:0;--s:34;--r:-2;z-index:2"><img class="day" src="img/xw-day.jpg" width="1600" height="1066" alt="Xin Wen's front page by day"><img class="night" src="img/xw-night.jpg" width="1600" height="1066" alt="Xin Wen's front page by night"><figcaption data-zh="01—温欣，画家">01—Xin Wen, Painter</figcaption></figure>
-    <figure data-open="eikona" style="--x:30;--y:3.2;--s:34;--r:2;z-index:3"><img class="day" src="img/ek-day.jpg" width="1600" height="1066" alt="Eikona's front page by day"><img class="night" src="img/ek-night.jpg" width="1600" height="1066" alt="Eikona's front page by night"><figcaption data-zh="02—Eikona，艺术之家">02—Eikona, an Art House</figcaption></figure>
-  </div>
-  <div class="detail">
-    <div data-zh="Stoa<br>一家现代出版社<br>温哥华<br>2026">Stoa<br>A Modern Press<br>Vancouver<br>2026</div>
-    <div class="wide"><div class="k" data-zh="概述">Overview</div><div data-zh="每个网站都由我们亲手建造。无论是画家、商店、教会、学校，还是写作的人，我们都以同一种设计语言为每个网站排印。打开一个网站，就能看到它在线的样子。">We build every site ourselves, and set each one, whether for a painter, a shop, a church, a school or a writer, in one design language. Open a site to see it live.</div></div>
-    <div><div class="k" data-zh="方案">Tiers</div>Folio<br>Studio<br>House</div>
-    <div><div class="k" data-zh="合作方式">Working with Us</div><div data-zh="你自己的登录<br>在我们给出的选项内调整<br>便条，在原处回复<br>按月维护">Your own sign-in<br>Options we give<br>Notes, answered in place<br>Kept by the month</div></div>
-    <div class="wide"><div class="k" data-zh="目录">Contents</div><ol><li><a data-open="xin-wen"><span>01</span><span data-zh="温欣，画家">Xin Wen, Painter</span></a></li><li><a data-open="eikona"><span>02</span><span data-zh="Eikona，艺术之家">Eikona, an Art House</span></a></li><li><a data-open="about"><span>03</span><span data-zh="关于">About</span></a></li></ol></div>
+    <figure data-open="xin-wen" style="--x:4;--y:0;--s:34;--r:-2;z-index:2"><img class="day" src="img/xw-day.jpg" width="1600" height="1066" alt="Xin Wen's front page by day"><img class="night" src="img/xw-night.jpg" width="1600" height="1066" alt="Xin Wen's front page by night"></figure>
+    <figure data-open="eikona" style="--x:30;--y:3.2;--s:34;--r:2;z-index:3"><img class="day" src="img/ek-day.jpg" width="1600" height="1066" alt="Eikona's front page by day"><img class="night" src="img/ek-night.jpg" width="1600" height="1066" alt="Eikona's front page by night"></figure>
   </div>
 </header>
+
+<div class="offer" id="offer">
+  <section><div class="two tight">
+    <div><div class="k" data-zh="出版社">The Press</div><div data-zh="Stoa<br>一家现代出版社<br>温哥华<br>2026">Stoa<br>A Modern Press<br>Vancouver<br>2026</div></div>
+    <div class="cols"><div class="half"><div class="k" data-zh="概述">Overview</div><div data-zh="每个网站都由我们亲手建造。无论是画家、商店、教会、学校，还是写作的人，我们都以同一种设计语言为每个网站排印。">We build every site ourselves, and set each one, whether for a painter, a shop, a church, a school or a writer, in one design language.</div></div>
+    <div class="half"><div class="k" data-zh="目录">Contents</div><ol><li><a data-open="xin-wen"><span>01</span></a><a data-open="xin-wen" data-zh="温欣，画家">Xin Wen, Painter</a></li><li><a data-open="eikona"><span>02</span></a><a data-open="eikona" data-zh="Eikona，艺术之家">Eikona, an Art House</a></li><li><a data-open="about"><span>03</span></a><a data-open="about" data-zh="关于">About</a></li></ol></div></div>
+  </div></section>
+  <section><hr><div class="two tight"><div data-zh="方案">Tiers</div><div class="cols">
+    <div class="tier"><div class="n">Folio</div><div data-zh="一个人，一组作品，一种语言。首页、作品、关于、联系。">One person, one body of work, one tongue. A front page, the works, About, Contact.</div></div>
+    <div class="tier"><div class="n">Studio</div><div data-zh="常规页面，作品各有展台，日夜两种光线，两种语言。">General pages, works on stages, day and night, two tongues.</div><div class="eg"><span data-zh="如">As</span> <a data-open="xin-wen" data-zh="温欣，画家">Xin Wen, Painter</a></div></div>
+    <div class="tier"><div class="n">House</div><div data-zh="一座有展室、边栏和抽屉的家，一位向导、朗读、会员。">A house with rooms, rails and drawers, a guide, readings, members.</div><div class="eg"><span data-zh="如">As</span> <a data-open="eikona" data-zh="Eikona，艺术之家">Eikona, an Art House</a></div></div>
+  </div></div></section>
+  <section><hr><div class="two tight"><div data-zh="合作方式">Working with Us</div><ol>
+    <li><span>01</span><span data-zh="每个网站都由我们亲手建造。">We build every site ourselves.</span></li>
+    <li><span>02</span><span data-zh="你在我们的工作室里，用你自己的登录看到你的网站。">You see yours in our studio, behind your own sign-in.</span></li>
+    <li><span>03</span><span data-zh="你在我们给出的选项内调整它。">You adjust it within the options we give.</span></li>
+    <li><span>04</span><span data-zh="在你的工作室里，你可以在自己的网站上留下便条；我们会在原处一一回复。三种方案都可以。">From your studio you can leave notes on your own site; we answer each one there. In every tier.</span></li>
+    <li><span>05</span><span data-zh="如你愿意，可按月维护。">Kept by the month, if you wish.</span></li>
+  </ol></div></section>
+</div>
 
 <main class="commons" id="commons" hidden>
   <section><hr><div class="two lead"><div data-zh="柱廊">The Stoa</div><div><p data-zh="Stoa 是一个由多种行业组成的行会。每位成员都凭自己的一件作品列入名册；以下是他们摆出来的东西：正在进行的活动、告示和出售的物品。">Stoa is a guild of many trades. Each member is on the roll by one work of their own; below is what they set out: what is on, their notices, and things for sale.</p><p><a href="#" data-cal data-zh="把日程加入你的日历">Add what is on to your calendar</a></p></div></div></section>
@@ -560,7 +581,7 @@ document.querySelectorAll('[data-slides]').forEach(box => {
    a fresh gesture up glides back. Inside the commons the page scrolls as usual. On a computer only: on a phone or a touch tablet the page
    scrolls freely, and the commons still begins on a screen of its own. Nothing moves while a page (About, a site) is open over it. */
 (() => {
-  const next = document.getElementById('commons'); if (!next) return;
+  const next = document.getElementById('offer'); if (!next) return;   /* the screen under the front page (was the commons, before the offer came between) */
   const desk = matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
   const still = matchMedia('(prefers-reduced-motion:reduce)');
   let busy = false, last = 0;
