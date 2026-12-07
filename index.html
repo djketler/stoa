@@ -38,6 +38,16 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 
 /* the index: our name, large; under it the projects, set as a book's contents (a number, the title, its tier and year), in columns (his ask, 2026-12-05) */
 .index{padding:1rem 1rem 6rem}
+/* the front page's detail, under the pile (his ask, 2026-12-06: "explanatory detail below in the style of our other pages", after 1of1studio's project pages):
+   a colophon, an overview, the tiers, how we work and the contents, on the foot's twelve columns, resting above the foot */
+.index{display:flex;flex-direction:column}
+.detail{margin-top:auto;padding-top:3.3rem;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1rem;align-items:start}
+.detail > div{grid-column:span 2}.detail > .wide{grid-column:span 3}
+.detail .k{color:var(--grey)}
+.detail ol{list-style:none;margin:0;padding:0}
+.detail ol a{display:grid;grid-template-columns:2.6em 1fr;cursor:pointer}
+.detail ol a:hover{color:var(--grey)}
+@media (max-width:767px){.detail{grid-template-columns:1fr;row-gap:1.1em}.detail > div,.detail > .wide{grid-column:1}}
 .index h1{font:italic 400 6rem/1.05 var(--kis);letter-spacing:-.01em}
 .index a{cursor:pointer}
 /* the projects as cards (his ask, 2026-12-05, after a public demo; made as our freeform-01): a picture of each site on a card,
@@ -167,7 +177,7 @@ a.c-card:hover{border-color:var(--ink)}
 @media (max-width:767px){.commons{padding:0 .7rem 12rem}.c-cards{grid-template-columns:1fr}.commons .two{grid-template-columns:1fr;gap:.6rem}}
 @media (max-width:767px){
   body{font-size:var(--reading)}
-  .index{padding:.7rem .7rem 9rem}
+  .index{padding:.7rem .7rem 14rem}  /* clear of the foot, with the detail at the page's end */
   .index h1{font-size:4rem}
   .pile{margin-top:2.2rem;height:auto!important;display:flex;flex-direction:column;gap:1.4rem}
   .pile figure{position:relative;width:100%;transform:rotate(calc(var(--r) * .5deg));cursor:pointer}
@@ -267,6 +277,13 @@ html.veiled,html.veiled body{overflow:hidden}
   <div class="pile" data-pile>
     <figure data-open="xin-wen" style="--x:4;--y:0;--s:34;--r:-2;z-index:2"><img class="day" src="img/xw-day.jpg" width="1600" height="1066" alt="Xin Wen's front page by day"><img class="night" src="img/xw-night.jpg" width="1600" height="1066" alt="Xin Wen's front page by night"><figcaption data-zh="01—温欣，画家">01—Xin Wen, Painter</figcaption></figure>
     <figure data-open="eikona" style="--x:30;--y:3.2;--s:34;--r:2;z-index:3"><img class="day" src="img/ek-day.jpg" width="1600" height="1066" alt="Eikona's front page by day"><img class="night" src="img/ek-night.jpg" width="1600" height="1066" alt="Eikona's front page by night"><figcaption data-zh="02—Eikona，艺术之家">02—Eikona, an Art House</figcaption></figure>
+  </div>
+  <div class="detail">
+    <div data-zh="Stoa<br>一家现代出版社<br>温哥华<br>2026">Stoa<br>A Modern Press<br>Vancouver<br>2026</div>
+    <div class="wide"><div class="k" data-zh="概述">Overview</div><div data-zh="每个网站都由我们亲手建造。无论是画家、商店、教会、学校，还是写作的人，我们都以同一种设计语言为每个网站排印。打开一个网站，就能看到它在线的样子。">We build every site ourselves, and set each one, whether for a painter, a shop, a church, a school or a writer, in one design language. Open a site to see it live.</div></div>
+    <div><div class="k" data-zh="方案">Tiers</div>Folio<br>Studio<br>House</div>
+    <div><div class="k" data-zh="合作方式">Working with Us</div><div data-zh="你自己的登录<br>在我们给出的选项内调整<br>便条，在原处回复<br>按月维护">Your own sign-in<br>Options we give<br>Notes, answered in place<br>Kept by the month</div></div>
+    <div class="wide"><div class="k" data-zh="目录">Contents</div><ol><li><a data-open="xin-wen"><span>01</span><span data-zh="温欣，画家">Xin Wen, Painter</span></a></li><li><a data-open="eikona"><span>02</span><span data-zh="Eikona，艺术之家">Eikona, an Art House</span></a></li><li><a data-open="about"><span>03</span><span data-zh="关于">About</span></a></li></ol></div>
   </div>
 </header>
 
