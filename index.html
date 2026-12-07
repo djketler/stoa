@@ -292,6 +292,14 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
   .offer form.begin.ruled label:not(.hp){grid-template-columns:1fr}
 }
 </style>
+<style id="plus-card">
+/* The plus card (2026-12-07, his "get rid of the three altogether, back to the original, but there would be a third website preview with a 'plus'
+   implying making their own site"; online on his "Yes, put it online"): the list gone; the pile as it was; a third card, a blank screen with a plus, goes to Begin. */
+.pile .plus .screen{display:grid;place-items:center;width:100%;aspect-ratio:3/2;border-radius:.35rem;background:color-mix(in srgb,var(--ink) 4%,var(--paper));pointer-events:none}
+.pile .plus .sign{font:200 calc(var(--t-display,4.4rem) * 1.5)/1 var(--mono);color:var(--grey);transition:color .45s cubic-bezier(.3,0,.2,1)}
+@media (hover:hover) and (pointer:fine){.pile .plus:hover .sign{color:var(--ink)}}
+.pile .plus:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+</style>
 </head>
 <body>
 <div class="veil" id="veil" aria-hidden="true">
@@ -362,18 +370,10 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
   <h1><a data-open="about" class="sheen">Stoa</a></h1>
   <p class="tag" data-zh="一家现代出版社">A modern press</p>
   <p class="tag plain" data-zh="为聚集众人的地方制作网站和印刷品，亲手制作，长久照看。">Websites and print for places that gather people, made by hand and kept.</p>
-  <div class="first">
-  <div class="lead">
-  <ol class="made" aria-label="What we have made">
-    <li><a data-open="xin-wen" href="#xin-wen"><span class="n">01</span><span class="nm">Xin Wen</span><span class="w" data-zh="画家的网站">A painter&rsquo;s site</span><span class="t">Studio</span><span class="y">2026</span></a></li>
-    <li><a data-open="eikona" href="#eikona"><span class="n">02</span><span class="nm">Eikona</span><span class="w" data-zh="一座艺术之家">An art house</span><span class="t">House</span><span class="y">2026</span></a></li>
-    <li><a href="#begin"><span class="n">03</span><span class="nm" data-zh="你的地方">Your place</span><span class="w" data-zh="告诉我们它需要什么">Tell us what it needs</span><span class="t"></span><span class="y">&rarr;</span></a></li>
-  </ol>
-  </div>
   <div class="pile" data-pile>
-    <figure data-open="xin-wen" style="--x:2;--y:0;--s:66;--r:-2;z-index:2"><img class="day" src="img/xw-day.jpg" width="1600" height="1066" alt="Xin Wen's front page by day"><img class="night" src="img/xw-night.jpg" width="1600" height="1066" alt="Xin Wen's front page by night"></figure>
-    <figure data-open="eikona" style="--x:30;--y:16;--s:66;--r:2;z-index:3"><img class="day" src="img/ek-day.jpg" width="1600" height="1066" alt="Eikona's front page by day"><img class="night" src="img/ek-night.jpg" width="1600" height="1066" alt="Eikona's front page by night"></figure>
-  </div>
+    <figure data-open="xin-wen" style="--x:4;--y:0;--s:34;--r:-2;z-index:2"><img class="day" src="img/xw-day.jpg" width="1600" height="1066" alt="Xin Wen's front page by day"><img class="night" src="img/xw-night.jpg" width="1600" height="1066" alt="Xin Wen's front page by night"></figure>
+    <figure data-open="eikona" style="--x:30;--y:3.2;--s:34;--r:2;z-index:3"><img class="day" src="img/ek-day.jpg" width="1600" height="1066" alt="Eikona's front page by day"><img class="night" src="img/ek-night.jpg" width="1600" height="1066" alt="Eikona's front page by night"></figure>
+    <figure class="plus" data-begin role="link" tabindex="0" aria-label="Your own site: begin" style="--x:56;--y:6.4;--s:34;--r:-1;z-index:1"><span class="screen"><span class="sign" aria-hidden="true">+</span></span></figure>
   </div>
 </header>
 
@@ -785,6 +785,13 @@ document.querySelectorAll('[data-slides]').forEach(box => {
     if (busy || turn(dir, true, e.key.startsWith('Arrow') ? 40 : innerHeight * .9)) e.preventDefault();
   });
 })();
+</script>
+<script>
+/* the plus card goes to Begin (a card that was dragged does not: the pile's own click guard stops it first) */
+document.querySelectorAll('[data-begin]').forEach(c => {
+  const go = () => { const b = document.getElementById('begin'); if (b) b.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+  c.addEventListener('click', go); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+});
 </script>
 </body>
 </html>
