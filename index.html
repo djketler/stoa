@@ -11,16 +11,21 @@
 <link rel="apple-touch-icon" href="mark/apple-touch-icon.png?v=2">
 <!-- Adobe Kis Display (Robert Slimbach, Adobe Originals), italic and upright, from Adobe Fonts: the index (his ask, 2026-12-05: "Try Adobe Kis for this") -->
 <link rel="stylesheet" href="https://use.typekit.net/zja8zoy.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&display=swap" rel="stylesheet">
 <style>
 /* Stoa's own front page, set on template graphic-03 as Daniel asked (2026-12-05), first in Geist Serif; since his word of 2026-12-06 ("no longer use this serif font anywhere") every title is Adobe Kis Display, italic and upright.
    An index set as a colophon in large italics on grainy paper; each line opens a panel from the right.
-   Type: Adobe Kis Display (Adobe Fonts) and Geist Mono (SIL Open Font License, fonts/geist/OFL.txt). Pictures: our own photographs of the sites we built.
+   Type: Geist (SIL Open Font License, fonts/geist/OFL.txt), its Chinese in Noto Sans SC (SIL Open Font License, from Google Fonts). Pictures: our own photographs of the sites we built.
    Day and night, and English and Chinese, switch as on Xin Wen's site (his ask, 2026-12-05): the same icons, the same words, kept on the device.
    The words, and their Chinese, are a draft for Daniel's reading. */
 @font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist/GeistMono-Variable.woff2) format("woff2")}
+/* the front page in Geist, its Chinese in Noto Sans SC (his "C, Geist", then "Yes, go live", 2026-12-07); --mono keeps its name */
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist/Geist-Variable.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/geist/Geist-Italic-Variable.woff2) format("woff2")}
 :root{--ink:rgba(0,0,0,.75);--grey:rgba(0,0,0,.4);--faint:rgba(0,0,0,.25);--rule:rgba(0,0,0,.6);--hair:rgba(0,0,0,.18);--paper:#fbf8f6;--shadow:rgba(0,0,0,.25);--grain:.08;--blend:multiply;color-scheme:light;
   /* Geist Mono in place of Adobe Kis, for now (his word, 2026-12-06: "replace every Adobe Kis text with Geist Mono for now"); Kis was 'adobe-kis-display','Songti SC','Noto Serif SC',Georgia,serif */
-  --kis:var(--mono);--serif:var(--kis);--mono:"Geist Mono","PingFang SC","Hiragino Sans GB","Noto Sans SC",ui-monospace,Menlo,monospace}
+  --kis:var(--mono);--serif:var(--kis);--mono:"Geist","Noto Sans SC",system-ui,sans-serif}
 /* night: the light follows the computer unless the reader chooses Day or Night (Xin Wen's night paper and ink) */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:hsl(48 25% 92% / .82);--grey:hsl(48 25% 92% / .4);--faint:hsl(48 25% 92% / .25);--rule:hsl(48 25% 92% / .5);--hair:hsl(48 25% 92% / .18);--paper:hsl(60 4% 6%);--shadow:rgba(0,0,0,.6);--grain:.05;--blend:screen;color-scheme:dark}}
 :root[data-theme="dark"]{--ink:hsl(48 25% 92% / .82);--grey:hsl(48 25% 92% / .4);--faint:hsl(48 25% 92% / .25);--rule:hsl(48 25% 92% / .5);--hair:hsl(48 25% 92% / .18);--paper:hsl(60 4% 6%);--shadow:rgba(0,0,0,.6);--grain:.05;--blend:screen;color-scheme:dark}
