@@ -40,6 +40,19 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 /* the index: our name, large; under it the projects, set as a book's contents (a number, the title, its tier and year), in columns (his ask, 2026-12-05) */
 .index{padding:1rem 1rem 6rem}
 .index h1{font:400 6rem/1.05 var(--kis);letter-spacing:-.01em}
+/* our name sits above the cards, so a card dragged over it passes beneath (his ask, 2026-12-06); only the word itself takes a press, so a card under the line can still be picked up */
+.index h1{position:relative;z-index:1;pointer-events:none}.index h1 a{pointer-events:auto}
+/* our name in the plate's sheen, as the impression ends (his ask, 2026-12-06: "the same effect as what the Palladio image has when its animation ends"):
+   the wet ink, thickened and soft at .55, under the whole word; the crisp print over the whole word.
+   Measures are the plate's, set against a letter's stroke instead of an engraved line */
+.sheen{position:relative;display:inline-block}
+.sheen .wet{position:absolute;left:0;top:0;opacity:.4;-webkit-text-stroke:.012em currentColor;filter:blur(.014em)}  /* slight: ink just spreading into the paper (his word, 2026-12-06: "more the slight sheen… it looked like ink") */
+/* the name goes soft under the hand, as Xin Wen's and Eikona's do (his ask, 2026-12-06: "let it blur like our other sites"): their 2px at their size, here in proportion,
+   lighter ink, 620ms into the blur and 220ms back; pointers only */
+.sheen{transition:filter 220ms cubic-bezier(.5,0,.5,1),opacity 220ms cubic-bezier(.5,0,.5,1)}
+@media (hover:hover) and (pointer:fine){.sheen:hover{filter:blur(.03em);opacity:.82;transition:filter 620ms cubic-bezier(.5,0,.5,1),opacity 620ms cubic-bezier(.5,0,.5,1)}}
+@media (prefers-reduced-motion:reduce){.sheen{transition:none}}
+.sheen .dry{display:block} /* the whole word crisp, the soft ink beneath it (his word, 2026-12-06: "Whole word crisp") */
 .index a{cursor:pointer}
 /* the projects as cards (his ask, 2026-12-05, after a public demo; made as our freeform-01): a picture of each site on a card,
    laid loose and a little turned; on a computer a card can be picked up and moved, and a click that does not move it opens the project */
@@ -88,8 +101,10 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 .panel .show.big{height:auto;aspect-ratio:1600/1067;margin:5.5em 0}
 /* a site shown live: its front page, working, at the size it is made for (a 1440 laptop, a 390 phone) scaled to the panel's width.
    The panel is the whole window (his asks, 2026-12-05 and -06), and links that leave the front page do nothing. */
-.live{position:relative;overflow:hidden;margin:5.5em 0;aspect-ratio:1440/900;background:var(--faint)}
-.live iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;background:#fff}
+/* the live site in the card shape it has on the front page (his ask, 2026-12-06: "the same card shape as before opening, since it looks like a screen"):
+   a frame of paper with the grey line and round corners, the site inside with its own smaller corners */
+.live{position:relative;overflow:hidden;margin:5.5em 0;aspect-ratio:1440/900;box-sizing:content-box;padding:.45rem;border:1px solid var(--grey);border-radius:.7rem;background:var(--paper);transition:background .5s}
+.live iframe{position:absolute;left:.45rem;top:.45rem;width:1440px;height:900px;border:0;transform-origin:0 0;background:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .two.tight{gap:.5rem}
 .panel section{margin-top:3.3em}
@@ -208,60 +223,73 @@ a.c-card:hover{border-color:var(--ink)}
 }
 </style>
 <script>try{var m=localStorage.getItem("stoa-theme");if(m&&m!=="system")document.documentElement.dataset.theme=m}catch(e){}
-/* the impression plays once per visit (his word, 2026-12-06: "Once per visit"): the first page of a visit in this tab, not again on reload or return */
-try{if(sessionStorage.getItem("stoa-impression"))document.documentElement.classList.add("seen");else{sessionStorage.setItem("stoa-impression","1");document.documentElement.classList.add("veiled")}}catch(e){document.documentElement.classList.add("veiled")}</script>
+/* the impression plays on every load of the front page, a reload too (his word, 2026-12-06: "It can also come with every reload from the home page"; was once per visit) */
+document.documentElement.classList.add("veiled")</script>
 <style>
 /* The impression, over the front page on every load (his pick, 2026-12-06: "Over the front page"; drawn in press/mark/loading.html, his pick 3).
    Palladio's Temple of Vesta (Quattro Libri, 1570, p. 92; Library of Congress, public domain), vectorized in press/mark/plate.js.
    The front page loads beneath; the plate ends in its sheen, rests, and the veil fades away onto it. No words (his word, 2026-12-06: "get rid of any text"). */
-html.seen .veil{display:none}
 html.veiled,html.veiled body{overflow:hidden}
-.veil{position:fixed;inset:0;z-index:100;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease}
-.veil.going{opacity:0}
-.veil .plate{width:min(86vw,67vh,67rem);height:auto;overflow:visible;color:var(--ink)}  /* the plate's box is 2920 × 2700: about 62vh tall, never wider than a phone */
-.veil .plate use{fill:currentColor}
-.veil .mv{animation:var(--a) var(--d) var(--e, cubic-bezier(.55,0,.25,1)) calc(var(--t) * 1s) both}
-@keyframes across{from{transform:translateX(var(--from))}to{transform:none}}
-@keyframes show{from{opacity:0}to{opacity:var(--o, 1)}}
-@keyframes hide{from{opacity:var(--o, 1)}to{opacity:0}}
-@keyframes blind{0%{opacity:0}25%{opacity:var(--o)}80%{opacity:var(--o)}100%{opacity:0}}
-.veil .whole{opacity:0}
+/* Drawn once into bitmaps and moved only by transforms and opacity, so Safari keeps up (his word, 2026-12-06: "quite a bit of lag on Safari"; the SVG filters were redrawn every frame).
+   At the end it lingers in its sheen, then the plate fades and softly grows while the paper thins onto the front page (his ask, the same day: "linger longer at the end, transitioning into the home page with grace") */
+.veil{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.veil::before{content:"";position:absolute;inset:0;background:var(--paper);pointer-events:auto;transition:opacity 1.7s cubic-bezier(.45,0,.25,1) .55s,background .5s}
+.veil.going::before{opacity:0}
+.veil .stage{position:relative;width:min(86vw,67vh,67rem);aspect-ratio:2920/2700;color:var(--ink);transition:opacity 1.5s cubic-bezier(.45,0,.25,1),transform 2.2s cubic-bezier(.3,0,.2,1)}  /* the plate's box is 2920 × 2700 */
+.veil.going .stage{opacity:0;transform:scale(1.015)}
+.veil canvas{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0}
+.veil .wipe{position:absolute;top:0;height:100%;overflow:hidden}
+.veil .wipe canvas{width:auto;height:100%}
 </style>
 </head>
 <body>
 <div class="veil" id="veil" aria-hidden="true">
-  <svg class="plate" id="veil-plate" viewBox="-260 -60 2920 2700"></svg>
+  <div class="stage" id="veil-stage"></div>
 </div>
 <script>
-/* the impression (press/mark/loading.html, way 3): the block pressed blind, the roller across it, the ink soft and wet behind it */
+/* the impression (press/mark/loading.html, way 3): the block pressed blind, the roller across it, the ink soft and wet behind it.
+   The plate is drawn once, in four bitmaps: crisp, thickened (the wet ink), the blind emboss and the wet ink blurred; the rollers are
+   windows that slide across with a soft edge, their bitmap held still inside, so every frame is only movement and fading. */
 (function () {
-  const veil = document.getElementById('veil'), svg = document.getElementById('veil-plate');
-  if (!document.documentElement.classList.contains('veiled')) { veil.remove(); return; }   /* seen already in this visit */
+  const veil = document.getElementById('veil'), stage = document.getElementById('veil-stage');
   let done = false;
   const lift = () => {
     if (done) return; done = true;
     veil.classList.add('going');
-    setTimeout(() => { veil.remove(); document.documentElement.classList.remove('veiled'); }, 600);
+    setTimeout(() => { veil.remove(); document.documentElement.classList.remove('veiled'); }, 2300);
   };
   const after = s => setTimeout(lift, s * 1000);
   /* the plate ends in its sheen: at 2.06 s the wet ink lies over the whole plate and the crisp print is three-quarters across, and nothing follows
-     (his word, 2026-12-06: "At 2.06s is best", then "Let nothing follow from 2.06s"); it rests there 1.4 s, then the veil lifts */
-  const END = 2060, REST = 1.4;
+     (his word, 2026-12-06: "At 2.06s is best", then "Let nothing follow from 2.06s"); it rests there 2.6 s (was 1.4 s), then the veil lifts */
+  const END = 2060, REST = 2.6;
   function draw() {
-    const P = window.STOA_PLATE; if (!P) return after(0);
-    const [, , PW, PH] = P.box.split(' ').map(Number);
-    const L = -300, Wd = PW + 600, f = 420;
-    const roll = (id, t, d) => `<linearGradient id="g${id}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="${f / (Wd + f)}" stop-color="#fff"/></linearGradient>
-      <mask id="m${id}" maskUnits="userSpaceOnUse" x="${L - f}" y="-200" width="${Wd + 2 * f}" height="${PH + 400}"><rect class="mv" style="--a:across;--d:${d}s;--t:${t};--from:${-(Wd + f)}px;--e:cubic-bezier(.5,0,.3,1)" x="${L}" y="-200" width="${Wd + f}" height="${PH + 400}" fill="url(#g${id})"/></mask>`;
-    svg.innerHTML = `<defs><path id="P" fill-rule="evenodd" d="${P.d}"/>
-      <filter id="wet" filterUnits="userSpaceOnUse" x="-200" y="-200" width="${PW + 400}" height="${PH + 400}"><feMorphology operator="dilate" radius="1.5"/><feGaussianBlur stdDeviation="4"/></filter>
-      <filter id="emboss" filterUnits="userSpaceOnUse" x="-200" y="-200" width="${PW + 400}" height="${PH + 400}"><feGaussianBlur stdDeviation="2.5"/></filter>
-      ${roll('wet', .55, 1.5)}${roll('dry', .95, 1.5)}</defs>
-      <g class="blindc" filter="url(#emboss)"><use href="#P" class="mv" style="--a:blind;--d:2.6s;--t:0;--o:.09;--e:linear" transform="translate(5 6)"/></g>
-      <g class="soft" mask="url(#mwet)"><g class="mv" style="--a:hide;--d:.6s;--t:2.15;--o:.55"><use href="#P" filter="url(#wet)"/></g></g>
-      <g mask="url(#mdry)"><use href="#P"/></g>
-      <use href="#P" class="whole mv" style="--a:show;--d:.01s;--t:2.5;--e:linear"/>`;
-    const anims = () => svg.getAnimations({ subtree: true });
+    const P = window.STOA_PLATE; if (!P || !window.Path2D) return after(0);
+    const [, , PW] = P.box.split(' ').map(Number);
+    const S = stage.clientWidth, H = stage.clientHeight, u = S / 2920, dpr = Math.min(2, devicePixelRatio || 1), k = u * dpr;
+    const ink = getComputedStyle(stage).color.match(/[\d.]+/g).map(Number), a = ink.length > 3 ? ink[3] : 1, rgb = `rgb(${ink[0]},${ink[1]},${ink[2]})`;
+    const path = new Path2D(P.d);
+    const sheet = () => { const c = document.createElement('canvas'); c.width = Math.round(S * dpr); c.height = Math.round(H * dpr); return c; };
+    const press = thick => { const c = sheet(), x = c.getContext('2d'); x.setTransform(k, 0, 0, k, 260 * k, 60 * k); x.fillStyle = x.strokeStyle = rgb; x.fill(path, 'evenodd'); if (thick) { x.lineWidth = 2 * thick; x.lineJoin = 'round'; x.stroke(path); } return c; };
+    const soften = (src, blur, dx = 0, dy = 0) => {   /* a blur drawn as the shadow of a copy held off the sheet: canvas filters are not in every browser */
+      const c = sheet(), x = c.getContext('2d'), far = c.width + 50;
+      x.shadowColor = rgb; x.shadowBlur = 2 * blur * k; x.shadowOffsetX = far + dx * k; x.shadowOffsetY = dy * k; x.drawImage(src, -far, 0); return c;
+    };
+    const crisp = press(0), blind = soften(crisp, 2.5, 5, 6), wet = soften(press(1.5), 4);
+    /* a roller: a window from x = -300 to PW + 720 (plate units), its right edge feathered over 420, sliding in from its own width to the left */
+    const L = -300, Wd = PW + 600, f = 420, wl = (L + 260) * u, ww = (Wd + f) * u;
+    const roller = (c, t) => {
+      const w = document.createElement('div'); w.className = 'wipe';
+      w.style.cssText = `left:${wl}px;width:${ww}px;-webkit-mask-image:linear-gradient(to left,transparent,#000 ${f * u}px);mask-image:linear-gradient(to left,transparent,#000 ${f * u}px)`;
+      c.style.left = -wl + 'px'; c.style.width = S + 'px'; w.appendChild(c); stage.appendChild(w);
+      const o = { duration: 1500, delay: t * 1000, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' };
+      w.animate([{ transform: `translateX(${-ww}px)` }, { transform: 'none' }], o);
+      c.animate([{ transform: `translateX(${ww}px)` }, { transform: 'none' }], o);   /* the bitmap stays where it lies while its window moves */
+    };
+    stage.appendChild(blind);
+    blind.animate([{ opacity: 0 }, { opacity: .09 * a, offset: .25 }, { opacity: .09 * a, offset: .8 }, { opacity: 0 }], { duration: 2600, easing: 'linear', fill: 'both' });
+    wet.style.opacity = .55 * a; roller(wet, .55);
+    crisp.style.opacity = a; roller(crisp, .95);
+    const anims = () => veil.getAnimations({ subtree: true });
     const stop = () => anims().forEach(x => { x.pause(); x.currentTime = END; });
     /* less motion asked for: the sheen alone, still, then the front page */
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { stop(); return after(1.2); }
@@ -274,13 +302,13 @@ html.veiled,html.veiled body{overflow:hidden}
   }
   const s = document.createElement('script');
   s.src = 'mark/plate.js';
-  s.onload = draw; s.onerror = () => after(0);
+  s.onload = () => requestAnimationFrame(draw); s.onerror = () => after(0);
   document.head.appendChild(s);
 })();
 </script>
 <div class="crown"><div class="tongue"><button type="button" class="en on">EN</button><button type="button" class="zh">中文</button></div></div>
 <header class="index">
-  <h1><a data-open="about">Stoa</a></h1>
+  <h1><a data-open="about" class="sheen" aria-label="Stoa"><span class="wet" aria-hidden="true">Stoa</span><span class="dry" aria-hidden="true">Stoa</span></a></h1>
   <div class="pile" data-pile>
     <figure data-open="xin-wen" style="--x:4;--y:0;--s:34;--r:-2;z-index:2"><img class="day" src="img/xw-day.jpg" width="1600" height="1066" alt="Xin Wen's front page by day"><img class="night" src="img/xw-night.jpg" width="1600" height="1066" alt="Xin Wen's front page by night"></figure>
     <figure data-open="eikona" style="--x:30;--y:3.2;--s:34;--r:2;z-index:3"><img class="day" src="img/ek-day.jpg" width="1600" height="1066" alt="Eikona's front page by day"><img class="night" src="img/ek-night.jpg" width="1600" height="1066" alt="Eikona's front page by night"></figure>
@@ -518,7 +546,11 @@ document.querySelectorAll('[data-live]').forEach(box => {
   if (box.hasAttribute('data-local-only') && !HERE) { box.remove(); return; }
   if (photos) photos.remove();
   const panel = box.closest('.panel');
-  const fit = f => { const phone = matchMedia('(max-width:767px)').matches; f.style.transform = `scale(${box.clientWidth / (phone ? 390 : 1440)})`; };
+  const fit = f => {   /* the site scaled to the card's inner screen; its corners drawn at .35rem whatever the scale */
+    const phone = matchMedia('(max-width:767px)').matches, cs = getComputedStyle(box), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const k = (box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / (phone ? 390 : 1440);
+    f.style.transform = `scale(${k})`; f.style.borderRadius = (.35 * rem / k) + 'px';
+  };
   const keepHome = f => {
     const w = f.contentWindow, d = f.contentDocument; if (!d) return;
     d.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (a && a.getAttribute('href') !== '#home') { e.preventDefault(); e.stopPropagation(); } }, true);
