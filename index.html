@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="mark/favicon.svg" type="image/svg+xml">
 <title>Stoa · A Modern Press</title>
 <!-- Adobe Kis Display (Robert Slimbach, Adobe Originals), italic and upright, from Adobe Fonts: the index (his ask, 2026-12-05: "Try Adobe Kis for this") -->
 <link rel="stylesheet" href="https://use.typekit.net/zja8zoy.css">
@@ -45,6 +46,7 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
    Measures are the plate's, set against a letter's stroke instead of an engraved line */
 /* the masthead: our name, and under it the line that was the foot's (his pick, 2026-12-06: "Under the name"); above the cards as the name is */
 .index .tag{position:relative;z-index:1;pointer-events:none;margin:.2rem 0 0}
+.index .tag.plain{color:var(--grey);max-width:34em;margin:.1rem 0 0}
 .sheen{position:relative;display:inline-block}  /* the sheen itself taken off (his word, 2026-12-07: "Get rid of the sheen effect"); the blur on hover stays */
 /* the name goes soft under the hand, as Xin Wen's and Eikona's do (his ask, 2026-12-06: "let it blur like our other sites"): their 2px at their size, here in proportion,
    lighter ink, 620ms into the blur and 220ms back; pointers only */
@@ -175,6 +177,17 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 .offer ol li{display:grid;grid-template-columns:2.6em 1fr;margin-bottom:.8em}
 /* a way into the Kept by the month panel (2026-12-07), underlined as the commons' links are */
 a.u{text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.offer form.begin{display:grid;gap:.9em;max-width:34em}
+.offer form.begin label{display:grid;gap:.25em;color:var(--grey)}
+.offer form.begin input,.offer form.begin textarea{font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--grey);padding:.3em 0;border-radius:0;outline:none;resize:vertical}
+.offer form.begin input:focus,.offer form.begin textarea:focus{border-bottom-color:var(--ink)}
+.offer form.begin .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.offer form.begin .row{display:flex;gap:1em;align-items:baseline;margin:.4em 0 0}
+.offer form.begin button{font:inherit;color:var(--ink);background:none;border:1px solid var(--ink);padding:.25em .7em;cursor:pointer}
+.offer form.begin button:disabled{opacity:.5;cursor:default}
+.offer form.begin .said{color:var(--grey)}.offer form.begin .said.ok{color:var(--ink)}
+.offer ol.prices,.offer #prices .ov,.offer #begin .ov{max-width:34em}
+@media (max-width:767px){.offer form.begin input,.offer form.begin textarea{font-size:16px}}
 .offer .tier .n{font:400 1.9rem/1.08 var(--kis);letter-spacing:-.005em;margin-bottom:.4rem}
 @media (max-width:767px){.offer{padding:3.3rem .7rem 14rem}.offer .cols{grid-template-columns:1fr;row-gap:1.6em}.offer .cols > div,.offer .cols > .half{grid-column:1}.offer .two{grid-template-columns:1fr;gap:.6rem}}
 
@@ -312,6 +325,7 @@ html.veiled,html.veiled body{overflow:hidden}
 <header class="index">
   <h1><a data-open="about" class="sheen">Stoa</a></h1>
   <p class="tag" data-zh="一家现代出版社">A modern press</p>
+  <p class="tag plain" data-zh="为聚集众人的地方制作网站和印刷品，亲手制作，长久照看。">Websites and print for places that gather people, made by hand and kept.</p>
   <div class="pile" data-pile>
     <figure data-open="xin-wen" style="--x:4;--y:0;--s:34;--r:-2;z-index:2"><img class="day" src="img/xw-day.jpg" width="1600" height="1066" alt="Xin Wen's front page by day"><img class="night" src="img/xw-night.jpg" width="1600" height="1066" alt="Xin Wen's front page by night"></figure>
     <figure data-open="eikona" style="--x:30;--y:3.2;--s:34;--r:2;z-index:3"><img class="day" src="img/ek-day.jpg" width="1600" height="1066" alt="Eikona's front page by day"><img class="night" src="img/ek-night.jpg" width="1600" height="1066" alt="Eikona's front page by night"></figure>
@@ -342,6 +356,32 @@ html.veiled,html.veiled body{overflow:hidden}
     <li><span>03</span><span data-zh="网站的做法本身就安全，一切都有副本。">Safe by how it is made, with a copy of everything.</span></li>
     <li><span>04</span><span data-zh="创始成员的价格始终不变。">Founding members keep their price.</span></li>
   </ol><p style="margin:.4em 0 0 2.6em"><a data-open="kept" class="u" href="#kept" data-zh="阅读全文">Read it in full</a></p></div></div></section>
+  <!-- Prices (2026-12-07, overnight, his "think in business terms… think about our offerings"): one rule, no stacking, the arithmetic shown.
+       Online on his "Do it all for me" (2026-12-07); the figures are mine, his to change. -->
+  <section id="prices"><hr><div class="two tight"><div data-zh="价格">Prices</div><div>
+    <p class="ov" style="margin:0 0 1em" data-zh="一条规则：网站按页建造，之后按月维护。三种方案价格相同，不另叠加。">One rule: the site is built by the page, then kept by the month. The same in every tier, with nothing stacked on top.</p>
+    <ol class="prices">
+      <li><span>01</span><span data-zh="第一页 900 美元，之后每页 300 美元。六页的网站为 2,400 美元。">The first page, $900; each page after, $300. A site of six pages is $2,400.</span></li>
+      <li><span>02</span><span data-zh="按月维护每月 50 美元，或每年 500 美元；每月含一小时的修改。">Kept by the month, $50 a month or $500 a year, with an hour of changes each month.</span></li>
+      <li><span>03</span><span data-zh="印刷品：海报或卡片 150 美元，节目单 450 美元。">Print: a poster or a card, $150; a programme, $450.</span></li>
+      <li><span>04</span><span data-zh="第二种语言：建造费用的一半。">A second language: half the build again.</span></li>
+      <li><span>05</span><span data-zh="其他一切，每小时 110 美元，事先报价。">Anything else, $110 an hour, quoted before we begin.</span></li>
+      <li><span>06</span><span data-zh="前八位创始成员只付建造费用的一半，并永久保留他们的月费。">The first eight founding members pay half the build, and keep their monthly price.</span></li>
+    </ol></div></div></section>
+  <!-- Begin (2026-12-07, overnight): the one way in; it lands on Daniel's desk as an enquiry, and he writes back -->
+  <section id="begin"><hr><div class="two tight"><div data-zh="开始">Begin</div><div>
+    <p class="ov" style="margin:0 0 1em" data-zh="告诉我们你的地方，以及它需要什么。Daniel 会在两个工作日内亲自回信。">Tell us about your place and what it needs. Daniel writes back himself, within two working days.</p>
+    <form class="begin" id="begin-form" novalidate>
+      <label><span data-zh="你的名字（必填）">Your name (needed)</span><input name="name" autocomplete="name" required maxlength="120"></label>
+      <label><span data-zh="电子邮件（必填）">Your email (needed)</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      <label><span data-zh="地方的名字">The place, by name</span><input name="place" maxlength="160"></label>
+      <label><span data-zh="是什么样的地方（画室、茶室、教会、学校……）">What kind of place (a studio, a tea room, a church, a school…)</span><input name="kind" maxlength="120"></label>
+      <label><span data-zh="现有的网站，如有">A website you have now, if any</span><input name="website" type="url" inputmode="url" maxlength="300"></label>
+      <label><span data-zh="需要什么">What it needs</span><textarea name="words" rows="4" maxlength="4000"></textarea></label>
+      <label><span data-zh="需要在何时之前完成，如有">By when, if there is a date</span><input name="whenby" maxlength="120"></label>
+      <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+      <p class="row"><button type="submit" data-zh="发送">Send</button><span class="said" id="begin-said" role="status"></span></p>
+    </form></div></div></section>
 </div>
 
 <main class="commons" id="commons" hidden>
@@ -510,6 +550,26 @@ try { setLight(localStorage.getItem('stoa-theme') || 'system'); } catch (e) { se
   const cal = box.querySelector('[data-cal]');
   if (posts.some(p => p.starts)) cal.href = API.replace(/^http/, 'webcal').replace('webcal://localhost', 'http://localhost') + '/board.ics'; else cal.closest('p').hidden = true;
   box.hidden = false;
+})();
+/* Begin: the enquiry goes to the studio, which keeps it for Daniel and says when he will write back */
+(() => {
+  const f = document.getElementById('begin-form'); if (!f) return;
+  const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://studio.stoapress.workers.dev';
+  const said = document.getElementById('begin-said'), zh = () => document.documentElement.lang.startsWith('zh');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(f));
+    if (!v.name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email.trim())) { said.textContent = zh() ? '请留下你的名字和电子邮件。' : 'Your name and email, please, so Daniel can write back.'; return; }
+    const b = f.querySelector('button'); b.disabled = true; said.textContent = zh() ? '发送中……' : 'Sending…';
+    try {
+      const r = await fetch(API + '/api/begin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(v) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'not sent');
+      f.querySelectorAll('input,textarea').forEach(x => x.disabled = true); b.textContent = zh() ? '已发送' : 'Sent'; said.classList.add('ok'); said.textContent = zh() ? '已收到。Daniel 会在两个工作日内回信。' : `Received. Daniel will write back by ${j.reply || 'two working days from now'}.`;
+      return;
+    } catch (err) { said.textContent = zh() ? '没有发出。请稍后再试。' : `Not sent (${err.message}). Please try again in a moment.`; }
+    b.disabled = false;
+  });
 })();
 /* the tongue: each [data-zh] holds its Chinese; the English is kept on first switch */
 const TITLE = { en: document.title, zh: 'Stoa · 一家现代出版社' };
