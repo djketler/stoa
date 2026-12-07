@@ -300,6 +300,44 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 @media (hover:hover) and (pointer:fine){.pile .plus:hover .sign{color:var(--ink)}}
 .pile .plus:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 </style>
+<style id="begin-sheet-style">
+/* Begin as its own sheet (2026-12-07, his pick A and "because it's a priority, it should feel that way"): the + card and the foot's Begin open it
+   over the page; one question at a time; the prices beside the choice. */
+#begin-sheet [hidden]{display:none!important}
+#begin-sheet .b-count{color:var(--grey);margin-left:.6em;font-variant-numeric:tabular-nums}
+#begin-sheet .b-steps{width:100%;max-width:38em;margin:12vh auto 0;display:flex;flex-direction:column;flex:1}
+#begin-sheet fieldset{border:0;margin:0;padding:0;min-width:0}
+#begin-sheet .b-q{font:400 calc(var(--t-display,4.4rem) * .55)/1.1 var(--mono);letter-spacing:-.02em;padding:0;margin:0 0 1.2em}
+#begin-sheet .b-opt{display:flex;gap:.8em;align-items:baseline;padding:.7rem 0;border-top:1px solid var(--hair);cursor:pointer;color:var(--grey);transition:color .2s}
+#begin-sheet .b-opt:last-of-type{border-bottom:1px solid var(--hair)}
+#begin-sheet .b-opt input{appearance:none;-webkit-appearance:none;margin:0;width:auto;border:0;font:inherit;color:inherit;cursor:pointer}
+#begin-sheet .b-opt input::before{content:"○"}
+#begin-sheet .b-opt input:checked::before{content:"●"}
+#begin-sheet .b-opt:has(input:checked){color:var(--ink)}
+#begin-sheet .b-opt input:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){#begin-sheet .b-opt:hover{color:var(--ink)}}
+#begin-sheet .b-field{display:grid;gap:.25em;margin-top:1.4em;color:var(--grey)}
+#begin-sheet .b-field input,#begin-sheet .b-field textarea{font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--grey);padding:.35em 0;border-radius:0;outline:none;resize:vertical}
+#begin-sheet .b-field input:focus,#begin-sheet .b-field textarea:focus{border-bottom-color:var(--ink)}
+#begin-sheet .b-note{color:var(--grey);margin:0 0 .4em}
+#begin-sheet .b-step[data-step="4"] .b-note{margin-top:1.6em}
+#begin-sheet .b-price{display:grid;grid-template-columns:minmax(10em,1fr) 1.3fr;margin:1.8em 0 0;color:var(--grey)}
+#begin-sheet .b-price > div{display:contents}
+#begin-sheet .b-price > div[hidden]{display:none}
+#begin-sheet .b-price dt,#begin-sheet .b-price dd{margin:0;padding:.3rem 0}
+#begin-sheet .b-price dd{color:var(--ink);font-variant-numeric:tabular-nums}
+#begin-sheet .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#begin-sheet .b-row{display:flex;align-items:baseline;gap:1em;margin:2.4em 0 4rem}
+#begin-sheet .b-row .said{flex:1;color:var(--grey)}#begin-sheet .b-row .said.ok{color:var(--ink)}
+#begin-sheet .b-back{color:var(--grey);text-decoration:none}
+#begin-sheet .b-back:hover{color:var(--ink)}
+#begin-sheet .b-next:disabled{opacity:.45;cursor:default}
+#begin-sheet .b-step{animation:b-in .45s cubic-bezier(.3,0,.2,1)}
+@keyframes b-in{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){#begin-sheet .b-step{animation:none}}
+@media (max-width:767px){#begin-sheet .b-steps{margin-top:6vh}#begin-sheet .b-q{font-size:2.3rem}#begin-sheet .b-price{grid-template-columns:1fr 1fr}
+  #begin-sheet .b-field input,#begin-sheet .b-field textarea{font-size:16px}#begin-sheet .b-row{margin-bottom:9rem}}
+</style>
 </head>
 <body>
 <div class="veil" id="veil" aria-hidden="true">
@@ -373,7 +411,7 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
   <div class="pile" data-pile>
     <figure data-open="xin-wen" style="--x:4;--y:0;--s:34;--r:-2;z-index:2"><img class="day" src="img/xw-day.jpg" width="1600" height="1066" alt="Xin Wen's front page by day"><img class="night" src="img/xw-night.jpg" width="1600" height="1066" alt="Xin Wen's front page by night"></figure>
     <figure data-open="eikona" style="--x:30;--y:3.2;--s:34;--r:2;z-index:3"><img class="day" src="img/ek-day.jpg" width="1600" height="1066" alt="Eikona's front page by day"><img class="night" src="img/ek-night.jpg" width="1600" height="1066" alt="Eikona's front page by night"></figure>
-    <figure class="plus" data-begin role="link" tabindex="0" aria-label="Your own site: begin" style="--x:56;--y:6.4;--s:34;--r:-1;z-index:1"><span class="screen"><span class="sign" aria-hidden="true">+</span></span></figure>
+    <figure class="plus" data-open="begin-sheet" role="button" tabindex="0" aria-label="Begin your own site" style="--x:56;--y:6.4;--s:34;--r:-1;z-index:1"><span class="screen"><span class="sign" aria-hidden="true">+</span></span></figure>
   </div>
 </header>
 
@@ -419,17 +457,7 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
   <!-- Begin (2026-12-07, overnight): the one way in; it lands on Daniel's desk as an enquiry, and he writes back -->
   <section id="begin"><hr><div class="two tight"><div data-zh="开始">Begin</div><div>
     <p class="ov" style="margin:0 0 1em" data-zh="告诉我们你的地方，以及它需要什么。Daniel 会在两个工作日内亲自回信。">Tell us about your place and what it needs. Daniel writes back himself, within two working days.</p>
-    <form class="begin ruled" id="begin-form" novalidate>
-      <label><span data-zh="你的名字（必填）">Your name (needed)</span><input name="name" autocomplete="name" required maxlength="120"></label>
-      <label><span data-zh="电子邮件（必填）">Your email (needed)</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
-      <label><span data-zh="地方的名字">The place, by name</span><input name="place" maxlength="160"></label>
-      <label><span data-zh="是什么样的地方（画室、茶室、教会、学校……）">What kind of place (a studio, a tea room, a church, a school…)</span><input name="kind" maxlength="120"></label>
-      <label><span data-zh="现有的网站，如有">A website you have now, if any</span><input name="website" type="url" inputmode="url" maxlength="300"></label>
-      <label><span data-zh="需要什么">What it needs</span><textarea name="words" rows="4" maxlength="4000"></textarea></label>
-      <label><span data-zh="需要在何时之前完成，如有">By when, if there is a date</span><input name="whenby" maxlength="120"></label>
-      <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
-      <p class="row"><button type="submit" data-zh="发送">Send</button><span class="said" id="begin-said" role="status"></span></p>
-    </form></div></div></section>
+    <p class="row"><a class="button" data-open="begin-sheet" data-zh="开始 &rarr;">Begin &rarr;</a></p></div></div></section>
 </div>
 
 <main class="commons" id="commons" hidden>
@@ -529,6 +557,53 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
   </div>
 </aside>
 <!-- Kept by the month in full (his "I want to build what you say", 2026-12-07); each promise here is a working part of the studio -->
+<aside class="panel" id="begin-sheet" aria-hidden="true" aria-label="Begin">
+  <div class="in">
+    <div class="p-head"><div><span data-zh="开始">Begin</span> <span class="b-count" aria-live="polite"></span></div><a class="x" data-close>[ X ]</a></div>
+    <form class="b-steps" id="begin-form" novalidate>
+      <fieldset class="b-step" data-step="1">
+        <legend class="b-q" data-zh="你的地方需要什么？">What does your place need?</legend>
+        <label class="b-opt"><input type="radio" name="needs" value="A website"><span data-zh="一个网站">A website</span></label>
+        <label class="b-opt"><input type="radio" name="needs" value="Print"><span data-zh="印刷品：海报、卡片、节目单">Print: a poster, a card, a programme</span></label>
+        <label class="b-opt"><input type="radio" name="needs" value="Both"><span data-zh="两者都要">Both</span></label>
+        <dl class="b-price" hidden>
+          <div data-for="site"><dt data-zh="六页的网站">A site of six pages</dt><dd data-zh="2,400 美元（第一页 900 美元，之后每页 300 美元）">$2,400 ($900 the first page, $300 each after)</dd></div>
+          <div data-for="site"><dt data-zh="按月维护">Kept by the month</dt><dd data-zh="每月 50 美元，含一小时的修改">$50 a month, with an hour of changes</dd></div>
+          <div data-for="print"><dt data-zh="海报或卡片">A poster or a card</dt><dd>$150</dd></div>
+          <div data-for="print"><dt data-zh="节目单">A programme</dt><dd>$450</dd></div>
+          <div data-for="site print"><dt data-zh="前八位创始成员">The first eight founding members</dt><dd data-zh="建造费用的一半">Half the build</dd></div>
+        </dl>
+      </fieldset>
+      <fieldset class="b-step" data-step="2" hidden>
+        <legend class="b-q" data-zh="是什么样的地方？">What kind of place is it?</legend>
+        <label class="b-opt"><input type="radio" name="kind" value="A studio"><span data-zh="画室或工作室">A studio</span></label>
+        <label class="b-opt"><input type="radio" name="kind" value="A tea room or café"><span data-zh="茶室或咖啡馆">A tea room or café</span></label>
+        <label class="b-opt"><input type="radio" name="kind" value="A house of worship"><span data-zh="礼拜的场所">A house of worship</span></label>
+        <label class="b-opt"><input type="radio" name="kind" value="A school"><span data-zh="学校">A school</span></label>
+        <label class="b-opt"><input type="radio" name="kind" value="A shop"><span data-zh="商店">A shop</span></label>
+        <label class="b-opt"><input type="radio" name="kind" value="other"><span data-zh="别的地方">Somewhere else</span></label>
+        <label class="b-field b-other" hidden><span data-zh="是什么样的地方">What kind</span><input name="kindOther" maxlength="100"></label>
+        <label class="b-field"><span data-zh="它的名字">Its name</span><input name="place" maxlength="160"></label>
+      </fieldset>
+      <fieldset class="b-step" data-step="3" hidden>
+        <legend class="b-q" data-zh="还有什么我们该知道的？">Anything we should know?</legend>
+        <p class="b-note" data-zh="都可以留空。">All of these may stay empty.</p>
+        <label class="b-field"><span data-zh="用你自己的话">In your own words</span><textarea name="words" rows="4" maxlength="2800"></textarea></label>
+        <label class="b-field"><span data-zh="现有的网站">A website you have now</span><input name="website" type="url" inputmode="url" maxlength="300"></label>
+        <label class="b-field"><span data-zh="需要在何时之前完成">By when</span><input name="whenby" maxlength="120"></label>
+      </fieldset>
+      <fieldset class="b-step" data-step="4" hidden>
+        <legend class="b-q" data-zh="Daniel 该写信到哪里？">Where can Daniel write to you?</legend>
+        <label class="b-field"><span data-zh="你的名字">Your name</span><input name="name" autocomplete="name" maxlength="120"></label>
+        <label class="b-field"><span data-zh="电子邮件">Your email</span><input name="email" type="email" autocomplete="email" maxlength="200"></label>
+        <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+        <p class="b-note" data-zh="Daniel 会在两个工作日内亲自回信。">Daniel writes back himself, within two working days.</p>
+      </fieldset>
+      <p class="b-row"><a class="b-back" href="#" hidden data-zh="&larr; 上一步">&larr; Back</a><span class="said" id="begin-said" role="status"></span><button type="submit" class="button b-next" data-zh="下一步 &rarr;">Next &rarr;</button></p>
+    </form>
+  </div>
+</aside>
+
 <aside class="panel" id="kept" aria-hidden="true">
   <div class="in">
     <div class="p-head"><div data-zh="按月维护">Kept by the Month</div><a class="x" data-close>[ X ]</a></div>
@@ -600,25 +675,6 @@ try { setLight(localStorage.getItem('stoa-theme') || 'system'); } catch (e) { se
   box.hidden = false;
 })();
 /* Begin: the enquiry goes to the studio, which keeps it for Daniel and says when he will write back */
-(() => {
-  const f = document.getElementById('begin-form'); if (!f) return;
-  const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://studio.stoapress.workers.dev';
-  const said = document.getElementById('begin-said'), zh = () => document.documentElement.lang.startsWith('zh');
-  f.addEventListener('submit', async e => {
-    e.preventDefault();
-    const v = Object.fromEntries(new FormData(f));
-    if (!v.name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email.trim())) { said.textContent = zh() ? '请留下你的名字和电子邮件。' : 'Your name and email, please, so Daniel can write back.'; return; }
-    const b = f.querySelector('button'); b.disabled = true; said.textContent = zh() ? '发送中……' : 'Sending…';
-    try {
-      const r = await fetch(API + '/api/begin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(v) });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(j.error || 'not sent');
-      f.querySelectorAll('input,textarea').forEach(x => x.disabled = true); b.textContent = zh() ? '已发送' : 'Sent'; said.classList.add('ok'); said.textContent = zh() ? '已收到。Daniel 会在两个工作日内回信。' : `Received. Daniel will write back by ${j.reply || 'two working days from now'}.`;
-      return;
-    } catch (err) { said.textContent = zh() ? '没有发出。请稍后再试。' : `Not sent (${err.message}). Please try again in a moment.`; }
-    b.disabled = false;
-  });
-})();
 /* the tongue: each [data-zh] holds its Chinese; the English is kept on first switch */
 const TITLE = { en: document.title, zh: 'Stoa · 一家现代出版社' };
 function tongue(t) {
@@ -787,11 +843,52 @@ document.querySelectorAll('[data-slides]').forEach(box => {
 })();
 </script>
 <script>
-/* the plus card goes to Begin (a card that was dragged does not: the pile's own click guard stops it first) */
-document.querySelectorAll('[data-begin]').forEach(c => {
-  const go = () => { const b = document.getElementById('begin'); if (b) b.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
-  c.addEventListener('click', go); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-});
+/* Begin, a step at a time: needs → kind and name → anything else → where to write. Sends what the studio's Begin has always taken (/api/begin). */
+(() => {
+  const f = document.getElementById('begin-form'); if (!f) return;
+  const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://studio.stoapress.workers.dev';
+  const steps = [...f.querySelectorAll('.b-step')], next = f.querySelector('.b-next'), back = f.querySelector('.b-back'), count = document.querySelector('#begin-sheet .b-count');
+  const said = document.getElementById('begin-said'), zh = () => document.documentElement.lang.startsWith('zh');
+  const L = (en, z) => zh() ? z : en;
+  let at = 0, sent = false;
+  const need = () => (f.querySelector('input[name="needs"]:checked') || {}).value;
+  const ready = () => at === 0 ? !!need() : at === 3 ? !!f.elements.namedItem('name').value.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.elements.namedItem('email').value.trim()) : true;
+  const label = () => { const last = at === steps.length - 1; next.dataset.zh = last ? '发送' : '下一步 &rarr;'; next.dataset.enHtml = last ? 'Send' : 'Next &rarr;'; next.innerHTML = last ? L('Send', '发送') : L('Next &rarr;', '下一步 &rarr;'); };
+  const show = i => {
+    at = i; steps.forEach((s, k) => s.hidden = k !== i); back.hidden = i === 0 || sent; count.textContent = `${i + 1} / ${steps.length}`;
+    label(); next.disabled = !ready(); said.textContent = '';
+    const first = steps[i].querySelector('input:checked, input:not([type=radio]):not([tabindex="-1"]), textarea, input[type=radio]'); if (first && matchMedia('(hover:hover)').matches) first.focus({ preventScroll: true });
+  };
+  const price = () => { const n = need(), p = f.querySelector('.b-price'); p.hidden = !n;
+    p.querySelectorAll('[data-for]').forEach(d => { const k = d.dataset.for.split(' '); d.hidden = !(n === 'Both' || (n === 'A website' && k.includes('site')) || (n === 'Print' && k.includes('print'))); }); };
+  f.addEventListener('change', e => {
+    if (e.target.name === 'needs') price();
+    if (e.target.name === 'kind') { const o = f.querySelector('.b-other'); o.hidden = e.target.value !== 'other'; if (!o.hidden) o.querySelector('input').focus(); }
+    next.disabled = !ready();
+  });
+  f.addEventListener('input', () => { next.disabled = !ready(); });
+  back.addEventListener('click', e => { e.preventDefault(); if (at > 0) show(at - 1); });
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); if (sent || !ready()) return;
+    if (at < steps.length - 1) { show(at + 1); return; }
+    const v = Object.fromEntries(new FormData(f));
+    const kind = v.kind === 'other' ? (v.kindOther || '').trim() : (v.kind || '');
+    const words = [`Needs: ${v.needs}.`, (v.words || '').trim()].filter(Boolean).join('\n\n');
+    const body = { name: v.name.trim(), email: v.email.trim(), place: v.place, kind, website: v.website, words, whenby: v.whenby, company: v.company };
+    next.disabled = true; said.textContent = L('Sending…', '发送中……');
+    try {
+      const r = await fetch(API + '/api/begin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'not sent');
+      sent = true; f.querySelectorAll('input,textarea').forEach(x => x.disabled = true); back.hidden = true;
+      next.innerHTML = L('Sent', '已发送'); next.dataset.enHtml = 'Sent'; next.dataset.zh = '已发送'; said.classList.add('ok');
+      said.textContent = L(`Received. Daniel will write back by ${j.reply || 'two working days from now'}.`, '已收到。Daniel 会在两个工作日内回信。');
+    } catch (err) { said.textContent = L(`Not sent (${err.message}). Please try again in a moment.`, '没有发出。请稍后再试。'); next.disabled = false; }
+  });
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-open="begin-sheet"]')) setTimeout(() => show(at), 30); });
+  document.addEventListener('keydown', e => { const c = e.target.closest && e.target.closest('.pile .plus'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); } });
+  show(0);
+})();
 </script>
 </body>
 </html>
