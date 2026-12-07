@@ -144,6 +144,22 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 .ss .btn.b-prev{left:15px}.ss .btn.b-prev::before{transform:translate(-30%,-50%) rotate(45deg)}
 .ss .btn.b-next{right:15px}.ss .btn.b-next::before{transform:translate(-70%,-50%) rotate(-135deg)}
 
+/* the commons (his "Yes, build them", 2026-12-06): the guild's roll, what is on, notices, and things for sale, beneath Stoa's own work.
+   It comes from the studio's board, only what Stoa has read; a part with nothing in it is not shown. The foot takes a ground of paper so the band passes under it. */
+.foot{background:color-mix(in srgb,var(--paper) 72%,transparent);-webkit-backdrop-filter:blur(1rem);backdrop-filter:blur(1rem)}
+.commons{padding:0 1rem 9rem}
+.commons section{margin-top:3.3em}
+.commons .lead p{margin:0 0 .8em;max-width:40em}
+.commons .lead a{text-decoration:underline;text-underline-offset:.2em}
+.c-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.c-card{display:block;padding:.45rem .45rem .7rem;border:1px solid var(--grey);border-radius:.7rem;background:var(--paper);transition:border-color .2s,background .5s}
+a.c-card:hover{border-color:var(--ink)}
+.c-card img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:.35rem;margin-bottom:.55rem}
+.c-card .k{color:var(--grey);margin:0 .2rem .35rem}
+.c-card .n{font:400 1.9rem/1.08 var(--kis);letter-spacing:-.005em;margin:0 .2rem .4rem}
+.c-card .w{margin:0 .2rem;white-space:pre-line}
+.c-card .by{color:var(--grey);margin:.5rem .2rem 0}
+@media (max-width:767px){.commons{padding:0 .7rem 12rem}.c-cards{grid-template-columns:1fr}.commons .two{grid-template-columns:1fr;gap:.6rem}}
 @media (max-width:767px){
   body{font-size:var(--reading)}
   .index{padding:.7rem .7rem 9rem}
@@ -179,6 +195,14 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
     <figure data-open="eikona" style="--x:30;--y:3.2;--s:34;--r:2;z-index:3"><img class="day" src="img/ek-day.jpg" width="1600" height="1066" alt="Eikona's front page by day"><img class="night" src="img/ek-night.jpg" width="1600" height="1066" alt="Eikona's front page by night"><figcaption data-zh="02—Eikona，艺术之家">02—Eikona, an Art House</figcaption></figure>
   </div>
 </header>
+
+<main class="commons" id="commons" hidden>
+  <section><hr><div class="two lead"><div data-zh="柱廊">The Stoa</div><div><p data-zh="Stoa 是一个由多种行业组成的行会。每位成员都凭自己的一件作品列入名册；以下是他们摆出来的东西：正在进行的活动、告示和出售的物品。">Stoa is a guild of many trades. Each member is on the roll by one work of their own; below is what they set out: what is on, their notices, and things for sale.</p><p><a href="#" data-cal data-zh="把日程加入你的日历">Add what is on to your calendar</a></p></div></div></section>
+  <section data-part="roll" hidden><hr><div class="two tight"><div data-zh="名册">The Roll</div><div class="c-cards" data-cards></div></div></section>
+  <section data-part="on" hidden><hr><div class="two tight"><div data-zh="正在进行">What Is On</div><div class="c-cards" data-cards></div></div></section>
+  <section data-part="notice" hidden><hr><div class="two tight"><div data-zh="告示">Notices</div><div class="c-cards" data-cards></div></div></section>
+  <section data-part="item" hidden><hr><div class="two tight"><div data-zh="出售">For Sale</div><div class="c-cards" data-cards></div></div></section>
+</main>
 
 <footer class="foot">
   <div class="btns"><a class="button" data-open="about" data-zh="关于">About</a><a class="button" href="https://studio.stoapress.workers.dev/sign-in" data-zh="登录">Sign in</a></div>
@@ -271,6 +295,33 @@ function setLight(m) {
   try { localStorage.setItem('stoa-theme', m); } catch (e) {}
 }
 try { setLight(localStorage.getItem('stoa-theme') || 'system'); } catch (e) { setLight('system'); }
+/* the commons: the roll and the board, read from the studio (only what Stoa has read); here on this Mac, online from the studio's address */
+(async () => {
+  const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://studio.stoapress.workers.dev';
+  const box = document.getElementById('commons'); if (!box) return;
+  const get = u => fetch(API + u).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [roll, board] = await Promise.all([get('/api/roll'), get('/api/board')]);
+  const members = roll ? roll.members : [], posts = board ? board.posts : [], sites = board ? board.sites : {};
+  if (!members.length && !posts.length) return;
+  const e = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const zhNow = document.documentElement.lang.startsWith('zh');
+  const L = (en, zh) => `<span data-zh="${e(zh)}" data-en-html="${e(en)}">${zhNow ? zh : en}</span>`;   // words that follow the tongue
+  const TIER = { folio: 'Folio', studio: 'Studio', house: 'House' };
+  const KIND = { notice: ['Notice', '告示'], event: ['Event', '活动'], item: ['For sale', '出售'], class: ['Class', '课程'] };
+  const date = (v, zh) => new Date(v.length > 10 ? v : v + 'T12:00').toLocaleDateString(zh ? 'zh-CN' : 'en-CA', { day: 'numeric', month: 'long', year: 'numeric' }) + (v.length > 10 ? ' ' + v.slice(11, 16) : '');
+  const when = p => p.starts ? L(date(p.starts) + (p.ends ? ' – ' + date(p.ends) : ''), date(p.starts, 1) + (p.ends ? ' – ' + date(p.ends, 1) : '')) : '';
+  const card = (href, img, k, n, w, by) => `<${href ? `a href="${e(href)}" target="_blank" rel="noopener"` : 'div'} class="c-card">${img ? `<img src="${e(img)}" alt="" loading="lazy">` : ''}<div class="k">${k}</div><div class="n">${e(n)}</div>${w ? `<div class="w">${e(w)}</div>` : ''}${by ? `<div class="by">${by}</div>` : ''}</${href ? 'a' : 'div'}>`;
+  const fill = (part, html) => { if (!html) return; const sec = box.querySelector(`[data-part="${part}"]`); sec.querySelector('[data-cards]').innerHTML = html; sec.hidden = false; };
+  fill('roll', members.map(m => card(m.url, m.piece, `${e(TIER[m.tier] || '')}${m.trade ? ' · ' + e(m.trade) : ''} · ${L('since ' + m.since, m.since + ' 年起')}`, m.name,
+    m.piece_title ? m.piece_title + (m.piece_year ? ', ' + m.piece_year : '') : '', '')).join(''));
+  const post = p => card(p.link || (sites[p.site] || {}).url, p.picture, [L(...KIND[p.kind]), when(p), p.price && e(p.price), p.place && e(p.place)].filter(Boolean).join(' · '), p.title, p.body, e((sites[p.site] || {}).name || ''));
+  fill('on', posts.filter(p => p.kind === 'event' || p.kind === 'class').map(post).join(''));
+  fill('notice', posts.filter(p => p.kind === 'notice').map(post).join(''));
+  fill('item', posts.filter(p => p.kind === 'item').map(post).join(''));
+  const cal = box.querySelector('[data-cal]');
+  if (posts.some(p => p.starts)) cal.href = API.replace(/^http/, 'webcal').replace('webcal://localhost', 'http://localhost') + '/board.ics'; else cal.closest('p').hidden = true;
+  box.hidden = false;
+})();
 /* the tongue: each [data-zh] holds its Chinese; the English is kept on first switch */
 const TITLE = { en: document.title, zh: 'Stoa · 一家现代出版社' };
 function tongue(t) {
