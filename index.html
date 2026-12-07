@@ -334,6 +334,9 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 .places-left .seats i{width:.62em;height:.62em;border-radius:50%;border:1px solid currentColor;box-sizing:border-box}
 .places-left .seats i.taken{background:currentColor}
 .places-left .n{color:var(--ink)}
+/* in the sheet the marks say it alone (his word: "the illustration is self-explanatory"); the words stay only if the count cannot be read */
+.fe-words[hidden]{display:none}
+.fe-words[hidden] + .places-left{margin-top:0}
 #begin-sheet .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #begin-sheet .b-row{display:flex;align-items:baseline;gap:1em;margin:2.4em 0 4rem}
 #begin-sheet .b-row .said{flex:1;color:var(--grey)}#begin-sheet .b-row .said.ok{color:var(--ink)}
@@ -645,7 +648,7 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
           <div data-for="site"><dt data-zh="之后由我们照看">Then we look after it</dt><dd data-zh="每月 50 美元，包括每月一小时的修改">$50 a month, with an hour of changes each month</dd></div>
           <div data-for="print"><dt data-zh="海报或卡片">A poster or a card</dt><dd>$150</dd></div>
           <div data-for="print"><dt data-zh="节目单">A programme</dt><dd>$450</dd></div>
-          <div data-for="site print"><dt><span data-zh="如果你是最早的八位之一">If you are one of our first eight</span><span class="places-left" hidden></span></dt><dd data-zh="建站只收半价，同样完整的工作">We build it at half price: the same work, for half the cost</dd></div>
+          <div data-for="site print"><dt><span class="fe-words" data-zh="最早的八位">The first eight</span><span class="places-left" hidden></span></dt><dd data-zh="半价，同样的工作">Half price, the same work</dd></div>
         </dl>
       </fieldset>
       <fieldset class="b-step" data-step="2" hidden>
@@ -970,7 +973,7 @@ document.querySelectorAll('[data-slides]').forEach(box => {
     const seats = '<span class="seats" aria-hidden="true">' + Array.from({ length: d.of }, (_, k) => `<i${k < d.of - d.left ? ' class="taken"' : ''}></i>`).join('') + '</span>';
     const en = seats + `<span class="n">${d.left ? `${d.left} left` : 'All taken'}</span>`, z = seats + `<span class="n">${d.left ? `还剩 ${d.left} 个` : '都已满'}</span>`;
     const said = d.left ? [`${d.left} of ${d.of} places left`, `${d.of} 个名额，还剩 ${d.left} 个`] : [`All ${d.of} places are taken`, `${d.of} 个名额都已满`];
-    document.querySelectorAll('.places-left').forEach(el => { el.dataset.enHtml = en; el.dataset.zh = z; el.innerHTML = L(en, z); el.setAttribute('role', 'img'); el.setAttribute('aria-label', L(...said)); el.hidden = false; });
+    document.querySelectorAll('.places-left').forEach(el => { el.dataset.enHtml = en; el.dataset.zh = z; el.innerHTML = L(en, z); el.setAttribute('role', 'img'); el.setAttribute('aria-label', L(...said)); el.hidden = false; const w = el.parentElement.querySelector('.fe-words'); if (w) w.hidden = true; });
   }).catch(() => {});
   let at = 0, sent = false;
   const need = () => (f.querySelector('input[name="needs"]:checked') || {}).value;
