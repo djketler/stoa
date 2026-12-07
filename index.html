@@ -1038,14 +1038,14 @@ document.querySelectorAll('[data-slides]').forEach(box => {
 </style>
 <script>
 /* the reel in a panel (his "Yes, build it on About and the two site panels", 2026-12-07): as the front page's, but inside the panel's own scroll.
-   Each part (the opening, the facts, each plate; About's passages in five) is given a screen: one that fits is set in its middle, one taller scrolls
+   Each part (the opening, the facts, each plate; About's passages in six) is given a screen: one that fits is set in its middle, one taller scrolls
    as usual and stops at its end. A fresh push turns to the next, gliding a second; resting between two is put back at the edge it came from.
    On a computer only: on a phone or a touch tablet the panels scroll freely. */
 (() => {
   const PARTS = {
     'xin-wen': p => [p.querySelector('.p-head'), p.querySelector('.in > .two'), ...p.querySelectorAll('.plates > .plate.wide, .plates > .trio, .plates > .carousel')],
     'eikona': p => [p.querySelector('.p-head'), p.querySelector('.in > .two'), ...p.querySelectorAll('.plates > .plate.wide, .plates > .trio, .plates > .carousel')],
-    'about': p => { const pg = p.querySelectorAll('.in > .two .prose > .pg'), sec = p.querySelectorAll('.in > section'); return [p.querySelector('.p-head'), pg[1], pg[3], sec[0], sec[1]]; }
+    'about': p => { const pg = p.querySelectorAll('.in > .two .prose > .pg'), sec = p.querySelectorAll('.in > section'); return [p.querySelector('.p-head'), pg[1], pg[3], sec[0], sec[1], sec[2]]; }
   };
   const desk = matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)'), still = matchMedia('(prefers-reduced-motion:reduce)');
   const MIN = () => innerHeight * .1;
