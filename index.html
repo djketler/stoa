@@ -149,6 +149,11 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 .foot{background:color-mix(in srgb,var(--paper) 72%,transparent);-webkit-backdrop-filter:blur(1rem);backdrop-filter:blur(1rem)}
 .commons{padding:0 1rem 9rem}
 .commons section{margin-top:3.3em}
+/* one screen, then another (his ask, 2026-12-06): the front page is a whole screen of its own, and a scroll glides to the commons,
+   which begins at the top of a fresh screen, below the crown, as Eikona's reel does */
+.index{box-sizing:border-box;min-height:100vh;min-height:100svh}
+.commons{box-sizing:border-box;min-height:100vh;min-height:100svh;padding-top:3.3rem}
+.commons section:first-child{margin-top:0}
 .commons .lead p{margin:0 0 .8em;max-width:40em}
 .commons .lead a{text-decoration:underline;text-underline-offset:.2em}
 .c-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
@@ -440,6 +445,47 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
 });
+
+/* the reel (his ask, 2026-12-06): one gesture down from the front page glides a whole screen to the commons; at the commons' top,
+   a fresh gesture up glides back. Inside the commons the page scrolls as usual. On a computer only: on a phone or a touch tablet the page
+   scrolls freely, and the commons still begins on a screen of its own. Nothing moves while a page (About, a site) is open over it. */
+(() => {
+  const next = document.getElementById('commons'); if (!next) return;
+  const desk = matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
+  const still = matchMedia('(prefers-reduced-motion:reduce)');
+  let busy = false, last = 0;
+  const at = () => next.getBoundingClientRect().top + scrollY;
+  const on = () => desk.matches && !next.hidden && !document.querySelector('.panel.open');
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const free = () => { if (performance.now() - last > 220) busy = false; else setTimeout(free, 60); };   /* wait out a trackpad's coasting */
+  const glide = to => {
+    busy = true;
+    if (still.matches) { scrollTo(0, to); setTimeout(free, 60); return; }
+    const from = scrollY, d = to - from, t0 = performance.now(), ms = 1000;
+    const step = now => { const k = Math.min(1, (now - t0) / ms); scrollTo(0, from + d * ease(k)); k < 1 ? requestAnimationFrame(step) : free(); };
+    requestAnimationFrame(step);
+  };
+  /* true when the reel takes the gesture. A long gesture up inside the commons stops at its top; the next one glides home */
+  const turn = (dir, fresh, px = 0) => {
+    const t = at(), y = scrollY;
+    if (dir > 0 && y < t - 2) { glide(t); return true; }
+    if (dir < 0 && y > t + 2) { if (y - px < t) { scrollTo(0, t); return true; } return false; }
+    if (dir < 0 && y > 0) { if (fresh) glide(0); return true; }
+    return false;
+  };
+  addEventListener('wheel', e => {
+    const now = performance.now(), fresh = now - last > 220; last = now;
+    if (!on() || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    if (busy) { e.preventDefault(); return; }
+    if (turn(Math.sign(e.deltaY), fresh, Math.abs(e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1))) e.preventDefault();
+  }, { passive: false });
+  addEventListener('keydown', e => {
+    if (!on() || e.target.closest('input,textarea,select,[contenteditable]')) return;
+    const dir = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key];
+    if (!dir) return;
+    if (busy || turn(dir, true, e.key.startsWith('Arrow') ? 40 : innerHeight * .9)) e.preventDefault();
+  });
+})();
 </script>
 </body>
 </html>
