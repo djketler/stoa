@@ -190,46 +190,36 @@ a.c-card:hover{border-color:var(--ink)}
   .carousel{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1.2em}.carousel .ground{order:-1;width:100%;margin-bottom:.6em}.carousel .count{margin-left:auto}.carousel .list{width:100%;margin-top:.6em}
 }
 </style>
-<script>try{var m=localStorage.getItem("stoa-theme");if(m&&m!=="system")document.documentElement.dataset.theme=m}catch(e){}document.documentElement.classList.add("veiled")</script>
+<script>try{var m=localStorage.getItem("stoa-theme");if(m&&m!=="system")document.documentElement.dataset.theme=m}catch(e){}
+/* the impression plays once per visit (his word, 2026-12-06: "Once per visit"): the first page of a visit in this tab, not again on reload or return */
+try{if(sessionStorage.getItem("stoa-impression"))document.documentElement.classList.add("seen");else{sessionStorage.setItem("stoa-impression","1");document.documentElement.classList.add("veiled")}}catch(e){document.documentElement.classList.add("veiled")}</script>
 <style>
 /* The impression, over the front page on every load (his pick, 2026-12-06: "Over the front page"; drawn in press/mark/loading.html, his pick 3).
    Palladio's Temple of Vesta (Quattro Libri, 1570, p. 92; Library of Congress, public domain), vectorized in press/mark/plate.js.
-   The front page loads beneath; when the name is in focus the veil fades away onto it. */
+   The front page loads beneath; the plate ends in its sheen, rests, and the veil fades away onto it. No words (his word, 2026-12-06: "get rid of any text"). */
+html.seen .veil{display:none}
 html.veiled,html.veiled body{overflow:hidden}
-.veil{position:fixed;inset:0;z-index:100;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;padding-bottom:3rem;transition:opacity .6s ease}
+.veil{position:fixed;inset:0;z-index:100;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s ease}
 .veil.going{opacity:0}
 .veil .plate{width:min(86vw,67vh,67rem);height:auto;overflow:visible;color:var(--ink)}  /* the plate's box is 2920 × 2700: about 62vh tall, never wider than a phone */
 .veil .plate use{fill:currentColor}
-.veil .name{text-align:center}
-.veil .name .w{font:italic 400 5.2rem/1 var(--kis);letter-spacing:-.01em}
-.veil .name .l{margin-top:.7rem;color:var(--grey)}
-.veil .name > *{opacity:0;filter:blur(8px)}
-.veil.drawing .name > *{animation:focus .9s cubic-bezier(.2,.6,.2,1) calc(var(--at) * 1s) forwards}
-.veil.drawing .name .l{animation-delay:calc((var(--at) + .25) * 1s)}
-@keyframes focus{to{opacity:1;filter:blur(0)}}
 .veil .mv{animation:var(--a) var(--d) var(--e, cubic-bezier(.55,0,.25,1)) calc(var(--t) * 1s) both}
 @keyframes across{from{transform:translateX(var(--from))}to{transform:none}}
 @keyframes show{from{opacity:0}to{opacity:var(--o, 1)}}
 @keyframes hide{from{opacity:var(--o, 1)}to{opacity:0}}
 @keyframes blind{0%{opacity:0}25%{opacity:var(--o)}80%{opacity:var(--o)}100%{opacity:0}}
 .veil .whole{opacity:0}
-@media (prefers-reduced-motion:reduce){
-  .veil .mv,.veil .name > *{animation:none!important}
-  .veil .name > *{opacity:1;filter:none}
-  .veil .blindc,.veil .soft{display:none}
-  .veil .whole{opacity:1}
-}
 </style>
 </head>
 <body>
 <div class="veil" id="veil" aria-hidden="true">
   <svg class="plate" id="veil-plate" viewBox="-260 -60 2920 2700"></svg>
-  <div class="name" id="veil-name"><div class="w">Stoa</div><div class="l" data-zh="一家现代出版社">A modern press</div></div>
 </div>
 <script>
-/* the impression (press/mark/loading.html, way 3): the block pressed blind, the roller across it, the ink soft and wet behind it, settling crisp */
+/* the impression (press/mark/loading.html, way 3): the block pressed blind, the roller across it, the ink soft and wet behind it */
 (function () {
-  const veil = document.getElementById('veil'), svg = document.getElementById('veil-plate'), nameEl = document.getElementById('veil-name');
+  const veil = document.getElementById('veil'), svg = document.getElementById('veil-plate');
+  if (!document.documentElement.classList.contains('veiled')) { veil.remove(); return; }   /* seen already in this visit */
   let done = false;
   const lift = () => {
     if (done) return; done = true;
@@ -237,6 +227,9 @@ html.veiled,html.veiled body{overflow:hidden}
     setTimeout(() => { veil.remove(); document.documentElement.classList.remove('veiled'); }, 600);
   };
   const after = s => setTimeout(lift, s * 1000);
+  /* the plate ends in its sheen: at 2.06 s the wet ink lies over the whole plate and the crisp print is three-quarters across, and nothing follows
+     (his word, 2026-12-06: "At 2.06s is best", then "Let nothing follow from 2.06s"); it rests there 1.4 s, then the veil lifts */
+  const END = 2060, REST = 1.4;
   function draw() {
     const P = window.STOA_PLATE; if (!P) return after(0);
     const [, , PW, PH] = P.box.split(' ').map(Number);
@@ -251,22 +244,16 @@ html.veiled,html.veiled body{overflow:hidden}
       <g class="soft" mask="url(#mwet)"><g class="mv" style="--a:hide;--d:.6s;--t:2.15;--o:.55"><use href="#P" filter="url(#wet)"/></g></g>
       <g mask="url(#mdry)"><use href="#P"/></g>
       <use href="#P" class="whole mv" style="--a:show;--d:.01s;--t:2.5;--e:linear"/>`;
-    nameEl.style.setProperty('--at', 2.35);
-    veil.classList.add('drawing');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return after(1.2);
-    /* the plate ends in its sheen: at 2.06 s the wet ink lies over the whole plate and the crisp print is three-quarters across, and nothing follows
-       (his word, 2026-12-06: "At 2.06s is best", then "Let nothing follow from 2.06s"). The name still comes into focus, and the veil lifts as before. */
-    const END = 2060;
+    const anims = () => svg.getAnimations({ subtree: true });
+    const stop = () => anims().forEach(x => { x.pause(); x.currentTime = END; });
+    /* less motion asked for: the sheen alone, still, then the front page */
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { stop(); return after(1.2); }
+    /* it waits for the drawing itself, not the clock: a tab opened behind others holds its animations */
     const watch = () => {
-      const a = svg.getAnimations({ subtree: true });
-      if (Math.max(0, ...a.map(x => +x.currentTime || 0)) >= END) a.forEach(x => { x.pause(); x.currentTime = END; });
+      if (Math.max(0, ...anims().map(x => +x.currentTime || 0)) >= END) { stop(); after(REST); }
       else requestAnimationFrame(watch);
     };
     requestAnimationFrame(watch);
-    /* it waits for the drawing itself, not the clock: a tab opened behind others holds its animations */
-    const focus = nameEl.querySelector('.l').getAnimations()[0];
-    if (!focus) return after(1.2);
-    focus.finished.then(() => after(.7), () => after(0));
   }
   const s = document.createElement('script');
   s.src = 'mark/plate.js';
