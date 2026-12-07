@@ -173,6 +173,8 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 .offer .ov{max-width:40em} /* the commons' lead measure */
 .offer ol{list-style:none;margin:0;padding:0}
 .offer ol li{display:grid;grid-template-columns:2.6em 1fr;margin-bottom:.8em}
+/* a way into the Kept by the month panel (2026-12-07), underlined as the commons' links are */
+a.u{text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 .offer .tier .n{font:400 1.9rem/1.08 var(--kis);letter-spacing:-.005em;margin-bottom:.4rem}
 @media (max-width:767px){.offer{padding:3.3rem .7rem 14rem}.offer .cols{grid-template-columns:1fr;row-gap:1.6em}.offer .cols > div,.offer .cols > .half{grid-column:1}.offer .two{grid-template-columns:1fr;gap:.6rem}}
 
@@ -331,8 +333,15 @@ html.veiled,html.veiled body{overflow:hidden}
     <li><span>02</span><span data-zh="你在我们的工作室里，用你自己的登录看到你的网站。">You see yours in our studio, behind your own sign-in.</span></li>
     <li><span>03</span><span data-zh="你在我们给出的选项内调整它。">You adjust it within the options we give.</span></li>
     <li><span>04</span><span data-zh="在你的工作室里，你可以在自己的网站上留下便条；我们会在原处一一回复。三种方案都可以。">From your studio you can leave notes on your own site; we answer each one there. In every tier.</span></li>
-    <li><span>05</span><span data-zh="如你愿意，可按月维护。">Kept by the month, if you wish.</span></li>
+    <li><span>05</span><span data-zh="如你愿意，可<a data-open=&quot;kept&quot; class=&quot;u&quot; href=&quot;#kept&quot;>按月维护</a>。"><a data-open="kept" class="u" href="#kept">Kept by the month</a>, if you wish.</span></li>
   </ol></div></section>
+  <!-- Kept by the month (his "I want to build what you say", 2026-12-07): the promise in four lines, the whole of it in its panel -->
+  <section><hr><div class="two tight"><div data-zh="按月维护">Kept by the Month</div><div><ol>
+    <li><span>01</span><span data-zh="两个工作日内修好，不另收费。">Repairs within two working days, at no cost.</span></li>
+    <li><span>02</span><span data-zh="域名登记在你名下，每年由我们续期。">Your address in your name, renewed every year.</span></li>
+    <li><span>03</span><span data-zh="网站的做法本身就安全，一切都有副本。">Safe by how it is made, with a copy of everything.</span></li>
+    <li><span>04</span><span data-zh="创始成员的价格始终不变。">Founding members keep their price.</span></li>
+  </ol><p style="margin:.4em 0 0 2.6em"><a data-open="kept" class="u" href="#kept" data-zh="阅读全文">Read it in full</a></p></div></div></section>
 </div>
 
 <main class="commons" id="commons" hidden>
@@ -425,9 +434,25 @@ html.veiled,html.veiled body{overflow:hidden}
     </div>
     <section><hr><div class="two tight"><div data-zh="名字">The Name</div><div class="prose"><div class="pg"><div class="fns"><div class="fn" data-n="9" data-zh="<span class=n>9</span>第欧根尼·拉尔修，《名哲言行录》7.2–5，C. D. Yonge 英译（Bohn，1853），第259–261页。"><span class=n>9</span>Diogenes La&euml;rtius, <i>Lives of Eminent Philosophers</i> 7.2&ndash;5, tr. C. D. Yonge (Bohn, 1853), pp. 259&ndash;61.</div></div><div class="para" data-zh="斯多亚学派的名字就来自一道门廊。芝诺是贩卖紫色染料的商人，在雅典附近遇上船难，在一个书摊旁找到了哲学，后来在彩绘柱廊里、在画作之间授课。<sup tabindex=0>9</sup>">The Stoics took their name from one. Zeno, a trader in purple dye, was shipwrecked near Athens, found philosophy at a bookseller&rsquo;s stall, and taught in the Painted Stoa among its pictures.<sup tabindex=0>9</sup></div></div></div></div></section>
     <section><hr><div class="two tight"><div data-zh="方案">Tiers</div><div data-zh="Folio<br>为一个人和一组作品。作品完整地呈现在几页之中，让人看见、找到。<br><br>Studio<br>为不断创作的实践。作品、消息与文字汇于一处，随着实践的成长而保持更新。<br><br>House<br>为聚集众人的地方。一个屋檐下的许多声音：会员、活动、可读之物与可买之物。">Folio<br>For one person and one body of work. The work set out whole, in a few pages, so it can be seen and found.<br><br>Studio<br>For a practice that keeps making. Work, news and writing in one place, kept current as the practice grows.<br><br>House<br>For a place that gathers people. Many voices under one roof: members, events, things to read and to buy.</div></div></section>
-    <section><hr><div class="two tight"><div data-zh="合作方式">Working with Us</div><div data-zh="每个网站都由我们亲手建造。你在我们的工作室里，用你自己的登录看到你的网站，并在我们给出的选项内调整。<br><br>在你的工作室里，你可以在自己的网站上留下便条；我们会在原处一一回复。<br><br>如你愿意，可按月维护。<br><br>如果你离开，你的域名、你的文字和图片，以及一份可以运作的网站副本，都随你带走。">We build every site ourselves. You see yours in our studio, behind your own sign-in, and adjust it within the options we give.<br><br>From your studio you can leave notes on your own site; we answer each one there.<br><br>Kept by the month, if you wish.<br><br>If you leave, you take your address, your words and pictures, and a working copy of your site.</div></div></section>
+    <section><hr><div class="two tight"><div data-zh="合作方式">Working with Us</div><div data-zh="每个网站都由我们亲手建造。你在我们的工作室里，用你自己的登录看到你的网站，并在我们给出的选项内调整。<br><br>在你的工作室里，你可以在自己的网站上留下便条；我们会在原处一一回复。<br><br>如你愿意，可<a data-open=&quot;kept&quot; class=&quot;u&quot; href=&quot;#kept&quot;>按月维护</a>。<br><br>如果你离开，你的域名、你的文字和图片，以及一份可以运作的网站副本，都随你带走。">We build every site ourselves. You see yours in our studio, behind your own sign-in, and adjust it within the options we give.<br><br>From your studio you can leave notes on your own site; we answer each one there.<br><br><a data-open="kept" class="u" href="#kept">Kept by the month</a>, if you wish.<br><br>If you leave, you take your address, your words and pictures, and a working copy of your site.</div></div></section>
     <section><hr></section>
     <p class="updated" data-zh="最后更新 07.12.26">Last Updated 07.12.26</p>
+    <div class="spacer"></div>
+  </div>
+</aside>
+<!-- Kept by the month in full (his "I want to build what you say", 2026-12-07); each promise here is a working part of the studio -->
+<aside class="panel" id="kept" aria-hidden="true">
+  <div class="in">
+    <div class="p-head"><div data-zh="按月维护">Kept by the Month</div><a class="x" data-close>[ X ]</a></div>
+    <div class="spacer"></div>
+    <hr>
+    <section><div class="two tight"><div></div><div data-zh="你的网站会一直正常运作。只要你与我们同在，网站上任何地方坏了，我们都会在两个工作日内免费修好。">Your site keeps working. If anything on it breaks, we fix it at no cost, within two working days, for as long as you are with us.</div></div></section>
+    <section><hr><div class="two tight"><div data-zh="我们照看的">What We Look After</div><div data-zh="你的域名。我们以你的名义登记，每年续期，绝不让它过期。<br><br>你的网站，安全稳妥。它由简单的网页组成，没有插件，公开的网站上也没有登录入口，所以无从闯入。浏览器里网址旁的锁会自动更新。<br><br>一切都有副本。我们保存你网站的每一个版本，每晚为你的帖子存一份副本，随时可以恢复其中任何一份。<br><br>有东西被夺走时帮你。如果你的域名被人夺走，我们把它取回；如果你的邮箱或其他账号丢失，我们帮你一步步找回。">Your address. We register it in your name and renew it every year, so it never lapses.<br><br>Your site, kept safe. It is made of plain pages, with no plugins and no sign-in on the public site, so there is nothing to break into. The lock beside your address in the browser renews on its own.<br><br>A copy of everything. We keep every version of your site, and a copy of your posts each night, and can put any of them back.<br><br>Help when something is taken. If your address is ever taken over, we recover it. If your email or another account is lost, we help you through getting it back.</div></div></section>
+    <section><hr><div class="two tight"><div data-zh="你自己做的">What You Do Yourself</div><div data-zh="在你的工作室里发布消息、活动和出售的东西。它们立刻出现在你的网站上，经我们读过之后也出现在 Stoa 里。<br><br>在为你的网站定下的范围内，选择你的颜色和字体。<br><br>在你网站的任何地方给我们留言，我们就在原处回复。<br><br>有问题时告诉我们：工作室里一个按钮，我们会告诉你何时修好。">Post your news, events and things for sale from your studio. They show on your site at once, and in the Stoa once we have read them.<br><br>Choose your colours and type from your site’s range.<br><br>Leave us a note anywhere on your site. We answer it there.<br><br>Tell us when something is wrong: one button in your studio, and we tell you by when it will be fixed.</div></div></section>
+    <section><hr><div class="two tight"><div data-zh="修改">Changes</div><div data-zh="小的修改属于维护的一部分：一个词、一张图片、一个按网站原有形式新加的页面。较大的工作，比如新的版块或新的页面类型，我们先报价，由你决定。">Small changes are part of keeping: a word, a picture, a new page in your site’s own form. Larger work, such as a new section or a new kind of page, we price first, and you decide.</div></div></section>
+    <section><hr><div class="two tight"><div data-zh="创始成员">Founding Members</div><div data-zh="Stoa 最早的成员：在留下的期间，每月的价格始终不变；在我们的首页上排在最前；一同决定 Stoa 怎样成长：它的活动、它的印刷品、下一位加入的人。">The first members of the Stoa keep their monthly price for as long as they stay, come first on our front page, and help decide how the Stoa grows: its events, its print, who joins next.</div></div></section>
+    <section><hr><div class="two tight"><div data-zh="如果你离开">If You Leave</div><div data-zh="你的域名、你的文字和图片，以及一份可以运作的网站副本，都随你带走。">You take your address, your words and pictures, and a working copy of your site.</div></div></section>
+    <section><hr></section>
     <div class="spacer"></div>
   </div>
 </aside>
@@ -476,7 +501,7 @@ try { setLight(localStorage.getItem('stoa-theme') || 'system'); } catch (e) { se
   const when = p => p.starts ? L(date(p.starts) + (p.ends ? ' – ' + date(p.ends) : ''), date(p.starts, 1) + (p.ends ? ' – ' + date(p.ends, 1) : '')) : '';
   const card = (href, img, k, n, w, by) => `<${href ? `a href="${e(href)}" target="_blank" rel="noopener"` : 'div'} class="c-card">${img ? `<img src="${e(img)}" alt="" loading="lazy">` : ''}<div class="k">${k}</div><div class="n">${e(n)}</div>${w ? `<div class="w">${e(w)}</div>` : ''}${by ? `<div class="by">${by}</div>` : ''}</${href ? 'a' : 'div'}>`;
   const fill = (part, html) => { if (!html) return; const sec = box.querySelector(`[data-part="${part}"]`); sec.querySelector('[data-cards]').innerHTML = html; sec.hidden = false; };
-  fill('roll', members.map(m => card(m.url, m.piece, `${e(TIER[m.tier] || '')}${m.trade ? ' · ' + e(m.trade) : ''} · ${L('since ' + m.since, m.since + ' 年起')}`, m.name,
+  fill('roll', members.map(m => card(m.url, m.piece, `${m.founding ? L('Founding', '创始') + ' · ' : ''}${e(TIER[m.tier] || '')}${m.trade ? ' · ' + e(m.trade) : ''} · ${L('since ' + m.since, m.since + ' 年起')}`, m.name,
     m.piece_title ? m.piece_title + (m.piece_year ? ', ' + m.piece_year : '') : '', '')).join(''));
   const post = p => card(p.link || (sites[p.site] || {}).url, p.picture, [L(...KIND[p.kind]), when(p), p.price && e(p.price), p.place && e(p.place)].filter(Boolean).join(' · '), p.title, p.body, [(sites[p.site] || {}).name || '', ...(p.with || []).map(w => w.name)].filter(Boolean).map(e).join(L(' and ', '与')));   /* a shared event: both hosts (2026-12-07) */
   fill('on', posts.filter(p => p.kind === 'event' || p.kind === 'class').map(post).join(''));
@@ -532,10 +557,12 @@ pile.querySelectorAll('figure').forEach(f => {
 /* panels: a link with data-open opens the panel of that id; [ X ], a click outside, or Escape closes it */
 const shade = document.querySelector('.shade');
 const close = () => { document.querySelectorAll('.panel.open').forEach(p => { p.classList.remove('open'); p.setAttribute('aria-hidden', 'true'); }); shade.classList.remove('open'); };
-document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => {
-  e.preventDefault(); close();
-  const p = document.getElementById(a.dataset.open); p.scrollTop = 0; p.classList.add('open'); p.setAttribute('aria-hidden', 'false'); shade.classList.add('open');
-}));
+/* one listener for every opener, so a link the tongue switch rewrites (Kept by the month, in both tongues) still opens its panel */
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('[data-open]'); if (!a) return;
+  const p = document.getElementById(a.dataset.open); if (!p) return;
+  e.preventDefault(); close(); p.scrollTop = 0; p.classList.add('open'); p.setAttribute('aria-hidden', 'false'); shade.classList.add('open');
+});
 document.querySelectorAll('[data-close]').forEach(x => x.addEventListener('click', e => { e.preventDefault(); close(); }));
 addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
