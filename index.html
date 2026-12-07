@@ -190,8 +190,81 @@ a.c-card:hover{border-color:var(--ink)}
   .carousel{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1.2em}.carousel .ground{order:-1;width:100%;margin-bottom:.6em}.carousel .count{margin-left:auto}.carousel .list{width:100%;margin-top:.6em}
 }
 </style>
+<script>try{var m=localStorage.getItem("stoa-theme");if(m&&m!=="system")document.documentElement.dataset.theme=m}catch(e){}document.documentElement.classList.add("veiled")</script>
+<style>
+/* The impression, over the front page on every load (his pick, 2026-12-06: "Over the front page"; drawn in press/mark/loading.html, his pick 3).
+   Palladio's Temple of Vesta (Quattro Libri, 1570, p. 92; Library of Congress, public domain), vectorized in press/mark/plate.js.
+   The front page loads beneath; when the name is in focus the veil fades away onto it. */
+html.veiled,html.veiled body{overflow:hidden}
+.veil{position:fixed;inset:0;z-index:100;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;padding-bottom:3rem;transition:opacity .6s ease}
+.veil.going{opacity:0}
+.veil .plate{width:min(86vw,67vh,67rem);height:auto;overflow:visible;color:var(--ink)}  /* the plate's box is 2920 × 2700: about 62vh tall, never wider than a phone */
+.veil .plate use{fill:currentColor}
+.veil .name{text-align:center}
+.veil .name .w{font:italic 400 5.2rem/1 var(--kis);letter-spacing:-.01em}
+.veil .name .l{margin-top:.7rem;color:var(--grey)}
+.veil .name > *{opacity:0;filter:blur(8px)}
+.veil.drawing .name > *{animation:focus .9s cubic-bezier(.2,.6,.2,1) calc(var(--at) * 1s) forwards}
+.veil.drawing .name .l{animation-delay:calc((var(--at) + .25) * 1s)}
+@keyframes focus{to{opacity:1;filter:blur(0)}}
+.veil .mv{animation:var(--a) var(--d) var(--e, cubic-bezier(.55,0,.25,1)) calc(var(--t) * 1s) both}
+@keyframes across{from{transform:translateX(var(--from))}to{transform:none}}
+@keyframes show{from{opacity:0}to{opacity:var(--o, 1)}}
+@keyframes hide{from{opacity:var(--o, 1)}to{opacity:0}}
+@keyframes blind{0%{opacity:0}25%{opacity:var(--o)}80%{opacity:var(--o)}100%{opacity:0}}
+.veil .whole{opacity:0}
+@media (prefers-reduced-motion:reduce){
+  .veil .mv,.veil .name > *{animation:none!important}
+  .veil .name > *{opacity:1;filter:none}
+  .veil .blindc,.veil .soft{display:none}
+  .veil .whole{opacity:1}
+}
+</style>
 </head>
 <body>
+<div class="veil" id="veil" aria-hidden="true">
+  <svg class="plate" id="veil-plate" viewBox="-260 -60 2920 2700"></svg>
+  <div class="name" id="veil-name"><div class="w">Stoa</div><div class="l" data-zh="一家现代出版社">A modern press</div></div>
+</div>
+<script>
+/* the impression (press/mark/loading.html, way 3): the block pressed blind, the roller across it, the ink soft and wet behind it, settling crisp */
+(function () {
+  const veil = document.getElementById('veil'), svg = document.getElementById('veil-plate'), nameEl = document.getElementById('veil-name');
+  let done = false;
+  const lift = () => {
+    if (done) return; done = true;
+    veil.classList.add('going');
+    setTimeout(() => { veil.remove(); document.documentElement.classList.remove('veiled'); }, 600);
+  };
+  const after = s => setTimeout(lift, s * 1000);
+  function draw() {
+    const P = window.STOA_PLATE; if (!P) return after(0);
+    const [, , PW, PH] = P.box.split(' ').map(Number);
+    const L = -300, Wd = PW + 600, f = 420;
+    const roll = (id, t, d) => `<linearGradient id="g${id}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="${f / (Wd + f)}" stop-color="#fff"/></linearGradient>
+      <mask id="m${id}" maskUnits="userSpaceOnUse" x="${L - f}" y="-200" width="${Wd + 2 * f}" height="${PH + 400}"><rect class="mv" style="--a:across;--d:${d}s;--t:${t};--from:${-(Wd + f)}px;--e:cubic-bezier(.5,0,.3,1)" x="${L}" y="-200" width="${Wd + f}" height="${PH + 400}" fill="url(#g${id})"/></mask>`;
+    svg.innerHTML = `<defs><path id="P" fill-rule="evenodd" d="${P.d}"/>
+      <filter id="wet" filterUnits="userSpaceOnUse" x="-200" y="-200" width="${PW + 400}" height="${PH + 400}"><feMorphology operator="dilate" radius="1.5"/><feGaussianBlur stdDeviation="4"/></filter>
+      <filter id="emboss" filterUnits="userSpaceOnUse" x="-200" y="-200" width="${PW + 400}" height="${PH + 400}"><feGaussianBlur stdDeviation="2.5"/></filter>
+      ${roll('wet', .55, 1.5)}${roll('dry', .95, 1.5)}</defs>
+      <g class="blindc" filter="url(#emboss)"><use href="#P" class="mv" style="--a:blind;--d:2.6s;--t:0;--o:.09;--e:linear" transform="translate(5 6)"/></g>
+      <g class="soft" mask="url(#mwet)"><g class="mv" style="--a:hide;--d:.6s;--t:2.15;--o:.55"><use href="#P" filter="url(#wet)"/></g></g>
+      <g mask="url(#mdry)"><use href="#P"/></g>
+      <use href="#P" class="whole mv" style="--a:show;--d:.01s;--t:2.5;--e:linear"/>`;
+    nameEl.style.setProperty('--at', 2.35);
+    veil.classList.add('drawing');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return after(1.2);
+    /* it waits for the drawing itself, not the clock: a tab opened behind others holds its animations */
+    const focus = nameEl.querySelector('.l').getAnimations()[0];
+    if (!focus) return after(1.2);
+    focus.finished.then(() => after(.7), () => after(0));
+  }
+  const s = document.createElement('script');
+  s.src = 'mark/plate.js';
+  s.onload = draw; s.onerror = () => after(0);
+  document.head.appendChild(s);
+})();
+</script>
 <div class="crown"><div class="tongue"><button type="button" class="en on">EN</button><button type="button" class="zh">中文</button></div></div>
 <header class="index">
   <h1><a data-open="about">Stoa</a></h1>
@@ -479,7 +552,7 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   const still = matchMedia('(prefers-reduced-motion:reduce)');
   let busy = false, last = 0;
   const at = () => next.getBoundingClientRect().top + scrollY;
-  const on = () => desk.matches && !next.hidden && !document.querySelector('.panel.open');
+  const on = () => desk.matches && !next.hidden && !document.querySelector('.panel.open') && !document.documentElement.classList.contains('veiled');
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const free = () => { if (performance.now() - last > 220) busy = false; else setTimeout(free, 60); };   /* wait out a trackpad's coasting */
   const glide = to => {
