@@ -326,9 +326,14 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 #begin-sheet .b-price > div[hidden]{display:none}
 #begin-sheet .b-price dt,#begin-sheet .b-price dd{margin:0;padding:.3rem 0}
 #begin-sheet .b-price dd{color:var(--ink);font-variant-numeric:tabular-nums}
-/* the places left among the first eight, read from the studio as the page opens */
-.places-left{display:block;font-variant-numeric:tabular-nums}
+/* the places left among the first eight, read from the studio as the page opens: eight small rounds on a line,
+   the taken ones filled, then how many are left (his "Let's do this in a prettier way", 2026-12-07) */
+.places-left{display:flex;align-items:center;gap:.6em;margin-top:.45em;font-variant-numeric:tabular-nums}
 .places-left[hidden]{display:none}
+.places-left .seats{display:inline-flex;gap:.32em}
+.places-left .seats i{width:.62em;height:.62em;border-radius:50%;border:1px solid currentColor;box-sizing:border-box}
+.places-left .seats i.taken{background:currentColor}
+.places-left .n{color:var(--ink)}
 #begin-sheet .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #begin-sheet .b-row{display:flex;align-items:baseline;gap:1em;margin:2.4em 0 4rem}
 #begin-sheet .b-row .said{flex:1;color:var(--grey)}#begin-sheet .b-row .said.ok{color:var(--ink)}
@@ -645,11 +650,11 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
       </fieldset>
       <fieldset class="b-step" data-step="2" hidden>
         <legend class="b-q" data-zh="你的人在哪里相聚？">Where do your people gather?</legend>
-        <!-- in order of who usually has most to spend (his word, 2026-12-07) -->
-        <label class="b-opt"><input type="radio" name="kind" value="A school"><span data-zh="学校">A school</span></label>
-        <label class="b-opt"><input type="radio" name="kind" value="A house of worship"><span data-zh="礼拜的场所">A house of worship</span></label>
+        <!-- in order of where the most money moves (his word, 2026-12-07): a shop, then a tea room or café -->
         <label class="b-opt"><input type="radio" name="kind" value="A shop"><span data-zh="商店">A shop</span></label>
         <label class="b-opt"><input type="radio" name="kind" value="A tea room or café"><span data-zh="茶室或咖啡馆">A tea room or café</span></label>
+        <label class="b-opt"><input type="radio" name="kind" value="A school"><span data-zh="学校">A school</span></label>
+        <label class="b-opt"><input type="radio" name="kind" value="A house of worship"><span data-zh="礼拜的场所">A house of worship</span></label>
         <label class="b-opt"><input type="radio" name="kind" value="A studio"><span data-zh="画室或工作室">A studio</span></label>
         <label class="b-opt"><input type="radio" name="kind" value="other"><span data-zh="别的地方">Somewhere else</span></label>
         <label class="b-field b-other" hidden><span data-zh="是什么样的地方？">What kind of place?</span><input name="kindOther" maxlength="100"></label>
@@ -962,9 +967,10 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   /* the first eight, counted live: "6 of 8 places left"; nothing is shown if the studio cannot be reached */
   fetch(API + '/api/places').then(r => r.ok ? r.json() : null).then(d => {
     if (!d || typeof d.left !== 'number') return;
-    const en = d.left ? `${d.left} of ${d.of} place${d.left === 1 ? '' : 's'} left` : `All ${d.of} places are taken`;
-    const z = d.left ? `${d.of} 个名额，还剩 ${d.left} 个` : `${d.of} 个名额都已满`;
-    document.querySelectorAll('.places-left').forEach(el => { el.dataset.enHtml = en; el.dataset.zh = z; el.innerHTML = L(en, z); el.hidden = false; });
+    const seats = '<span class="seats" aria-hidden="true">' + Array.from({ length: d.of }, (_, k) => `<i${k < d.of - d.left ? ' class="taken"' : ''}></i>`).join('') + '</span>';
+    const en = seats + `<span class="n">${d.left ? `${d.left} left` : 'All taken'}</span>`, z = seats + `<span class="n">${d.left ? `还剩 ${d.left} 个` : '都已满'}</span>`;
+    const said = d.left ? [`${d.left} of ${d.of} places left`, `${d.of} 个名额，还剩 ${d.left} 个`] : [`All ${d.of} places are taken`, `${d.of} 个名额都已满`];
+    document.querySelectorAll('.places-left').forEach(el => { el.dataset.enHtml = en; el.dataset.zh = z; el.innerHTML = L(en, z); el.setAttribute('role', 'img'); el.setAttribute('aria-label', L(...said)); el.hidden = false; });
   }).catch(() => {});
   let at = 0, sent = false;
   const need = () => (f.querySelector('input[name="needs"]:checked') || {}).value;
