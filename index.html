@@ -547,7 +547,7 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
   <!-- the opening, said plainly (draft, 2026-12-07: four readers asked first what we do and for whom; then the line under the screens, explained) -->
   <section class="card" data-card>
     <p class="c-no" data-zh="Stoa · 网站与印刷品 · 温哥华">Stoa &middot; Websites and print &middot; Vancouver</p>
-    <p class="c-lead" data-zh="我们为公司、商店、咖啡馆、学校、礼拜场所和艺术家设计、建造并照看网站。">We design, build and look after websites for firms, shops, cafés, schools, houses of worship and artists.</p>
+    <p class="c-lead" data-zh="我们为每一个有东西要出售、有作品要展示、或有人要聚集的人，设计、建造并照看网站：公司、商店、咖啡馆、学校、慈善机构、会众，以及艺术家。">We design, build and look after websites for anyone with things to sell, work to show or people to gather: a firm, a shop, a café, a school, a charity, a congregation or an artist.</p>
     <p class="c-sub c-why" data-zh="我们做的每一个网站，都让我们更懂得什么能吸引人来、什么好读、怎样保持网站安全；只要由我们照看，你的网站就会从每一个网站中受益。你的网站始终是你自己的设计，用你自己的域名。你随时可以离开，带走你的文字、图片和域名；而我们为你授权的字体，以及让网站不断变好的照看，会留在我们这里。">Every site we make teaches us what brings people in, what reads well and what keeps a site safe, and while we look after yours, it gains from every one. Yours stays your own design, at your own address. You can leave whenever you like, with your words, pictures and address; the typefaces we license for you, and the care that keeps your site getting better, stay with us.</p>
   </section>
   <section class="card" data-card>
@@ -890,7 +890,7 @@ figs.forEach(f => {
     e.preventDefault(); f.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); commit(); raise(f); f.classList.add('held'); held++; moved = false;
     const r = f.getBoundingClientRect(), [bx, by] = room(r, area());
     s = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, vx: e.clientX - r.left - r.width / 2, vy: e.clientY - r.top - r.height / 2,
-      k0: st.k, t0: performance.now(), bx, by, slop: e.pointerType === 'touch' ? 10 : 5, trail: [[e.timeStamp, e.clientX, e.clientY]] };
+      k0: st.k, t0: performance.now(), bx, by, slop: e.pointerType === 'touch' ? 8 : 3, trail: [[e.timeStamp, e.clientX, e.clientY]] };
     anim = requestAnimationFrame(follow);
   });
   /* each frame: the hand's latest place; the lift scales about the centre, so the grab point is moved back under the hand by (1 - k/k0) of its offset */
@@ -910,7 +910,7 @@ figs.forEach(f => {
     const q = s; s = null; held--; f.classList.remove('held'); cancelAnimationFrame(anim);
     let gx = 0, gy = 0; const [t1, x1, y1] = q.trail[q.trail.length - 1], [t0, x0, y0] = q.trail[0];
     if (carry && moved && !still.matches && e.timeStamp - t1 < 50 && t1 > t0) {   /* a hand still at the release carries nothing */
-      gx = (x1 - x0) / (t1 - t0) * CARRY; gy = (y1 - y0) / (t1 - t0) * CARRY; const n = Math.hypot(gx, gy); if (n > CARRY_MAX) { gx *= CARRY_MAX / n; gy *= CARRY_MAX / n; } }
+      gx = (x1 - x0) / (t1 - t0) * CARRY; gy = (y1 - y0) / (t1 - t0) * CARRY; const n = Math.hypot(gx, gy), cap = Math.min(CARRY_MAX, Math.hypot(q.x - q.x0, q.y - q.y0) / 4); if (n > cap) { gx *= cap / n; gy *= cap / n; } }   /* never more than a quarter of the way it was moved */
     const c = 1 - 1 / q.k0, tx = (moved ? clamp(q.x - q.x0 + gx, ...q.bx) : 0) + q.vx * c, ty = (moved ? clamp(q.y - q.y0 + gy, ...q.by) : 0) + q.vy * c;
     const from = { ...st }, T = still.matches ? 0 : SETTLE, t = performance.now();
     const settle = now => { const p = T ? out(Math.min(1, (now - t) / T)) : 1;
