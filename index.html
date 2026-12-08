@@ -1303,12 +1303,13 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   const TAIL = [[215,420],[300,372],[420,346],[560,336],[622,282],[604,182],[530,110]];
   // each bone: pivot, how its pull fades in (along an axis, round the pivot, or along the tail), which mask
   const BONES = {
-    hindFarHock:  { m: 'hindFar',  p: [235,1092], lin: [0,1,-32,30] },
-    hindFarHip:   { m: 'hindFar',  p: [228,895],  lin: [0,1,-50,62] },
-    hindNearHock: { m: 'hindNear', p: [432,1096], lin: [0,1,-32,30] },
-    hindNearHip:  { m: 'hindNear', p: [402,952],  lin: [0,1,-55,52] },
-    foreFarWrist: { m: 'foreFar',  p: [992,1128], lin: [0,1,-26,26] },
-    foreFarShldr: { m: 'foreFar',  p: [992,968],  lin: [0,1,-36,44], fade: [1,0,830,905] },   // the elbow above the paw follows, fading out toward the belly
+    // short bend zones high on each leg, so a leg swings straight from the hip like a strut, not like a hose
+    hindFarHock:  { m: 'hindFar',  p: [235,1092], lin: [0,1,-25,25] },
+    hindFarHip:   { m: 'hindFar',  p: [228,872],  lin: [0,1,-30,30] },
+    hindNearHock: { m: 'hindNear', p: [432,1096], lin: [0,1,-25,25] },
+    hindNearHip:  { m: 'hindNear', p: [402,926],  lin: [0,1,-28,30] },
+    foreFarWrist: { m: 'foreFar',  p: [992,1128], lin: [0,1,-22,22] },
+    foreFarShldr: { m: 'foreFar',  p: [992,955],  lin: [0,1,-26,28], fade: [1,0,830,905] },   // the elbow above the paw follows, fading out toward the belly
     foreNearWrist:{ m: 'foreNear', p: [1312,862], lin: [1,0,-26,26] },
     foreNearShldr:{ m: 'foreNear', p: [996,915], polar: [-77,-52] },   // the hinge is the inside corner under the leg
     tail3:        { m: 'tail', p: [586,318], spine: [430,520] },
@@ -1321,12 +1322,14 @@ document.querySelectorAll('[data-slides]').forEach(box => {
 
   /* ---------- the gait: a cat's gallop, in place. [phase, upper joint, lower joint] in degrees; + is clockwise ---------- */
   const GAIT = {
-    hindFar:  { off: 0.00, k: [[0,-16,0],[.16,-2,10],[.34,20,6],[.50,18,34],[.70,-6,26],[.86,-19,8]] },
-    hindNear: { off: 0.07, k: [[0,-22,0],[.16,-4,10],[.34,22,6],[.50,20,38],[.70,-8,30],[.86,-26,8]] },
-    foreFar:  { off: 0.48, k: [[0,-18,0],[.16,2,-6],[.32,20,0],[.48,14,30],[.68,-16,22],[.86,-24,4]] },
-    foreNear: { off: 0.56, k: [[0,40,-6],[.16,53,-4],[.30,58,0],[.46,40,30],[.66,12,24],[.84,22,6]] },
+    // each leg: lands straight, drives back at an even speed with no give, then tucks hard and snaps forward to reach
+    hindFar:  { off: 0.00, k: [[0,-15,0],[.10,-7,0],[.20,1,0],[.30,9,0],[.40,17,0],[.47,20,8],[.56,14,20],[.68,-6,14],[.78,-15,3],[.89,-16,0]] },
+    hindNear: { off: 0.06, k: [[0,-18,0],[.10,-9,0],[.20,0,0],[.30,9,0],[.40,18,0],[.47,22,8],[.56,15,20],[.68,-7,14],[.78,-18,3],[.89,-19,0]] },
+    foreFar:  { off: 0.50, k: [[0,-18,0],[.10,-9,0],[.20,0,0],[.30,9,0],[.40,18,0],[.47,20,10],[.56,10,22],[.68,-12,12],[.78,-20,2],[.89,-20,0]] },
+    foreNear: { off: 0.57, k: [[0,30,0],[.10,38,0],[.20,46,0],[.30,54,0],[.40,60,0],[.47,56,10],[.56,40,24],[.68,16,14],[.78,10,2],[.89,14,0]] },
     tail:     { off: 0.00, k: [[0,-3,4,8],[.25,2,-2,-6],[.5,3,-5,-10],[.75,-2,2,4]] },
-    body:     { k: [[0,0,0],[.2,-1.2,6],[.42,0,0],[.6,1.2,-4],[.8,.4,10]] }   // [phase, pitch°, hop]
+    // [phase, pitch°, lift]: the haunches drive the front up, the forelegs drive it down; the body comes down hard as each pair lands
+    body:     { k: [[0,-.6,0],[.08,-1.6,0],[.28,-2.6,6],[.44,-1,9],[.50,.8,0],[.58,1.8,0],[.78,2.4,6],[.94,.6,8]] }
   };
   const PERIOD = 0.6;   // seconds a stride, at full speed
 
@@ -1448,10 +1451,10 @@ document.querySelectorAll('[data-slides]').forEach(box => {
         }
       });
       // the body pitches a little, and the lowest foot keeps to the ground line
-      const pitch = track(GAIT.body.k, ph, 1) * amp, hop = track(GAIT.body.k, ph, 2) * amp;
+      const pitch = track(GAIT.body.k, ph, 1) * amp, hop = Math.max(0, track(GAIT.body.k, ph, 2)) * amp;   // never below the ground line
       const cx = 760, cy = 820, pc = Math.cos(pitch * D2R), ps = Math.sin(pitch * D2R);
       const low = softLow(feet.map(i => cy + (PX[i] - cx) * ps + (PY[i] - cy) * pc));
-      const dy = restLow - low - hop;
+      const dy = restLow - low - hop;   // lift > 0 raises the body, < 0 drops it toward the ground
       let d = '', p = 0;
       const f = v => (Math.round(v * 10) / 10).toString();
       plan.forEach(n => {
@@ -1464,21 +1467,25 @@ document.querySelectorAll('[data-slides]').forEach(box => {
       group.setAttribute('transform', `translate(0 ${dy.toFixed(2)}) rotate(${pitch.toFixed(3)} ${cx} ${cy})`);
     }
 
-    // the clock: strength rises on hover, falls away after; the stride slows as it falls
-    let ph = 0, amp = 0, want = 0, held = false, last = 0, raf = 0;
+    // the clock: it begins in slow motion and gathers speed the longer the hand stays (a fifth of full speed at first,
+    // full speed after about three and a half seconds); taken away, the strength falls in half a second and the stride slows with it
+    const SLOW = 0.2, BUILD = 3.5;
+    let ph = 0, amp = 0, want = 0, held = false, last = 0, raf = 0, stay = 0;
     function tick(t) {
       const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
       const sp = window.StoaLion.speed;
       const target = (want || held) ? 1 : 0;
-      const rate = target > amp ? 1 / .32 : 1 / .5;   // up in about a third of a second, down in half
-      amp = target > amp ? Math.min(1, amp + dt * sp * rate) : Math.max(0, amp - dt * sp * rate);
+      stay = target ? stay + dt * sp : Math.max(0, stay - dt * sp * 2);   // how long the hand has stayed; it runs down after
+      const gather = SLOW + (1 - SLOW) * ss(0, BUILD, stay);
+      const rate = 1 / .5;   // the legs come into stride, and go out of it, in half a second
+      amp = target ? Math.min(1, amp + dt * sp * rate) : Math.max(0, amp - dt * sp * rate);
       const e = amp * amp * (3 - 2 * amp);
-      ph = (ph + dt * sp * (.35 + .65 * e) / PERIOD) % 1;
+      ph = (ph + dt * sp * gather * (.35 + .65 * e) / PERIOD) % 1;
       pose(ph, e);
-      if (amp > 0 || target) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; }
+      if (amp > 0 || target) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; stay = 0; }
     }
     const go = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
-    const api = { pose, hold(v) { held = v; if (v) go(); }, start() { want = 1; go(); }, stop() { want = 0; go(); }, svg };
+    const api = { pose, state: () => ({ ph, amp, stay }), hold(v) { held = v; if (v) go(); }, start() { want = 1; go(); }, stop() { want = 0; go(); }, svg };
     return api;
   }
 
@@ -1489,7 +1496,7 @@ document.querySelectorAll('[data-slides]').forEach(box => {
     if (!svg.querySelector('.lion-ink')) return;
     let rig = null; const get = () => rig || (rig = Rig(svg));
     const link = svg.closest('a') || svg;
-    const api = { hold: v => { if (!reduce.matches) get().hold(v); }, pose: (p, a) => get().pose(p, a) };
+    const api = { hold: v => { if (!reduce.matches) get().hold(v); }, pose: (p, a) => get().pose(p, a), state: () => rig && rig.state() };
     window.StoaLion.all.push(api);
     link.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !reduce.matches) get().start(); });
     link.addEventListener('pointerleave', e => { if (rig) rig.stop(); });
