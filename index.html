@@ -260,8 +260,6 @@ a.c-card:hover{border-color:var(--ink)}
 }
 /* the line under the screens, as a plate's caption at the first screen's left edge (his pick J, place 2, 2026-12-07; draft press/drafts/front-line.html) */
 .index{position:relative}
-.index .motto{position:relative;z-index:1;pointer-events:none;margin:2.4rem 0 0;padding-left:calc(7cqw);color:var(--ink);font-size:calc(var(--reading) * 1.5);line-height:1.25}
-@media (max-width:767px){.index .motto{padding:0;margin:1.2rem 0 0;font-size:calc(var(--reading) * 1.25)}}
 </style>
 <script>try{var m=localStorage.getItem("stoa-theme");if(m&&m!=="system")document.documentElement.dataset.theme=m}catch(e){}
 /* the impression plays on every load of the front page, a reload too (his word, 2026-12-06: "It can also come with every reload from the home page"; was once per visit) */
@@ -457,13 +455,12 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 /* a card set down on the line covers it (his "Yes, cover it", 2026-12-07); our name stays above the cards */
 .index .head-block{z-index:2}
 .index .pile{z-index:1}
-.index .motto{z-index:0}
 /* the first screen: the previews and the line centred between our name and the foot, the screens' outer edges equal from both sides */
 @media (min-width:768px){
   .index{display:flex;flex-direction:column}
   .index .head-block{align-self:flex-start;margin-bottom:2.4rem}
   .index .pile{margin-top:auto!important}
-  .index .motto{margin-bottom:auto}
+  .index .pile{margin-bottom:auto}   /* the line under the screens erased (his "Just erase it", 2026-12-09): the screens alone, centred */
 }
 </style>
 </head>
@@ -481,8 +478,6 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
     <figure data-open="eikona" style="--x:33.09;--y:3.2;--s:34;--r:2;z-index:3"><img class="day" src="img/ek-day.jpg" width="1600" height="1066" alt="Eikona's front page by day"><img class="night" src="img/ek-night.jpg" width="1600" height="1066" alt="Eikona's front page by night"></figure>
     <figure class="plus" data-open="begin-sheet" role="button" tabindex="0" aria-label="Begin" style="--x:59.09;--y:6.4;--s:34;--r:-1;z-index:4"><span class="screen"><span class="sign" aria-hidden="true">+</span></span></figure>
   </div>
-  <!-- the line under the screens (his pick J, place 2, 2026-12-07: "J, under the screens"; it replaces "Websites and print for places that gather…") -->
-  <p class="motto" data-zh="我们做的，都归你所有，而且会越来越好。">What we make is yours, and it keeps getting better.</p>
 </header>
 
 <div class="offer reel" id="offer">
