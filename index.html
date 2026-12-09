@@ -1493,35 +1493,37 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   // each bone: pivot, how its pull fades in (along an axis, round the pivot, or along the tail), which mask
   const BONES = {
     // short bend zones high on each leg, so a leg swings straight from the hip like a strut, not like a hose
-    hindFarHock:  { m: 'hindFar',  p: [235,1092], lin: [0,1,-25,25] },
-    hindFarHip:   { m: 'hindFar',  p: [228,872],  lin: [0,1,-30,30] },
-    hindNearHock: { m: 'hindNear', p: [432,1096], lin: [0,1,-25,25] },
-    hindNearHip:  { m: 'hindNear', p: [402,926],  lin: [0,1,-28,30] },
-    foreFarWrist: { m: 'foreFar',  p: [992,1128], lin: [0,1,-22,22] },
+    hindFarHock:  { m: 'hindFar', p: [136,985], lin: [0,1,-22,22] },   // the hock straightens on its back edge (the heel),
+    hindFarFold:  { m: 'hindFar', p: [254,982], lin: [0,1,-22,22] },   // and folds on its front edge, so neither bend creases; the paw stays whole
+    hindFarHip:   { m: 'hindFar', p: [228,872], lin: [0,1,-30,30] },
+    hindNearHock: { m: 'hindNear', p: [318,968], lin: [0,1,-22,22] },
+    hindNearFold: { m: 'hindNear', p: [440,1000], lin: [0,1,-22,22] },
+    hindNearHip:  { m: 'hindNear', p: [402,926], lin: [0,1,-28,30] },
+    foreFarWrist: { m: 'foreFar',  p: [1035,1150], lin: [0,1,-64,52] },
     foreFarShldr: { m: 'foreFar',  p: [992,955],  lin: [0,1,-26,28], fade: [1,0,830,905] },   // the elbow above the paw follows, fading out toward the belly
-    foreNearWrist:{ m: 'foreNear', p: [1312,922], lin: [1,0,-26,26] },   // the paw folds down on the wrist's lower edge
-    foreNearPress:{ m: 'foreNear', p: [1312,802], lin: [1,0,-26,26] },   // and presses flat on its upper edge, so neither bend creases
+    foreNearWrist:{ m: 'foreNear', p: [1312,922], lin: [1,0,-32,32] },   // the paw folds down on the wrist's lower edge
+    foreNearPress:{ m: 'foreNear', p: [1312,832], lin: [1,0,-32,32] },   // and presses flat on its upper edge, so neither bend creases
     foreNearShldr:{ m: 'foreNear', p: [996,915], polar: [-77,-52] },   // the hinge is the inside corner under the leg
     tail3:        { m: 'tail', p: [586,318], spine: [430,520] },
     tail2:        { m: 'tail', p: [420,346], spine: [215,330] },
     tail1:        { m: 'tail', p: [215,420], spine: [20,150] }
   };
-  const ORDER = ['hindFarHock','hindFarHip','hindNearHock','hindNearHip','foreFarWrist','foreFarShldr','foreNearWrist','foreNearPress','foreNearShldr','tail3','tail2','tail1'];
+  const ORDER = ['hindFarHock','hindFarFold','hindFarHip','hindNearHock','hindNearFold','hindNearHip','foreFarWrist','foreFarShldr','foreNearWrist','foreNearPress','foreNearShldr','tail3','tail2','tail1'];
   // the feet, for keeping the lion on its ground line
   const FEET = [[192,1188],[366,1200],[412,1196],[574,1196],[945,1218],[1066,1214],[1300,925],[1350,922],[1420,880],[1432,820]];
 
   /* ---------- the gait: a cat's gallop, in place. [phase, upper joint, lower joint] in degrees; + is clockwise ---------- */
   const GAIT = {
     // each leg: lands straight, drives back at an even speed with no give, then tucks hard and snaps forward to reach
-    hindFar:  { off: 0.00, k: [[0,-15,0],[.10,-7,0],[.20,1,0],[.30,9,0],[.40,17,0],[.47,20,8],[.56,14,20],[.68,-6,14],[.78,-15,3],[.89,-16,0]] },
-    hindNear: { off: 0.06, k: [[0,-18,0],[.10,-9,0],[.20,0,0],[.30,9,0],[.40,18,0],[.47,22,8],[.56,15,20],[.68,-7,14],[.78,-18,3],[.89,-19,0]] },
-    foreFar:  { off: 0.50, k: [[0,-18,0],[.10,-9,0],[.20,0,0],[.30,9,0],[.40,18,0],[.47,20,10],[.56,10,22],[.68,-12,12],[.78,-20,2],[.89,-20,0]] },
-    // the near foreleg (his word, 2026-12-09: "a little limp, not very strong"): a short reach, a quick strike, then the leg stands straight
-    // with its paw pressed flat while the body drives over it; it lifts with the paw folded hard under, and snaps forward
-    foreNear: { off: 0.57, k: [[0,44,-22],[.10,49,-26],[.22,53,-24],[.32,56,-14],[.40,56,6],[.47,49,30],[.54,34,46],[.61,17,40],[.68,10,12],[.74,10,0],[.81,22,-8],[.88,35,-16],[.94,41,-20]] },
-    tail:     { off: 0.00, k: [[0,-3,4,8],[.25,2,-2,-6],[.5,3,-5,-10],[.75,-2,2,4]] },
+    hindFar:  { off: 0.00, k: [[0,-9,7.5],[.1,-3,5.5],[.2,3,9.5],[.28,8,16],[.34,10,14],[.4,9,4],[.46,6,-8],[.53,1,-16],[.62,-5,-19],[.72,-10,-14],[.82,-12,-4],[.92,-12,5]] },
+    hindNear: { off: 0.06, k: [[0,-15,14],[.1,-9,9.5],[.2,-2,6.5],[.3,5,5],[.38,11,5.2],[.43,13,1],[.48,10,-10],[.54,3,-21],[.62,-10,-28],[.71,-22,-16],[.8,-25,-4],[.87,-22,6],[.93,-17,13]] },
+    foreFar:  { off: 0.45, k: [[0,-12,0],[.08,-3,0],[.16,6,0],[.25,16,0],[.32,21,12],[.42,16,26],[.52,2,28],[.64,-9,17],[.76,-13,5],[.88,-13,0]] },
+    // the near foreleg (his words, 2026-12-09: "a little limp", then "the wrist is kind of flappy"): a short reach, a quick strike, then the
+    // leg stands with its paw flat while the body drives over it; the paw is keyed by its angle to the ground, so it never flips in the air
+    foreNear: { off: 0.40, k: [[0,48.5,40],[.08,50.5,34],[.16,52.5,29],[.32,56,28],[.40,56,39],[.46,48,55],[.52,36,57],[.58,27,49],[.63,25,43],[.69,30,41],[.75,38,41],[.81,44,41],[.87,46.5,41],[.94,47.5,40.5]] },
+    tail:     { off: 0.00, k: [[0,2.1,1,1.1],[.25,1.5,.7,.8],[.5,-2.1,-1,-1.1],[.75,-1.5,-.7,-.8]] },
     // [phase, pitch°, lift]: the haunches drive the front up, the forelegs drive it down; the body comes down hard as each pair lands
-    body:     { k: [[0,-.6,0],[.08,-1.6,0],[.28,-2.6,6],[.44,-1,9],[.50,.8,0],[.58,1.8,0],[.78,2.4,6],[.94,.6,8]] }
+    body:     { k: [[0,-3,0],[.12,-2.2,0],[.25,-.4,0],[.33,1.3,0],[.42,2.2,0],[.54,2.6,0],[.66,1.8,0],[.80,0,0],[.91,-2.4,0]] }
   };
   const PERIOD = 0.6;   // seconds a stride, at full speed
 
@@ -1632,7 +1634,11 @@ document.querySelectorAll('[data-slides]').forEach(box => {
         ang[leg + (leg.startsWith('hind') ? 'Hip' : 'Shldr')] = track(g.k, q, 1) * amp;
         ang[leg + (leg.startsWith('hind') ? 'Hock' : 'Wrist')] = track(g.k, q, 2) * amp;
       }
-      { const w = ang.foreNearWrist; ang.foreNearWrist = Math.max(0, w); ang.foreNearPress = Math.min(0, w); }   // one wrist, two hinges
+      { // the near paw is keyed by its angle to the ground (col 2); the wrist makes up the difference from the shoulder and the body pitch, within a lion's carpus: folds to 30, gives to 31
+        const g = GAIT.foreNear, q = ph + g.off, pit = track(GAIT.body.k, ph, 1) * amp;
+        const w = Math.max(-31 * amp, Math.min(30 * amp, track(g.k, q, 2) * amp - ang.foreNearShldr - pit));
+        ang.foreNearWrist = Math.max(0, w); ang.foreNearPress = Math.min(0, w); }   // one wrist, two hinges
+      for (const s of ['hindFar', 'hindNear']) { const w = ang[s + 'Hock']; ang[s + 'Hock'] = Math.max(0, w); ang[s + 'Fold'] = Math.min(0, w); }   // one hock, two hinges
       ang.tail1 = track(GAIT.tail.k, ph, 1) * amp; ang.tail2 = track(GAIT.tail.k, ph - .08, 2) * amp; ang.tail3 = track(GAIT.tail.k, ph - .16, 3) * amp;
       PX.set(OX); PY.set(OY);
       ORDER.forEach((name, k) => {
