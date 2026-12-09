@@ -106,9 +106,7 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 /* (Aa, 2026-12-09, his idea) the language, the type size and the light behind one button at the foot's right: a hover shows them (a tap on a
    touch screen, a press of Enter), rising above it; About stands at the top right, where the language was */
 .prefs{position:relative;display:flex}
-/* (batch 1, 2026-12-09, his yes) Begin in the foot on phones and tablets, one tap from anywhere; a computer has the contents */
-.foot .foot-begin{display:none}
-@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){.foot .foot-begin{display:inline-block}}
+/* (batch 1, 2026-12-09) Begin in the foot, one press from anywhere: on every device, before Client sign-in (one way to begin, his yes, 2026-12-09) */
 .prefs-btn{font:inherit;font-weight:500;line-height:1.1;padding:.4rem .5rem;border:.1rem solid var(--grey);background:none;color:var(--ink);cursor:pointer}
 .prefs-menu{position:absolute;right:0;bottom:calc(100% + .6rem);display:flex;flex-direction:column;align-items:flex-end;gap:.6rem;padding:.6rem;background:var(--paper);border:1px solid var(--hair);opacity:0;visibility:hidden;transform:translateY(.3rem);transition:opacity .18s,transform .18s,visibility 0s .18s}
 .prefs.on .prefs-menu{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
@@ -561,7 +559,44 @@ html.sheet-open{overflow:hidden}
   .foot .btns,.foot .tools{margin:0}
   .live .screen{aspect-ratio:1440/900}
   .live iframe{width:1440px;height:900px}
-  .panel .live{width:min(100%,calc((100svh - 8rem) * 1.6))}
+  .panel .live{width:min(calc(100% - .9rem - 2px),calc((100svh - 3rem) * 1.6))}   /* (batch 2) the whole frame, its Tap to try, inside one screen; its border inside the width */
+  .trio{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1rem;row-gap:0}   /* (batch 2) the three phone screens side by side, as on a computer */
+  .trio .ground{max-height:calc(100svh - 6rem)}
+}
+/* (batch 2) a site's end: what to do next */
+.p-end{display:flex;flex-wrap:wrap;align-items:baseline;gap:1rem;margin:5em 0 2em}
+.p-end > p{margin:0;flex:0 1 auto}
+.c-end .p-end{margin:0}
+/* (batch 2) a site being tried: Done, where Tap to try was, at the foot of the frame */
+.live .done{display:none;position:absolute;left:50%;bottom:calc(.45rem + 1.2rem);transform:translateX(-50%);z-index:3;background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:blur(.6rem);backdrop-filter:blur(.6rem)}
+.live.trying .done{display:inline-block}
+/* (batch 2) a picture seen whole on a phone: on paper, the full screen, a tap or Back closes it */
+.lightbox{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:max(1rem,env(safe-area-inset-top)) 1rem;background:var(--paper);opacity:0;transition:opacity .25s;touch-action:pinch-zoom}
+.lightbox.on{opacity:1}
+.lightbox img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lightbox .x{position:absolute;top:.7rem;right:.7rem}
+@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){
+  .panel .plate .ground img,.panel .carousel .slide img{cursor:zoom-in}
+  .carousel .prev,.carousel .next,.live .done,.p-end .button,.lightbox .x{position:relative}
+  .live .done{position:absolute}
+  .carousel .prev::before,.carousel .next::before,.live .done::before,.p-end .button::before,.lightbox .x::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+  .carousel .ground{touch-action:pan-y pinch-zoom}
+}
+/* (Aa, his word 2026-12-09: "more compact, their shapes more standardized") each switch one strip of equal cells, the same height, a hairline round it;
+   the chosen cell shaded, the others grey until pointed at. On a phone each cell is a 44px square of its own */
+.prefs .prefs-menu{gap:0;padding:0;align-items:stretch}   /* one block: its rows and cells parted by hairlines */
+.prefs .prefs-menu > .tongue,.prefs .prefs-menu > .reader-size,.prefs .prefs-menu > .light-switch{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;border:0}
+.prefs .prefs-menu > * + .tongue,.prefs .prefs-menu > * + .reader-size,.prefs .prefs-menu > * + .light-switch{border-top:1px solid var(--hair)}
+.prefs .prefs-menu > * > button{position:relative;display:flex;align-items:center;justify-content:center;min-width:2.4em;height:2.1em;padding:0 .5em;margin:0;border:0;border-radius:0;background:none;color:var(--grey);font:inherit;font-weight:500;line-height:1;letter-spacing:inherit;cursor:pointer;transition:color .2s,background-color .2s}
+.prefs .prefs-menu > * > button + button{border-left:1px solid var(--hair)}
+.prefs .prefs-menu > * > button:hover{color:var(--ink)}
+.prefs .prefs-menu > * > button.on{color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.prefs .prefs-menu > * > button:focus-visible{outline:1px solid var(--ink);outline-offset:-3px}
+.prefs .prefs-menu .light-switch svg{display:block;width:1.05em;height:1.05em}
+@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){
+  .prefs .prefs-menu{gap:0;padding:0}
+  .prefs .prefs-menu > * > button{min-width:44px;height:44px}
+  .prefs .prefs-menu > * > button::before{content:none}
 }
 </style>
 </head>
@@ -593,7 +628,7 @@ html.sheet-open{overflow:hidden}
   <section class="card" data-card>
     <p class="c-no">01</p>
     <h2 class="c-h" data-zh="三种网站">Three kinds of site</h2>
-    <p class="c-sub" data-zh="不确定需要哪一种？告诉我们你的企业或机构，我们来推荐。">Not sure which you need? Tell us about your business or organisation, and we’ll recommend one.</p>
+    <p class="c-sub" data-zh="不确定需要哪一种？<a class=&quot;u&quot; data-open=&quot;begin-sheet&quot; href=&quot;#begin&quot;>告诉我们你的企业或机构</a>，我们来推荐。">Not sure which you need? <a class="u" data-open="begin-sheet" href="#begin">Tell us about your business or organisation</a>, and we’ll recommend one.</p>
     <div class="c-tiers"><!-- by who each serves, not by the sites built so far (his pick, 2026-12-06) -->
       <div><div class="n">Folio</div><p class="aka" data-zh="作品集网站">A portfolio site</p><p data-zh="为一个人和他们的作品。作品完整地呈现在几页之中，让客户和雇主找到你、聘请你。">For one person and their work, set out whole in a few pages, so clients and employers can find you and hire you.</p><p class="who"><span class="k" data-zh="适合">For</span> <span data-zh="建筑师、设计师、摄影师、画家、作家，以及任何有简历要展示的人">architects, designers, photographers, painters, writers, and anyone with a CV to show</span></p></div>
       <div><div class="n">Studio</div><p class="aka" data-zh="小型企业网站">A small-business site</p><p data-zh="为不断制作和销售的企业。你的作品、产品与消息汇于一处，随着企业的成长而保持更新，让顾客看到你提供什么，并联系你。">For a business that keeps making and selling. Your work, products and news in one place, kept current as the business grows, so customers can see what you offer and get in touch.</p><p class="who"><span class="k" data-zh="适合">For</span> <span data-zh="小公司、商店、茶室和咖啡馆、工作室、教师">small firms, shops, tea rooms and cafés, workshops, teachers</span></p><p class="ex"><a data-open="xin-wen" class="u" href="#xin-wen" data-zh="看一个例子：温欣，画家">See one: Xin Wen, a painter</a></p></div>
@@ -644,6 +679,7 @@ html.sheet-open{overflow:hidden}
       <dt data-zh="其他一切">Anything else</dt><dd data-zh="每小时 100 美元，事先报价">$100 an hour, quoted first</dd>
       <dt><span class="fe-words" data-zh="最早的八位">The first eight</span><span class="places-left" hidden></span></dt><dd data-zh="网站半价，同样的工作；只要你留下，月费就不变">Half price on your website, the same work; the monthly price stays the same for as long as you stay</dd>
     </dl>
+    <p class="c-more"><a data-open="begin-sheet" class="u" href="#begin" data-zh="向我们询价">Ask us for a price</a></p>
   </section>
   <section class="card" data-card>
     <p class="c-no">05</p>
@@ -670,11 +706,12 @@ html.sheet-open{overflow:hidden}
   <section data-part="on" hidden><hr><div class="two tight"><div data-zh="活动">Events</div><div class="c-cards" data-cards></div></div></section>
   <section data-part="notice" hidden><hr><div class="two tight"><div data-zh="消息">News</div><div class="c-cards" data-cards></div></div></section>
   <section data-part="item" hidden><hr><div class="two tight"><div data-zh="出售">For Sale</div><div class="c-cards" data-cards></div></div></section>
+  <section class="c-end"><hr><div class="two tight"><div></div><div class="p-end"><p data-zh="告诉我们你需要什么，我们会在两个工作日内回信。">Tell us what you need, and we’ll write back within two working days.</p><a class="button" href="#begin" data-open="begin-sheet" data-zh="开始 &rarr;">Begin &rarr;</a></div></div></section>
 </main>
 
 <footer class="foot">
   <!-- (Begin, 2026-12-09) About a button, as "Begin →" on its card -->
-  <div class="btns"><a class="button" href="https://studio.stoapress.workers.dev/sign-in" data-zh="客户登录">Client sign-in</a><button type="button" class="button foot-begin" data-open="begin-sheet" data-zh="开始">Begin</button></div>
+  <div class="btns"><button type="button" class="button foot-begin" data-open="begin-sheet" data-zh="开始">Begin</button><a class="button" href="https://studio.stoapress.workers.dev/sign-in" data-zh="客户登录">Client sign-in</a></div>
   <div class="tools"><div class="prefs"><button type="button" class="prefs-btn" aria-expanded="false" aria-label="Language, type size and light" data-zh-label="语言、字号与明暗">Aa</button><div class="prefs-menu"><div class="tongue"><button type="button" class="en on">EN</button><button type="button" class="zh">中文</button></div><div class="reader-size" role="group" aria-label="Type size" data-zh-label="字号"><button type="button" data-z=".9" title="Smaller type" aria-pressed="false">A−</button><button type="button" data-z="1" title="Type as set" aria-pressed="true" class="on">A</button><button type="button" data-z="1.18" title="Larger type" aria-pressed="false">A+</button></div><div class="light-switch" role="radiogroup" aria-label="Light"><button type="button" data-theme-set="dark" role="radio" aria-checked="false" aria-label="Night" title="Night"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M13.2 10.4A5.6 5.6 0 0 1 5.6 2.8a5.6 5.6 0 1 0 7.6 7.6z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></button><button type="button" data-theme-set="light" role="radio" aria-checked="false" aria-label="Day" title="Day"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8H3M13 8h1.8M3.2 3.2l1.3 1.3M11.5 11.5l1.3 1.3M3.2 12.8l1.3-1.3M11.5 4.5l1.3-1.3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" data-theme-set="system" role="radio" aria-checked="true" aria-label="Same as the computer" title="Same as the computer" class="on"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.8" y="2.6" width="12.4" height="8.4" rx=".6" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5.6 14h4.8M8 11v3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button></div></div></div></div>
 </footer>
 
@@ -693,6 +730,7 @@ html.sheet-open{overflow:hidden}
     </div>
     <div class="two contents"><div data-zh="目录">Contents</div><ol><li><a data-goto="xw-1"><span class="n">01.1</span><span data-zh="首页，在线">Front page, live</span></a></li><li><a data-goto="xw-2"><span class="n">01.2</span><span data-zh="绘画">Paintings</span></a></li><li><a data-goto="xw-3"><span class="n">01.3</span><span data-zh="书法">Calligraphy</span></a></li><li><a data-goto="xw-4"><span class="n">01.4</span><span data-zh="首页，手机上">Front page, on a phone</span></a></li><li><a data-goto="xw-5"><span class="n">01.5</span><span data-zh="绘画，手机上">Paintings, on a phone</span></a></li><li><a data-goto="xw-6"><span class="n">01.6</span><span data-zh="书法，手机上">Calligraphy, on a phone</span></a></li><li><a data-goto="xw-7"><span class="n">01.7</span><span data-zh="展览">Exhibitions</span></a></li><li><a data-goto="xw-8"><span class="n">01.8</span><span data-zh="教学">Education</span></a></li><li><a data-goto="xw-9"><span class="n">01.9</span><span data-zh="关于">About</span></a></li><li><a data-goto="xw-10"><span class="n">01.10</span><span data-zh="首页，中文">Front page, in Chinese</span></a></li></ol></div>
     <section class="plates"><figure class="plate wide" id="xw-2"><figcaption class="cap"><div class="n">01.2</div><div class="t" data-zh="绘画">Paintings</div></figcaption><div class="ground"><img class="day" src="img/plates/xw-paintings-day.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Paintings page" loading="lazy"><img class="night" src="img/plates/xw-paintings-night.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Paintings page, by night" loading="lazy"></div></figure><figure class="plate wide" id="xw-3"><figcaption class="cap"><div class="n">01.3</div><div class="t" data-zh="书法">Calligraphy</div></figcaption><div class="ground"><img class="day" src="img/plates/xw-calligraphy-day.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Calligraphy page" loading="lazy"><img class="night" src="img/plates/xw-calligraphy-night.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Calligraphy page, by night" loading="lazy"></div></figure><div class="trio"><figure class="plate" id="xw-4"><figcaption class="cap"><div class="n">01.4</div><div class="t" data-zh="首页，手机上">Front page, on a phone</div></figcaption><div class="ground phone"><img class="day" src="img/plates/xw-phone-home-day.jpg" width="780" height="1688" alt="Xin Wen&#x27;s front page on a phone" loading="lazy"><img class="night" src="img/plates/xw-phone-home-night.jpg" width="780" height="1688" alt="Xin Wen&#x27;s front page on a phone, by night" loading="lazy"></div></figure><figure class="plate" id="xw-5"><figcaption class="cap"><div class="n">01.5</div><div class="t" data-zh="绘画，手机上">Paintings, on a phone</div></figcaption><div class="ground phone"><img class="day" src="img/plates/xw-phone-paintings-day.jpg" width="780" height="1688" alt="Xin Wen&#x27;s Paintings page on a phone" loading="lazy"><img class="night" src="img/plates/xw-phone-paintings-night.jpg" width="780" height="1688" alt="Xin Wen&#x27;s Paintings page on a phone, by night" loading="lazy"></div></figure><figure class="plate" id="xw-6"><figcaption class="cap"><div class="n">01.6</div><div class="t" data-zh="书法，手机上">Calligraphy, on a phone</div></figcaption><div class="ground phone"><img class="day" src="img/plates/xw-phone-calligraphy-day.jpg" width="780" height="1688" alt="Xin Wen&#x27;s Calligraphy page on a phone" loading="lazy"><img class="night" src="img/plates/xw-phone-calligraphy-night.jpg" width="780" height="1688" alt="Xin Wen&#x27;s Calligraphy page on a phone, by night" loading="lazy"></div></figure></div><div class="carousel" data-carousel><button type="button" class="prev" data-zh="上一页">Previous</button><div class="ground"><div class="slide" id="xw-7"><img class="day" src="img/plates/xw-exhibitions-day.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Exhibitions page" loading="lazy"><img class="night" src="img/plates/xw-exhibitions-night.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Exhibitions page, by night" loading="lazy"></div><div class="slide" id="xw-8" hidden><img class="day" src="img/plates/xw-education-day.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Education page" loading="lazy"><img class="night" src="img/plates/xw-education-night.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s Education page, by night" loading="lazy"></div><div class="slide" id="xw-9" hidden><img class="day" src="img/plates/xw-about-day.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s About page" loading="lazy"><img class="night" src="img/plates/xw-about-night.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s About page, by night" loading="lazy"></div></div><button type="button" class="next" data-zh="下一页">Next</button><div class="count">1/3</div><div class="list"><ol><li class=on data-i="0"><div class="n">01.7</div><div class="t" data-zh="展览">Exhibitions</div></li><li data-i="1"><div class="n">01.8</div><div class="t" data-zh="教学">Education</div></li><li data-i="2"><div class="n">01.9</div><div class="t" data-zh="关于">About</div></li></ol><div class="thumbs"><button type="button" data-i="0" class=on aria-label="Exhibitions"><img src="img/plates/xw-exhibitions-day.jpg" alt="" loading="lazy"></button><button type="button" data-i="1" aria-label="Education"><img src="img/plates/xw-education-day.jpg" alt="" loading="lazy"></button><button type="button" data-i="2" aria-label="About"><img src="img/plates/xw-about-day.jpg" alt="" loading="lazy"></button></div></div></div><figure class="plate wide" id="xw-10"><figcaption class="cap"><div class="n">01.10</div><div class="t" data-zh="首页，中文">Front page, in Chinese</div></figcaption><div class="ground"><img class="day" src="img/plates/xw-zh-day.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s front page in Chinese" loading="lazy"><img class="night" src="img/plates/xw-zh-night.jpg" width="1600" height="1000" alt="Xin Wen&#x27;s front page in Chinese, by night" loading="lazy"></div></figure></section>
+    <div class="p-end"><button type="button" class="button" data-open="eikona" data-zh="下一个：Eikona &rarr;">Next: Eikona &rarr;</button><button type="button" class="button" data-open="begin-sheet" data-zh="开始 &rarr;">Begin &rarr;</button><button type="button" class="button" data-close data-zh="关闭">Close</button></div>
     <div class="spacer"></div>
   </div>
 </aside>
@@ -714,6 +752,7 @@ html.sheet-open{overflow:hidden}
     </div>
     <div class="two contents"><div data-zh="目录">Contents</div><ol><li><a data-goto="ek-1"><span class="n">02.1</span><span data-zh="首页，在线">Front page, live</span></a></li><li><a data-goto="ek-2"><span class="n">02.2</span><span data-zh="展室">Rooms</span></a></li><li><a data-goto="ek-3"><span class="n">02.3</span><span data-zh="花园，一处地方">The Garden, a place</span></a></li><li><a data-goto="ek-4"><span class="n">02.4</span><span data-zh="首页，手机上">Front page, on a phone</span></a></li><li><a data-goto="ek-5"><span class="n">02.5</span><span data-zh="洞穴，手机上">The Cave, on a phone</span></a></li><li><a data-goto="ek-6"><span class="n">02.6</span><span data-zh="巴兰与约萨法特，手机上">Barlaam and Josaphat, on a phone</span></a></li><li><a data-goto="ek-7"><span class="n">02.7</span><span data-zh="艺术">Arts</span></a></li><li><a data-goto="ek-8"><span class="n">02.8</span><span data-zh="一件作品：Ambrosia">A work: Ambrosia</span></a></li><li><a data-goto="ek-9"><span class="n">02.9</span><span data-zh="一篇文本：《宝藏洞》">A text: The Cave of Treasures</span></a></li></ol></div>
     <section class="plates"><figure class="plate wide" id="ek-2"><figcaption class="cap"><div class="n">02.2</div><div class="t" data-zh="展室">Rooms</div></figcaption><div class="ground"><img class="day" src="img/plates/ek-rooms-day.jpg" width="1600" height="1000" alt="Eikona&#x27;s Rooms page" loading="lazy"><img class="night" src="img/plates/ek-rooms-night.jpg" width="1600" height="1000" alt="Eikona&#x27;s Rooms page, by night" loading="lazy"></div></figure><figure class="plate wide" id="ek-3"><figcaption class="cap"><div class="n">02.3</div><div class="t" data-zh="花园，一处地方">The Garden, a place</div></figcaption><div class="ground"><img class="day" src="img/plates/ek-garden-day.jpg" width="1600" height="1000" alt="Eikona&#x27;s page for the Garden" loading="lazy"><img class="night" src="img/plates/ek-garden-night.jpg" width="1600" height="1000" alt="Eikona&#x27;s page for the Garden, by night" loading="lazy"></div></figure><div class="trio"><figure class="plate" id="ek-4"><figcaption class="cap"><div class="n">02.4</div><div class="t" data-zh="首页，手机上">Front page, on a phone</div></figcaption><div class="ground phone"><img class="day" src="img/plates/ek-phone-home-day.jpg" width="780" height="1688" alt="Eikona&#x27;s front page on a phone" loading="lazy"><img class="night" src="img/plates/ek-phone-home-night.jpg" width="780" height="1688" alt="Eikona&#x27;s front page on a phone, by night" loading="lazy"></div></figure><figure class="plate" id="ek-5"><figcaption class="cap"><div class="n">02.5</div><div class="t" data-zh="洞穴，手机上">The Cave, on a phone</div></figcaption><div class="ground phone"><img class="day" src="img/plates/ek-phone-cave-day.jpg" width="780" height="1688" alt="Eikona&#x27;s page for the Cave on a phone" loading="lazy"><img class="night" src="img/plates/ek-phone-cave-night.jpg" width="780" height="1688" alt="Eikona&#x27;s page for the Cave on a phone, by night" loading="lazy"></div></figure><figure class="plate" id="ek-6"><figcaption class="cap"><div class="n">02.6</div><div class="t" data-zh="巴兰与约萨法特，手机上">Barlaam and Josaphat, on a phone</div></figcaption><div class="ground phone"><img class="day" src="img/plates/ek-phone-josaphat-day.jpg" width="780" height="1688" alt="Eikona&#x27;s page for Barlaam and Josaphat on a phone" loading="lazy"><img class="night" src="img/plates/ek-phone-josaphat-night.jpg" width="780" height="1688" alt="Eikona&#x27;s page for Barlaam and Josaphat on a phone, by night" loading="lazy"></div></figure></div><div class="carousel" data-carousel><button type="button" class="prev" data-zh="上一页">Previous</button><div class="ground"><div class="slide" id="ek-7"><img class="day" src="img/plates/ek-arts-day.jpg" width="1600" height="1000" alt="Eikona&#x27;s Arts page" loading="lazy"><img class="night" src="img/plates/ek-arts-night.jpg" width="1600" height="1000" alt="Eikona&#x27;s Arts page, by night" loading="lazy"></div><div class="slide" id="ek-8" hidden><img class="day" src="img/plates/ek-ambrosia-day.jpg" width="1600" height="1000" alt="Eikona&#x27;s page for Ambrosia, a painting by Xin Wen" loading="lazy"><img class="night" src="img/plates/ek-ambrosia-night.jpg" width="1600" height="1000" alt="Eikona&#x27;s page for Ambrosia, a painting by Xin Wen, by night" loading="lazy"></div><div class="slide" id="ek-9" hidden><img class="day" src="img/plates/ek-cave-day.jpg" width="1600" height="1000" alt="Eikona&#x27;s page for The Cave of Treasures" loading="lazy"><img class="night" src="img/plates/ek-cave-night.jpg" width="1600" height="1000" alt="Eikona&#x27;s page for The Cave of Treasures, by night" loading="lazy"></div></div><button type="button" class="next" data-zh="下一页">Next</button><div class="count">1/3</div><div class="list"><ol><li class=on data-i="0"><div class="n">02.7</div><div class="t" data-zh="艺术">Arts</div></li><li data-i="1"><div class="n">02.8</div><div class="t" data-zh="一件作品：Ambrosia">A work: Ambrosia</div></li><li data-i="2"><div class="n">02.9</div><div class="t" data-zh="一篇文本：《宝藏洞》">A text: The Cave of Treasures</div></li></ol><div class="thumbs"><button type="button" data-i="0" class=on aria-label="Arts"><img src="img/plates/ek-arts-day.jpg" alt="" loading="lazy"></button><button type="button" data-i="1" aria-label="A work: Ambrosia"><img src="img/plates/ek-ambrosia-day.jpg" alt="" loading="lazy"></button><button type="button" data-i="2" aria-label="A text: The Cave of Treasures"><img src="img/plates/ek-cave-day.jpg" alt="" loading="lazy"></button></div></div></div></section>
+    <div class="p-end"><button type="button" class="button" data-open="xin-wen" data-zh="&larr; 温欣">&larr; Xin Wen</button><button type="button" class="button" data-open="begin-sheet" data-zh="开始 &rarr;">Begin &rarr;</button><button type="button" class="button" data-close data-zh="关闭">Close</button></div>
     <div class="spacer"></div>
   </div>
 </aside>
@@ -756,6 +795,7 @@ html.sheet-open{overflow:hidden}
     </div>
     <section><hr><div class="two tight"><div data-zh="合作方式">Working with Us</div><div class="stack"><div data-zh="Folio<br><span class=&quot;g&quot;>作品集网站</span><br>为一个人和他们的作品。作品完整地呈现在几页之中，让客户和雇主找到你、聘请你。<br><span class=&quot;g&quot;>适合：建筑师、设计师、摄影师、画家、作家，以及任何有简历要展示的人</span><br><br>Studio<br><span class=&quot;g&quot;>小型企业网站</span><br>为不断制作和销售的企业。你的作品、产品与消息汇于一处，随着企业的成长而保持更新。<br><span class=&quot;g&quot;>适合：小公司、商店、茶室和咖啡馆、工作室、教师</span><br><br>House<br><span class=&quot;g&quot;>机构网站</span><br>为聚集众人的机构：会员、活动、消息、可读与可买之物，都在一个网站上，你自己的人也能随时添加。<br><span class=&quot;g&quot;>适合：较大的公司、学校、画廊和场馆、礼拜场所、协会</span>">Folio<br><span class="g">A portfolio site</span><br>For one person and their work, set out whole in a few pages, so clients and employers can find you and hire you.<br><span class="g">For architects, designers, photographers, painters, writers, and anyone with a CV to show</span><br><br>Studio<br><span class="g">A small-business site</span><br>For a business that keeps making and selling. Your work, products and news in one place, kept current as the business grows.<br><span class="g">For small firms, shops, tea rooms and cafés, workshops, teachers</span><br><br>House<br><span class="g">An organisation’s site</span><br>For an organisation that gathers people: members, events, news, things to read and to buy, on one site your own people can add to.<br><span class="g">For larger companies, schools, galleries and venues, houses of worship, associations</span></div><br><div data-zh="每个网站都由我们亲手建造。你在一个只有你能登录的私人页面上看着网站成形，并亲自选择它的颜色和字体。<br><br>在那个页面上，你可以在自己的网站上留下便条；我们会在原处一一回复。<br><br>如你愿意，我们也为你<a data-open=&quot;kept&quot; class=&quot;u&quot; href=&quot;#kept&quot;>托管与照看</a>网站。<br><br>由我们照看期间，我们在任何一个网站上学到的（什么能吸引人来，怎样保持网站安全），也会用到你的网站上。<br><br>你随时可以离开，带走你的域名、文字和图片，以及一份网站副本。我们为你的网站授权的字体，以及我们的托管与照看，会留在我们这里。我们为你做的名称或标志属于你，每一个版本都是。<br><br>名称、标志、印刷品和书，做好之后都放在只属于你的一页上交给你；每一份校样都先给你看，你说可以，才付印。">We build every site ourselves. You watch yours take shape on a private page only you sign in to, and choose its colours and type yourself.<br><br>From that page you can leave notes on your own site; we answer each one there.<br><br>We <a data-open="kept" class="u" href="#kept">host and care for your site</a> too, if you wish.<br><br>While we look after it, what we learn on any site (what brings people in, what keeps a site safe) comes to yours too.<br><br>You can leave at any time, with your web address, your words and pictures, and a copy of your site. The typefaces we license for your site, and our hosting and care, stay with us. A name or a logo we make for you is yours, in every version.<br><br>A name, a logo, print or a book arrives on one page of your own, and you see every proof first: nothing is printed until you say yes.</div></div></div></section>
     <section><hr></section>
+    <div class="p-end"><p data-zh="告诉我们你需要什么，我们会在两个工作日内回信。">Tell us what you need, and we’ll write back within two working days.</p><a class="button" href="#begin" data-open="begin-sheet" data-zh="开始 &rarr;">Begin &rarr;</a></div>
     <p class="updated" data-zh="最后更新 08.12.26">Last Updated 08.12.26</p>
     <div class="spacer"></div>
   </div>
@@ -771,6 +811,7 @@ html.sheet-open{overflow:hidden}
         <label class="b-opt"><input type="checkbox" name="needs" value="A website" data-k="site"><span data-zh="一个网站">A website</span></label>
         <label class="b-opt"><input type="checkbox" name="needs" value="Print" data-k="print"><span data-zh="印刷品：海报、卡片、节目单或小册子">Print: posters, cards, programmes or booklets</span></label>
         <label class="b-opt"><input type="checkbox" name="needs" value="A book to publish" data-k="book"><span data-zh="一本要出版的书">A book to publish</span></label>
+        <label class="b-opt"><input type="checkbox" name="needs" value="Not sure yet, or a question" data-k="ask"><span data-zh="还不确定，或者有个问题">Not sure yet, or a question</span></label>
         <dl class="b-price" hidden>
           <div data-for="site"><dt data-zh="一个六页的网站">A website of six pages</dt><dd data-zh="2,400 美元：第一页 900 美元，之后每页 300 美元">$2,400: $900 for the first page, $300 for each one after</dd></div>
           <div data-for="site"><dt data-zh="之后由我们照看">Then we look after it</dt><dd data-zh="每月 50 美元，或每年 500 美元（省 100 美元），包括每月一小时的修改，以及我们的每一项改进">$50 a month, or $500 a year (you save $100), with an hour of changes each month and every improvement we make</dd></div>
@@ -829,6 +870,7 @@ html.sheet-open{overflow:hidden}
     <section><hr><div class="two tight"><div data-zh="创始客户">Founding Clients</div><div data-zh="Stoa 最早的八位客户：在留下的期间，每月的价格始终不变；在我们的首页上排在最前；一同决定 Stoa 怎样成长：它的活动、它的印刷品、下一位加入的人。">Our first eight clients keep their monthly price for as long as they stay, come first on our front page, and help decide how Stoa grows: its events, its print, who joins next.</div></div></section>
     <section><hr><div class="two tight"><div data-zh="如果你离开">If You Leave</div><div data-zh="你随时可以离开。你带走你的域名、文字和图片，以及一份网站副本。字体由我们授权，所以留在我们这里；我们的托管与照看也一样。你的网站将需要新的字体、新的托管和照看它的人，也不再从我们做的每一个网站中受益。">You can leave at any time. You take your web address, your words and pictures, and a copy of your site. The typefaces stay with us, since we license them, and so do our hosting and care: your site would need new fonts, a new host and someone to look after it, and it would no longer gain from every site we make.</div></div></section>
     <section><hr></section>
+    <div class="p-end"><p data-zh="告诉我们你需要什么，我们会在两个工作日内回信。">Tell us what you need, and we’ll write back within two working days.</p><a class="button" href="#begin" data-open="begin-sheet" data-zh="开始 &rarr;">Begin &rarr;</a></div>
     <div class="spacer"></div>
   </div>
 </aside>
@@ -1058,6 +1100,7 @@ const close = () => { const was = !!document.querySelector('.panel.open'); shut(
 addEventListener('popstate', () => {
   if (skipPop) { skipPop = false;   /* our own step back; a sheet opened again before it arrived takes a fresh step */
     const p = document.querySelector('.panel.open'); if (p && !(history.state && history.state.stoaSheet)) { history.pushState({ stoaSheet: p.id }, ''); sheetStep = true; } return; }
+  if (window.stoaPicture && window.stoaPicture()) return;   /* (batch 2) Back closes a picture seen whole, and the sheet stays */
   if (document.querySelector('.panel.open')) { sheetStep = false; shut(); }
 });
 /* a reload while a sheet was open leaves its step behind with no sheet: it is let go, so it is not counted as ours */
@@ -1114,11 +1157,22 @@ document.querySelectorAll('[data-live]').forEach(box => {
       t.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); box.classList.add('trying'); f.tabIndex = 0; f.focus(); });
       new MutationObserver(() => { if (!box.classList.contains('trying')) f.tabIndex = -1; }).observe(box, { attributes: true, attributeFilter: ['class'] });
       screen.appendChild(t);
+      /* (batch 2) while it is tried, Done at its foot puts it back to be looked at */
+      const d = document.createElement('button'); d.type = 'button'; d.className = 'button done'; d.dataset.zh = '完成'; d.dataset.enHtml = 'Done'; d.innerHTML = root.lang.startsWith('zh') ? '完成' : 'Done';
+      d.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); box.classList.remove('trying'); t.focus({ preventScroll: true }); });
+      box.appendChild(d);
     }
   };
   document.querySelectorAll(`[data-open="${panel.id}"]`).forEach(a => a.addEventListener('click', load));
 });
 
+/* (batch 2) on a phone or a touch tablet a site's sheet opens on its two lines, the frame after them; a computer keeps the frame first */
+document.querySelectorAll('.panel.wide').forEach(p => {
+  const two = p.querySelector('.in > .two:not(.contents)'), live = p.querySelector('.in > .live'); if (!two || !live) return;
+  const home = two.previousElementSibling, mq = matchMedia(PHONE);
+  const place = () => { if (mq.matches) { if (two.nextElementSibling !== live) live.before(two); } else if (home.nextElementSibling !== two) home.after(two); };
+  place(); mq.addEventListener('change', place);
+});
 /* the details: a contents line glides its panel to the plate; a run of plates turns with Previous, Next, its list or its thumbnails */
 document.querySelectorAll('[data-goto]').forEach(a => a.addEventListener('click', () => {
   const t = document.getElementById(a.dataset.goto), panel = a.closest('.panel'); if (!t || !panel) return;
@@ -1132,7 +1186,30 @@ document.querySelectorAll('[data-carousel]').forEach(c => {
   c.querySelector('.prev').addEventListener('click', () => c.show(i - 1));
   c.querySelector('.next').addEventListener('click', () => c.show(i + 1));
   [...lis, ...th].forEach(x => x.addEventListener('click', () => c.show(+x.dataset.i)));
+  /* (batch 2) a sideways swipe over the picture turns the run */
+  const g = c.querySelector('.ground'); let x0 = null, y0 = 0;
+  g.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = e.touches.length === 1 ? t.clientX : null; y0 = t.clientY; }, { passive: true });
+  g.addEventListener('touchend', e => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) { c.show(i + (dx < 0 ? 1 : -1)); g.dataset.swiped = performance.now(); } }, { passive: true });
 });
+/* (batch 2) on a phone a tap on a sheet's picture shows it whole, on the full screen; a tap, [ X ], Escape or Back closes it */
+{
+  let lb = null;
+  const shut = back => { if (!lb) return; const l = lb; lb = null; l.classList.remove('on'); setTimeout(() => l.remove(), 260); if (back) { skipPop = true; history.back(); } };
+  document.addEventListener('click', e => {
+    const img = e.target.closest && e.target.closest('.panel .plate .ground img, .panel .carousel .slide img'); if (!img || !matchMedia(PHONE).matches) return;
+    const g = img.closest('.carousel .ground'); if (g && performance.now() - (+g.dataset.swiped || 0) < 500) return;   /* the end of a swipe, not a tap */
+    const p = img.closest('.panel'); lb = document.createElement('div'); lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', img.alt || 'Picture');
+    const big = new Image(); big.src = img.currentSrc || img.src; big.alt = img.alt; lb.appendChild(big);
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '[ X ]'; x.setAttribute('aria-label', root.lang.startsWith('zh') ? '关闭' : 'Close'); lb.appendChild(x);
+    lb.addEventListener('click', ev => { ev.stopPropagation(); shut(true); });
+    document.body.appendChild(lb); requestAnimationFrame(() => lb && lb.classList.add('on')); x.focus({ preventScroll: true });
+    history.pushState({ stoaSheet: p.id, picture: 1 }, '');
+  });
+  window.stoaPicture = () => { if (!lb) return false; shut(false); return true; };
+  addEventListener('keydown', e => { if (lb && e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); shut(true); } }, true);
+}
 
 /* slideshows: [data-slides] holds the pictures; data-speed is the slide in seconds (0 = a cut) */
 document.querySelectorAll('[data-slides]').forEach(box => {
@@ -1276,6 +1353,19 @@ document.querySelectorAll('[data-slides]').forEach(box => {
 })();
 </script>
 <script>
+/* (one way to begin, 2026-12-09) an address ending #begin opens Begin, as the + does: from the studio's sign-in, an invitation or a letter.
+   #about, #kept, #xin-wen and #eikona open their sheets. It waits for the lion to land; the address is let go of, so a reload stays on the page */
+(() => {
+  const MAP = { begin: 'begin-sheet', 'begin-sheet': 'begin-sheet', about: 'about', kept: 'kept', 'xin-wen': 'xin-wen', eikona: 'eikona' };
+  const go = () => { const id = MAP[decodeURIComponent(location.hash.slice(1))]; if (!id) return;
+    const run = () => { if (document.documentElement.classList.contains('veiled')) { setTimeout(run, 150); return; }
+      const p = document.getElementById(id), a = document.querySelector(`[data-open="${id}"]`); if (!p || !a || p.classList.contains('open')) return;
+      history.replaceState(history.state, '', location.pathname + location.search); a.click(); };
+    run(); };
+  go(); addEventListener('hashchange', go);
+})();
+</script>
+<script>
 /* Begin, a step at a time: needs → kind and name → anything else → where to write. Sends what the studio's Begin has always taken (/api/begin). */
 (() => {
   const f = document.getElementById('begin-form'); if (!f) return;
@@ -1294,6 +1384,13 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   let at = 0, sent = false;
   const needs = () => [...f.querySelectorAll('input[name="needs"]:checked')], need = () => needs().length > 0;   // tick any (2026-12-08)
   const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/, field = n => f.elements.namedItem(n);
+  /* (one way to begin, 2026-12-09) Not sure yet, or a question, alone: from the first step to the words, then to where to write */
+  const asking = () => { const n = needs(); return n.length === 1 && n[0].dataset.k === 'ask'; };
+  const path = () => asking() ? [0, 2, 3] : [0, 1, 2, 3], pos = () => Math.max(0, path().indexOf(at));
+  const q3 = () => { const s3 = steps[2], q = s3.querySelector('.b-q'), note = s3.querySelector('.b-note'), a = asking();
+    if (!q.dataset.zhWas) q.dataset.zhWas = q.dataset.zh;
+    q.dataset.enHtml = a ? 'What would you like to ask us?' : 'What should it do for you?'; q.dataset.zh = a ? '你想问我们什么？' : q.dataset.zhWas;
+    q.innerHTML = L(q.dataset.enHtml, q.dataset.zh); if (note) note.hidden = a; };
   const ready = () => at === 0 ? !!need() : at === 3 ? !!field('name').value.trim() && EMAIL.test(field('email').value.trim()) : true;
   const label = () => { const last = at === steps.length - 1; next.dataset.zh = last ? '发送' : '下一步 &rarr;'; next.dataset.enHtml = last ? 'Send' : 'Next &rarr;'; next.innerHTML = last ? L('Send', '发送') : L('Next &rarr;', '下一步 &rarr;'); };
   /* (Begin, 2026-12-09) after a phone review (drafts/review-mobile-2026-12-09.md, D) */
@@ -1365,7 +1462,7 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   /* each new step: the sheet back to its top, and the focus on its question (on a computer, on its first field, as before, so typing can begin) */
   const show = (i, fresh) => {
     if (i !== at || fresh) tried = false;
-    at = i; steps.forEach((s, k) => s.hidden = k !== i); back.hidden = i === 0 || sent; count.textContent = `${i + 1} / ${steps.length}`;
+    at = i; q3(); steps.forEach((s, k) => s.hidden = k !== i); back.hidden = i === 0 || sent; count.textContent = `${pos() + 1} / ${path().length}`;
     if (sent) paintSent(); else { label(); next.hidden = false; again.hidden = true; say(null); gate(true); }
     keep();
     if (!sheet.classList.contains('open')) return;
@@ -1383,17 +1480,17 @@ document.querySelectorAll('[data-slides]').forEach(box => {
     price(); f.querySelector('.b-other').hidden = v.kind !== 'other';
     return Math.max(0, Math.min(steps.length - 1, v.at | 0)); };
   f.addEventListener('change', e => {
-    if (e.target.name === 'needs') { price(); touched.add('needs'); }
+    if (e.target.name === 'needs') { price(); touched.add('needs'); q3(); count.textContent = `${pos() + 1} / ${path().length}`; }
     if (e.target.name === 'kind') { const o = f.querySelector('.b-other'); o.hidden = e.target.value !== 'other'; if (!o.hidden) o.querySelector('input').focus(); }
     gate(); keep();
   });
   f.addEventListener('input', e => { if (e.target.name) typed.add(e.target.name); gate(); keep(); });
   f.addEventListener('focusout', e => { const n = e.target.name; if ((n === 'name' || n === 'email') && typed.has(n)) { touched.add(n); gate(); } });
-  back.addEventListener('click', e => { e.preventDefault(); if (at > 0) show(at - 1); });
+  back.addEventListener('click', e => { e.preventDefault(); if (at > 0) show(path()[pos() - 1] ?? 0); });
   f.addEventListener('submit', async e => {
     e.preventDefault(); if (sent || next.disabled) return;
     if (!ready()) { tried = true; hint(); return; }
-    if (at < steps.length - 1) { show(at + 1); return; }
+    if (at < steps.length - 1) { show(path()[pos() + 1] ?? at + 1); return; }
     const v = Object.fromEntries(new FormData(f));
     const kind = v.kind === 'other' ? (v.kindOther || '').trim() : (v.kind || '');
     const list = needs().map(x => x.value).join(', ');
@@ -1447,8 +1544,8 @@ document.querySelectorAll('[data-slides]').forEach(box => {
    On a computer only: on a phone or a touch tablet the panels scroll freely. */
 (() => {
   const PARTS = {
-    'xin-wen': p => [p.querySelector('.p-head'), p.querySelector('.in > .two'), ...p.querySelectorAll('.plates > .plate.wide, .plates > .trio, .plates > .carousel')],
-    'eikona': p => [p.querySelector('.p-head'), p.querySelector('.in > .two'), ...p.querySelectorAll('.plates > .plate.wide, .plates > .trio, .plates > .carousel')],
+    'xin-wen': p => [p.querySelector('.p-head'), p.querySelector('.in > .two'), ...p.querySelectorAll('.plates > .plate.wide, .plates > .trio, .plates > .carousel'), p.querySelector('.p-end')],
+    'eikona': p => [p.querySelector('.p-head'), p.querySelector('.in > .two'), ...p.querySelectorAll('.plates > .plate.wide, .plates > .trio, .plates > .carousel'), p.querySelector('.p-end')],   /* (batch 2) its end a part of its own
     'about': p => { const sec = p.querySelectorAll('.in > section'); return [p.querySelector('.p-head'), sec[0]]; }   /* (2026-12-09) the name, the press, the work and the mark in one flow, then Working with Us */ //   // a story in three full screens (his ask, 2026-12-07: "enough, not so sparse"): the name, the press and what we do; the mark; working with us
   };
   const desk = matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)'), still = matchMedia('(prefers-reduced-motion:reduce)');
