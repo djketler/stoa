@@ -1714,6 +1714,7 @@ document.querySelectorAll('[data-slides]').forEach(box => {
     foreFar:  [[912,826],[990,820],[994,916],[1004,925],[1040,950],[1130,962],[1130,1240],[780,1240],[780,1019],[933,1019],[936,1000],[931,950],[917,885]],   // the leg only: its edge runs down the white slot and under the chest's point
     foreFarTip: [[820,920],[930,920],[933,950],[936,1000],[933,1019],[820,1019]],   // the chest's point over the far foreleg (the elbow)
     foreNear: [[985,690],[1440,690],[1440,975],[1082,975],[1040,950],[1004,925],[997,916],[985,916]],
+    hindFarToe:  [[150,1090],[350,1090],[350,1250],[150,1250]],   // the toes, from the ball of the far hind paw
     hindNearToe: [[495,1125],[700,1125],[700,1250],[495,1250]],   // the toes, from the ball of the near hind paw
     tail:     [[100,90],[700,90],[700,300],[680,380],[640,430],[450,445],[240,452],[100,475]]
   };
@@ -1726,6 +1727,7 @@ document.querySelectorAll('[data-slides]').forEach(box => {
     hindFarHip:   { m: 'hindFar', p: [228,872], lin: [0,1,-30,30] },
     hindNearHock: { m: 'hindNear', p: [318,968], lin: [0,1,-22,22] },
     hindNearFold: { m: 'hindNear', p: [440,1000], lin: [0,1,-22,22] },
+    hindFarToe:   { m: 'hindFarToe', p: [324,1157], lin: [0.81,0.59,-8,8] },   // the far hind's toes bend up at the ball too, so it never stands on its toe pad
     hindNearToe:  { m: 'hindNearToe', p: [535,1144], lin: [0.94,0.336,-8,8] },   // the toes bend up at the ball, on its upper edge, so the paw rolls onto flat toes
     hindNearHip:  { m: 'hindNear', p: [402,926], lin: [0,1,-28,30] },
     foreFarWrist: { m: 'foreFar',  p: [1035,1150], lin: [0,1,-64,52] },
@@ -1733,25 +1735,25 @@ document.querySelectorAll('[data-slides]').forEach(box => {
     foreFarTip:   { m: 'foreFarTip', p: [992,955], lin: [0,1,-32,0], fade: [1,0,825,885] },   // rides back with the leg as it pushes off, so the two never touch
     foreNearWrist:{ m: 'foreNear', p: [1312,922], lin: [1,0,-32,32] },   // the paw folds down on the wrist's lower edge
     foreNearPress:{ m: 'foreNear', p: [1312,832], lin: [1,0,-32,32] },   // and presses flat on its upper edge, so neither bend creases
-    foreNearShldr:{ m: 'foreNear', p: [996,915], polar: [-77,-52] },   // the hinge is the inside corner under the leg
+    foreNearShldr:{ m: 'foreNear', p: [1003,933], polar: [-80.5,-62] },   // the hinge sits just below the inside corner under the leg, so the slit behind the leg stays open in stance
     tail3:        { m: 'tail', p: [586,318], spine: [430,520] },
     tail2:        { m: 'tail', p: [420,346], spine: [215,330] },
     tail1:        { m: 'tail', p: [215,420], spine: [20,150] }
   };
-  const ORDER = ['hindFarHock','hindFarFold','hindFarHip','hindNearToe','hindNearHock','hindNearFold','hindNearHip','foreFarWrist','foreFarShldr','foreFarTip','foreNearWrist','foreNearPress','foreNearShldr','tail3','tail2','tail1'];
+  const ORDER = ['hindFarToe','hindFarHock','hindFarFold','hindFarHip','hindNearToe','hindNearHock','hindNearFold','hindNearHip','foreFarWrist','foreFarShldr','foreFarTip','foreNearWrist','foreNearPress','foreNearShldr','tail3','tail2','tail1'];
   // the feet, for keeping the lion on its ground line
-  const FEET = [[192,1188],[366,1200],[412,1196],[500,1192],[574,1196],[945,1218],[1066,1214],[1300,925],[1350,922],[1420,880],[1432,820]];
+  const FEET = [[192,1188],[310,1188],[366,1200],[412,1196],[500,1192],[574,1196],[945,1218],[1066,1214],[1300,925],[1350,922],[1420,880],[1432,820]];
 
   /* ---------- the gait: a cat's gallop, in place. [phase, upper joint, lower joint] in degrees; + is clockwise ---------- */
   const GAIT = {
     // each leg: lands straight, drives back at an even speed with no give, then tucks hard and snaps forward to reach
-    hindFar:  { off: 0.00, k: [[0,-9,7.5],[.1,-3,5.5],[.2,3,9.5],[.28,8,16],[.34,10,14],[.4,9,4],[.46,6,-8],[.53,1,-16],[.62,-5,-19],[.72,-10,-14],[.82,-12,-4],[.92,-12,5]] },
+    hindFar:  { off: 0.00, k: [[0,-9,7.5],[.1,-3,4.5],[.2,3,7.5],[.28,8,13],[.34,10,12.5],[.4,9,4],[.46,6,-8],[.53,1,-16],[.62,-5,-19],[.72,-10,-14],[.82,-12,-4],[.92,-12,5]] },
     hindNear: { off: 0.06, k: [[0,-15,14],[.1,-9,9.5],[.2,-2,6.5],[.3,5,5.5],[.38,11,8],[.43,13,1],[.48,10,-10],[.54,3,-21],[.62,-10,-28],[.71,-22,-16],[.8,-25,-4],[.87,-22,6],[.93,-17,13]] },
     // the far foreleg: [phase, shoulder, paw to the ground]; it strikes, drives back straight, then swings well forward and up with the paw held level, the toes trailing a little as it lifts
     foreFar:  { off: 0.45, k: [[0,-12,-9.4],[0.08,-3,-0.9],[0.16,6,7.3],[0.25,16,16],[0.32,21,19.4],[0.39,16,24],[0.46,2,16],[0.53,-14,8],[0.6,-25,1],[0.68,-28,-6],[0.76,-23,-9],[0.83,-16,-10],[0.88,-13,-10.7]] },
-    // the near foreleg (his words, 2026-12-09: "a little limp", "the wrist is kind of flappy", "looks like a whip, not a leg; let it behave like the other front leg"):
-    // [phase, shoulder, paw's angle to the ground]; a straight strut from the shoulder like the far fore, the wrist keeping the paw's angle
-    foreNear: { off: 0.40, k: [[0.025,51.2,26],[0.1083,52.5,26],[0.1917,54.5,26],[0.275,57,26],[0.3583,58.5,28],[0.4,56,34],[0.4417,50,38],[0.525,37,24],[0.6083,22,14],[0.6917,14,12],[0.7333,15,12],[0.8167,27,16],[0.9,42,22],[0.9833,50.5,26]] },   // [phase, shoulder, elbow, paw to the ground]
+    // the near foreleg (his words, 2026-12-09: "a little limp", "the wrist is kind of flappy", "looks like a whip, not a leg; let it behave like the other front leg", "the ankle looks broken"):
+    // [phase, shoulder, paw's angle to the ground]; a straight strut from the shoulder like the far fore; on the ground the pads and toes lie flat and the wrist lifts
+    foreNear: { off: 0.40, k: [[0.0375, 47.5, 56.0], [0.1, 48.9, 56.0], [0.1625, 50.4, 56.0], [0.225, 51.8, 56.0], [0.2875, 53.3, 57.9], [0.35, 54.8, 59.4], [0.4125, 52.1, 55.9], [0.475, 42.4, 45.0], [0.5375, 29.6, 32.5], [0.6, 18.7, 23.0], [0.6625, 14.0, 17.9], [0.725, 16.7, 17.9], [0.7875, 24.6, 23.3], [0.85, 34.6, 34.2], [0.9125, 42.8, 46.5], [0.975, 46.0, 56.0]] },   // [phase, shoulder, elbow, paw to the ground]
     tail:     { off: 0.00, k: [[0,2.1,1,1.1],[.25,1.5,.7,.8],[.5,-2.1,-1,-1.1],[.75,-1.5,-.7,-.8]] },
     // [phase, pitch°, lift]: the haunches drive the front up, the forelegs drive it down; the body comes down hard as each pair lands
     body:     { k: [[0,-3,0],[.12,-2.2,0],[.25,-.4,0],[.33,1.3,0],[.42,2.2,0],[.54,2.6,0],[.66,1.8,0],[.80,0,0],[.91,-2.4,0]] }
@@ -1874,6 +1876,7 @@ document.querySelectorAll('[data-slides]').forEach(box => {
         ang.foreFarWrist = Math.max(-45 * amp, Math.min(45 * amp, track(g.k, q, 2) * amp - ang.foreFarShldr - pit)); }
       ang.foreFarTip = Math.max(0, ang.foreFarShldr) * 0.8;
       for (const s of ['hindFar', 'hindNear']) { const w = ang[s + 'Hock']; ang[s + 'Hock'] = Math.max(0, w); ang[s + 'Fold'] = Math.min(0, w); }   // one hock, two hinges
+      { const g = GAIT.hindFar, q = ph + g.off, pit = track(GAIT.body.k, ph, 1) * amp, tilt = ang.hindFarHip + ang.hindFarHock + ang.hindFarFold + pit, qq = ((q % 1) + 1) % 1; ang.hindFarToe = -Math.max(0, tilt) * (qq < .7 ? ss(.46,.34, qq) : 1); }
       { const g = GAIT.hindNear, q = ph + g.off, pit = track(GAIT.body.k, ph, 1) * amp, tilt = ang.hindNearHip + ang.hindNearHock + ang.hindNearFold + pit; ang.hindNearToe = (-Math.max(0, tilt) * (((q % 1) + 1) % 1 < .7 ? ss(.47, .40, ((q % 1) + 1) % 1) : 1)); }
       ang.tail1 = track(GAIT.tail.k, ph, 1) * amp; ang.tail2 = track(GAIT.tail.k, ph - .08, 2) * amp; ang.tail3 = track(GAIT.tail.k, ph - .16, 3) * amp;
       PX.set(OX); PY.set(OY);
