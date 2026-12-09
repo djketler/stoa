@@ -33,11 +33,13 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:hsl(48 25% 92% / .82);--grey:hsl(48 25% 92% / .4);--faint:hsl(48 25% 92% / .25);--rule:hsl(48 25% 92% / .5);--hair:hsl(48 25% 92% / .18);--paper:hsl(60 4% 6%);--shadow:rgba(0,0,0,.6);--grain:.05;--blend:screen;color-scheme:dark}}
 :root[data-theme="dark"]{--ink:hsl(48 25% 92% / .82);--grey:hsl(48 25% 92% / .4);--faint:hsl(48 25% 92% / .25);--rule:hsl(48 25% 92% / .5);--hair:hsl(48 25% 92% / .18);--paper:hsl(60 4% 6%);--shadow:rgba(0,0,0,.6);--grain:.05;--blend:screen;color-scheme:dark}
 /* 1rem is 0.9% of the width on a computer, a fixed 11.2px on a phone */
+/* a touch screen without a hover, up to 1199px wide (a sideways phone, a tablet), takes the phone's layout: every phone rule below reads
+   "(max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px)" (touch, 2026-12-09: at the computer's 0.9vw its words were 8.6 to 9.5px) */
 html{font-size:.9vw}
-@media (max-width:767px){html{font-size:11.2px}}
+@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){html{font-size:11.2px}}
 /* the reading size, closer to Eikona's (his ask, 2026-12-06): 1.25rem is 16px at 1440 wide and 21.6px at 1920; 14.5px on a phone. Was .85rem (11px). */
 :root{--reading:1.25rem}
-@media (max-width:767px){:root{--reading:1.3rem}}
+@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){:root{--reading:1.3rem}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:450 var(--reading)/1.1 var(--mono);-webkit-font-smoothing:antialiased;min-height:100vh;transition:background .5s,color .5s}
 /* the paper's grain taken off (his word, 2026-12-07: "There's a paper effect… get rid of that also") */
@@ -75,7 +77,9 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 .pile{position:relative;margin-top:3.3rem;container-type:inline-size;isolation:isolate} /* isolate: a card raised by dragging stays above the other card, never above an open page */
 .pile figure{position:absolute;left:0;top:0;margin:0;width:calc(var(--s) * 1%);
   transform:translate(calc(var(--x) * 1cqw + var(--dx,0px)),calc(var(--y) * 1cqw + var(--dy,0px))) rotate(calc(var(--r) * 1deg)) scale(var(--k,1));
-  padding:.45rem;border:1px solid var(--grey);border-radius:.7rem;background:var(--paper);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .5s}
+  padding:.45rem;border:1px solid var(--grey);border-radius:.7rem;background:var(--paper);cursor:grab;user-select:none;-webkit-user-select:none;transition:background .5s}
+/* a finger on a card scrolls the page (touch, 2026-12-09): the cards were touch-action:none, so a swipe that began on them went nowhere.
+   Only a mouse picks a card up now, and a mouse never reads touch-action, so the rule is gone rather than kept for it; a touch-screen laptop's finger scrolls too */
 .pile figure.held{cursor:grabbing}
 /* a card in the hand lifts off the desk: a soft shadow drawn once, only its opacity changing (in quickly, out as it settles) */
 .pile figure::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .34s cubic-bezier(.3,0,.2,1);
@@ -209,9 +213,9 @@ a.u{text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 .offer form.begin button:disabled{opacity:.5;cursor:default}
 .offer form.begin .said{color:var(--grey)}.offer form.begin .said.ok{color:var(--ink)}
 .offer ol.prices,.offer #prices .ov,.offer #begin .ov{max-width:34em}
-@media (max-width:767px){.offer form.begin input,.offer form.begin textarea{font-size:16px}}
+@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){.offer form.begin input,.offer form.begin textarea{font-size:16px}}
 .offer .tier .n{font:400 1.9rem/1.08 var(--kis);letter-spacing:-.005em;margin-bottom:.4rem}
-@media (max-width:767px){.offer{padding:3.3rem .7rem 14rem}.offer .cols{grid-template-columns:1fr;row-gap:1.6em}.offer .cols > div,.offer .cols > .half{grid-column:1}.offer .two{grid-template-columns:1fr;gap:.6rem}}
+@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){.offer{padding:3.3rem .7rem 14rem}.offer .cols{grid-template-columns:1fr;row-gap:1.6em}.offer .cols > div,.offer .cols > .half{grid-column:1}.offer .two{grid-template-columns:1fr;gap:.6rem}}
 
 /* the commons (his "Yes, build them", 2026-12-06): the guild's roll, what is on, notices, and things for sale, beneath Stoa's own work.
    It comes from the studio's board, only what Stoa has read; a part with nothing in it is not shown. The foot takes a ground of paper so the band passes under it. */
@@ -233,16 +237,15 @@ a.c-card:hover{border-color:var(--ink)}
 .c-card .n{font:400 1.9rem/1.08 var(--kis);letter-spacing:-.005em;margin:0 .2rem .4rem}
 .c-card .w{margin:0 .2rem;white-space:pre-line}
 .c-card .by{color:var(--grey);margin:.5rem .2rem 0}
-@media (max-width:767px){.commons{padding:0 .7rem 12rem}.c-cards{grid-template-columns:1fr}.commons .two{grid-template-columns:1fr;gap:.6rem}}
-@media (max-width:767px){
+@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){.commons{padding:0 .7rem 12rem}.c-cards{grid-template-columns:1fr}.commons .two{grid-template-columns:1fr;gap:.6rem}}
+@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){
   body{font-size:var(--reading)}
   .index{padding:.7rem .7rem 9rem}
   .index h1{font-size:4rem}
   .pile{margin-top:2.2rem;height:auto!important;display:flex;flex-direction:column;gap:1.4rem}
   .pile figure{position:relative;width:100%;transform:rotate(calc(var(--r) * .5deg));cursor:pointer}
-  .foot{padding:.7rem;display:block}
-  .foot .btns{margin-bottom:.8rem}
-  .foot .tools{justify-content:flex-start;margin-top:.8rem}
+  .foot{padding:.7rem;display:flex;align-items:center;justify-content:space-between;gap:.7rem}   /* the light on the right, on one line with About and sign-in (his ask, 2026-12-09) */
+  .foot .btns,.foot .tools{margin:0}
   .crown{top:.7rem;right:.7rem}
   .button{font-size:var(--reading)}
   .live .screen{aspect-ratio:390/844}
@@ -307,7 +310,7 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 .offer form.begin.ruled input,.offer form.begin.ruled textarea{border-bottom:0;padding:.45rem 0}
 .offer form.begin.ruled label:focus-within{border-bottom-color:var(--ink)}
 .offer form.begin.ruled .row{margin-top:1rem}
-@media (max-width:767px){
+@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){
   .first{display:block;margin-top:1.6rem}.first .pile{margin-top:2rem}
   ol.made a{grid-template-columns:2.2em 1fr 3em}ol.made .w,ol.made .t{display:none}
   dl.price-rows{grid-template-columns:1fr 1fr}
@@ -370,7 +373,7 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 #begin-sheet .b-step{animation:b-in .45s cubic-bezier(.3,0,.2,1)}
 @keyframes b-in{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
 @media (prefers-reduced-motion:reduce){#begin-sheet .b-step{animation:none}}
-@media (max-width:767px){#begin-sheet .b-steps{margin-top:6vh}#begin-sheet .b-q{font-size:2.3rem}#begin-sheet .b-price{grid-template-columns:1fr 1fr}
+@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){#begin-sheet .b-steps{margin-top:6vh}#begin-sheet .b-q{font-size:2.3rem}#begin-sheet .b-price{grid-template-columns:1fr 1fr}
   #begin-sheet .b-field input,#begin-sheet .b-field textarea{font-size:16px}#begin-sheet .b-row{margin-bottom:9rem}}
 </style>
 <style id="reel-cards">
@@ -410,7 +413,7 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 .reel-mark.down{bottom:4.2rem}.reel-mark.up{top:.8rem}
 .reel-mark.on.nudge.down svg{animation:nudge-d .6s cubic-bezier(.3,0,.2,1)}.reel-mark.on.nudge.up svg{animation:nudge-u .6s cubic-bezier(.3,0,.2,1)}
 @keyframes nudge-d{50%{transform:translateY(.35rem)}}@keyframes nudge-u{50%{transform:translateY(-.35rem)}}
-@media (max-width:767px){
+@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){
   .reel{padding:0 .7rem}
   .reel .card{min-height:0;padding:4.5rem 0 1rem}
   .reel .card > *{margin-left:0;max-width:none}
@@ -428,7 +431,7 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 <style id="order-draft">
 /* (2026-12-07, his "Yes, build it", then "Yes, with Stoa"): the lion and our name at top left, medium, its foreleg coming down under the hand; the cards in the order four readers asked for. */
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-:root{--lion:7rem}@media (max-width:767px){:root{--lion:4.6rem}}
+:root{--lion:7rem}@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){:root{--lion:4.6rem}}
 .index .head-block{display:inline-flex;flex-direction:column;align-items:flex-start;position:relative;z-index:1}
 .index h1{line-height:0}
 .index h1 .lion-only{display:inline-flex;align-items:flex-end;gap:calc(var(--lion) * .16);line-height:0;color:var(--ink);pointer-events:auto}
@@ -444,7 +447,7 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 .index h1 .name{font:400 var(--F)/1 var(--kis);letter-spacing:-.01em;margin:0;text-box:trim-both cap alphabetic;display:block}
 /* the lion two lines tall (his "Keep C"), beside our name and the line under it; its ears at the top of "Stoa", its feet on the foot of "A new press" */
 :root{--F:4.2rem;--T:calc(var(--reading) * 1.5);--g:calc(var(--F) * .34)}
-@media (max-width:767px){:root{--F:3rem;--T:calc(var(--reading) * 1.25)}}
+@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){:root{--F:3rem;--T:calc(var(--reading) * 1.25)}}
 .index .head-block{display:grid;grid-template-columns:max-content max-content;justify-content:start;column-gap:calc(var(--F) * .26);row-gap:var(--g);align-items:start}
 .index h1,.index h1 .lion-only{display:contents}
 .lion-svg{grid-column:1;grid-row:1 / 3;height:calc((var(--F) * .7 + var(--g) + var(--T) * .7) / .974);width:auto;aspect-ratio:1304/1127;margin-top:calc((var(--F) * .7 + var(--g) + var(--T) * .7) / .974 * -.026)}
@@ -456,11 +459,40 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 .index .head-block{z-index:2}
 .index .pile{z-index:1}
 /* the first screen: the previews and the line centred between our name and the foot, the screens' outer edges equal from both sides */
-@media (min-width:768px){
+/* a computer's width, not a touch screen's that takes the phone's layout (touch, 2026-12-09) */
+@media (min-width:1200px), (min-width:768px) and (hover:hover), (min-width:768px) and (pointer:fine), (min-width:768px) and (pointer:none){
   .index{display:flex;flex-direction:column}
   .index .head-block{align-self:flex-start;margin-bottom:2.4rem}
   .index .pile{margin-top:auto!important}
   .index .pile{margin-bottom:auto}   /* the line under the screens erased (his "Just erase it", 2026-12-09): the screens alone, centred */
+}
+</style>
+<style id="touch">
+/* (touch, 2026-12-09) phones, sideways phones and touch tablets, after a phone review; a computer with a mouse is as it was */
+/* the page behind a sheet holds still: a swipe in Begin had moved it 2,800px. Its place is kept (overflow hidden keeps the scroll where it is);
+   the scroll bar's room is kept too, so on a computer nothing behind the sheet shifts; a sheet's own scroll stops at its ends */
+html{scrollbar-gutter:stable}
+html.sheet-open{overflow:hidden}
+.panel{overscroll-behavior:contain}
+/* a live site on a touch screen: looked at until tapped, under a quiet layer that lets a swipe move the panel */
+.live .try{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:0 0 1.2rem;margin:0;border:0;border-radius:inherit;background:none;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.live .try span{font-weight:500;line-height:1.1;padding:.4rem .6rem;border:.1rem solid var(--grey);background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:blur(.6rem);backdrop-filter:blur(.6rem)}
+.live.trying .try{display:none}
+/* a sideways phone or a tablet, in the phone's layout: words at 15.6px, not the phone's 14.5px */
+@media (hover:none) and (pointer:coarse) and (min-width:768px) and (max-width:1199px){html{font-size:12px}}
+/* held sideways (a phone turned, a tablet lying down): the three screens side by side, the foot on one line, so the first screen holds them all above it;
+   a live site in a computer's shape, as wide as the window's height allows, since a phone's shape would be a sliver */
+@media (hover:none) and (pointer:coarse) and (min-width:560px) and (max-width:1199px) and (orientation:landscape){
+  .pile{flex-direction:row;align-items:flex-start;gap:1.4rem}
+  .pile figure{flex:1 1 0;min-width:0}
+  .index{padding-bottom:5rem;display:flex;flex-direction:column}
+  .index .head-block{align-self:flex-start}
+  .index .pile{margin-top:auto;margin-bottom:auto;padding-top:1.4rem}   /* centred between our name and the foot, as on a computer */
+  .foot{display:flex;align-items:center;justify-content:space-between}
+  .foot .btns,.foot .tools{margin:0}
+  .live .screen{aspect-ratio:1440/900}
+  .live iframe{width:1440px;height:900px}
+  .panel .live{width:min(100%,calc((100svh - 8rem) * 1.6))}
 }
 </style>
 </head>
@@ -811,7 +843,11 @@ try { if (localStorage.getItem('stoa-lang') === 'zh') tongue('zh'); } catch (e) 
    settles in a short ease, carrying on a few pixels if it was moving. It cannot leave the first screen. A press that hardly moves is a click.
    Set before the panels below, so a card that was moved does not also open its project. */
 const pile = document.querySelector('[data-pile]');
-const phone = () => matchMedia('(max-width:767px)').matches;
+/* the phone's layout, which a touch screen without a hover takes up to 1199px wide, as the style's phone rules do (touch, 2026-12-09) */
+const PHONE = '(max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px)';
+const phone = () => matchMedia(PHONE).matches;
+/* only a mouse picks a card up (touch, 2026-12-09): a finger on a tablet or a sideways phone scrolls, and a tap opens the card's panel */
+const MOUSE = matchMedia('(hover:hover) and (pointer:fine)');
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 const figs = [...pile.querySelectorAll('figure')];
 const num = (f, k) => parseFloat(f.style.getPropertyValue(k)) || 0;
@@ -844,7 +880,7 @@ figs.forEach(f => {
     f.style.setProperty('--x', num(f, '--x') + st.dx / w); f.style.setProperty('--y', num(f, '--y') + st.dy / w); st.dx = st.dy = 0; paint(); };
   f.addEventListener('click', e => { if (moved) { e.stopImmediatePropagation(); e.preventDefault(); } });
   f.addEventListener('pointerdown', e => {
-    if (phone() || s || !e.isPrimary || e.button !== 0) return;
+    if (phone() || s || !e.isPrimary || e.button !== 0 || e.pointerType !== 'mouse' || !MOUSE.matches) return;
     e.preventDefault(); f.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); commit(); raise(f); f.classList.add('held'); held++; moved = false;
     const r = f.getBoundingClientRect(), [bx, by] = room(r, area());
     s = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, vx: e.clientX - r.left - r.width / 2, vy: e.clientY - r.top - r.height / 2,
@@ -890,12 +926,26 @@ figs.forEach(f => {
 
 /* panels: a link with data-open opens the panel of that id; [ X ], a click outside, or Escape closes it */
 const shade = document.querySelector('.shade');
-const close = () => { document.querySelectorAll('.panel.open').forEach(p => { p.classList.remove('open'); p.setAttribute('aria-hidden', 'true'); }); shade.classList.remove('open'); };
+/* (touch, 2026-12-09) the page behind holds still while a sheet is open (html.sheet-open), and keeps the reader's place exactly when it closes.
+   A sheet takes one step of the browser's history, so a phone's Back closes it and stays on Stoa; [ X ], a click outside or Escape take that step back,
+   so none is left over. A sheet opened from another (About's "Hosting and care") takes the same step's place: one Back closes it. */
+let sheetStep = false, skipPop = false;
+const shut = () => { document.querySelectorAll('.panel.open').forEach(p => { p.classList.remove('open'); p.setAttribute('aria-hidden', 'true'); }); shade.classList.remove('open'); root.classList.remove('sheet-open'); untry(); };
+const close = () => { const was = !!document.querySelector('.panel.open'); shut(); if (was && sheetStep) { sheetStep = false; skipPop = true; history.back(); } };
+addEventListener('popstate', () => {
+  if (skipPop) { skipPop = false;   /* our own step back; a sheet opened again before it arrived takes a fresh step */
+    const p = document.querySelector('.panel.open'); if (p && !(history.state && history.state.stoaSheet)) { history.pushState({ stoaSheet: p.id }, ''); sheetStep = true; } return; }
+  if (document.querySelector('.panel.open')) { sheetStep = false; shut(); }
+});
+/* a reload while a sheet was open leaves its step behind with no sheet: it is let go, so it is not counted as ours */
+if (history.state && history.state.stoaSheet) history.replaceState(null, '');
 /* one listener for every opener, so a link the tongue switch rewrites (Kept by the month, in both tongues) still opens its panel */
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('[data-open]'); if (!a) return;
   const p = document.getElementById(a.dataset.open); if (!p) return;
-  e.preventDefault(); close(); p.scrollTop = 0; p.classList.add('open'); p.setAttribute('aria-hidden', 'false'); shade.classList.add('open');
+  e.preventDefault(); shut(); p.scrollTop = 0; p.classList.add('open'); p.setAttribute('aria-hidden', 'false'); shade.classList.add('open');
+  root.classList.add('sheet-open');
+  if (sheetStep) history.replaceState({ stoaSheet: p.id }, ''); else { history.pushState({ stoaSheet: p.id }, ''); sheetStep = true; }
 });
 document.querySelectorAll('[data-close]').forEach(x => x.addEventListener('click', e => { e.preventDefault(); close(); }));
 addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
@@ -904,14 +954,19 @@ addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
    Eikona comes through its preview relay online (eikona-preview.stoapress.workers.dev, ~/Code/stoa/relay), here and on the shared link alike.
    A frame marked data-local-only shows only on this Mac; elsewhere the photographs after it stand in. */
 const HERE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+/* a touch screen without a hover; a computer with a mouse keeps its live sites as they are (touch, 2026-12-09) */
+const TOUCH = matchMedia('(hover:none) and (pointer:coarse)');
+/* a touch anywhere outside a site being tried, or its panel closing, puts the site back to be looked at (touch, 2026-12-09); a touch inside the site stays in its frame */
+const untry = keep => document.querySelectorAll('.live.trying').forEach(b => { if (b !== keep) b.classList.remove('trying'); });
+document.addEventListener('pointerdown', e => untry(e.target.closest && e.target.closest('.live')), true);
 document.querySelectorAll('[data-live]').forEach(box => {
   const photos = box.nextElementSibling && box.nextElementSibling.matches('.show') ? box.nextElementSibling : null;
   if (box.hasAttribute('data-local-only') && !HERE) { box.remove(); return; }
   if (photos) photos.remove();
   const panel = box.closest('.panel');
   const fit = f => {   /* the site scaled to the card's inner screen; its corners drawn at .35rem whatever the scale */
-    const phone = matchMedia('(max-width:767px)').matches, rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const k = f.parentElement.clientWidth / (phone ? 390 : 1440);
+    const phone = matchMedia(PHONE).matches /* the phone's frame on a touch tablet too (touch, 2026-12-09) */, rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const k = f.parentElement.clientWidth / (f.offsetWidth || (phone ? 390 : 1440));   /* the frame's own width, which a sideways touch screen sets to a computer's (touch, 2026-12-09) */
     f.style.transform = `scale(${k})`; f.style.borderRadius = (.35 * rem / k) + 'px';
   };
   const keepHome = f => {
@@ -926,6 +981,13 @@ document.querySelectorAll('[data-live]').forEach(box => {
     const f = document.createElement('iframe'); f.title = box.dataset.title; f.src = box.dataset.live;
     f.addEventListener('load', () => { keepHome(f); lightFrames(); }); screen.appendChild(f); box.appendChild(screen); fit(f);
     new ResizeObserver(() => fit(f)).observe(box);
+    if (TOUCH.matches) {   /* on a touch screen the site is looked at first, and a swipe over it moves the panel; a tap lets the finger into it (touch, 2026-12-09) */
+      const t = document.createElement('button'); t.type = 'button'; t.className = 'try';
+      const en = '<span>Tap to try the site</span>', zh = '<span>点按以试用这个网站</span>';
+      t.dataset.enHtml = en; t.dataset.zh = zh; t.innerHTML = root.lang.startsWith('zh') ? zh : en;
+      t.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); box.classList.add('trying'); });
+      screen.appendChild(t);
+    }
   };
   document.querySelectorAll(`[data-open="${panel.id}"]`).forEach(a => a.addEventListener('click', load));
 });
@@ -965,7 +1027,7 @@ document.querySelectorAll('[data-slides]').forEach(box => {
     b.addEventListener('click', e => { e.stopPropagation(); go(k ? 1 : -1); }); box.appendChild(b); });
   const half = e => { const r = box.getBoundingClientRect(); return e.clientX < r.left + r.width / 2 ? -1 : 1; };
   box.addEventListener('mousemove', e => { const d = half(e); box.classList.toggle('prev', d < 0); box.classList.toggle('next', d > 0); });
-  box.addEventListener('click', e => { if (matchMedia('(max-width:767px)').matches) return; go(half(e)); });
+  box.addEventListener('click', e => { if (matchMedia(PHONE).matches) return; go(half(e)); });   /* the phone's buttons on a touch tablet too (touch, 2026-12-09) */
   let x0 = null;
   box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
