@@ -375,6 +375,32 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){#begin-sheet .b-step{animation:none}}
 @media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){#begin-sheet .b-steps{margin-top:6vh}#begin-sheet .b-q{font-size:2.3rem}#begin-sheet .b-price{grid-template-columns:1fr 1fr}
   #begin-sheet .b-field input,#begin-sheet .b-field textarea{font-size:16px}#begin-sheet .b-row{margin-bottom:9rem}}
+/* (Begin, 2026-12-09) after a phone review (drafts/review-mobile-2026-12-09.md, D) */
+/* [ X ], the foot's About and the card's "Begin →" are buttons now, so a keyboard reaches them and a screen reader says what they are; they look as the links did */
+.p-head button.x{font:inherit;color:inherit;background:none;border:0;border-radius:0;margin:0;padding:0;text-align:right;cursor:pointer;-webkit-appearance:none;appearance:none}
+button.button{margin:0;border-radius:0;-webkit-appearance:none;appearance:none;font-style:inherit;letter-spacing:inherit}
+.p-head button.x:active,.foot button.button:active,button.c-begin:active{opacity:.7}
+/* a sheet's title and each question take the focus as they open, without a ring (they are not things to press) */
+.panel .p-head [tabindex="-1"]:focus,#begin-sheet .b-q:focus{outline:none}
+/* Next stays pressable while greyed, so a press can say what is missing (the line under it) */
+#begin-sheet .b-next[aria-disabled="true"]{opacity:.45;cursor:default}
+#begin-sheet .b-row{flex-wrap:wrap}
+#begin-sheet .b-why{flex:0 0 100%;text-align:right;color:var(--grey)}
+/* the count of places in Chinese keeps "6 个" together (at 375 wide 个 fell alone onto a line) */
+.places-left .n{white-space:nowrap}
+/* room under the form for the on-screen keyboard, so the step's button can be scrolled above it (the script sets --kb while it is up) */
+#begin-sheet .in{padding-bottom:calc(1rem + var(--kb, 0px))}
+/* and when the keyboard leaves too little room for the field and its button together (a phone held sideways), the button's row waits at the keyboard's
+   edge on the sheet's paper while a field is being written in on a touch screen; where there is room it stays in its own place */
+#begin-sheet.typing .b-row{position:sticky;bottom:calc(var(--kbb, 0px) + .5rem);z-index:2}
+#begin-sheet.typing .b-row::after{content:"";position:absolute;inset:-.5rem;z-index:-1;background:var(--paper)}   /* the paper whole, so words passing under it do not show */
+/* a finger's room: options, Next or Send, Back and [ X ] at least 44px tall to a touch. The buttons keep their look and take a larger invisible area;
+   the options' rules are 33px apart, so only more space between them gives each one 44px */
+@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){
+  #begin-sheet .b-opt{padding:max(.7rem, calc((43px - 1.1em) / 2)) 0}   /* its line (1.1em) and its rule (1px), 44px in all */
+  #begin-sheet .b-next,#begin-sheet .b-again,#begin-sheet .b-back,.p-head button.x{position:relative}
+  #begin-sheet .b-next::before,#begin-sheet .b-again::before,#begin-sheet .b-back::before,.p-head button.x::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+}
 </style>
 <style id="reel-cards">
 /* each kind's everyday name and who it suits (his ask, 2026-12-07: "be clear what we mean… linked to our categories so as to not alienate people") */
@@ -508,7 +534,7 @@ html.sheet-open{overflow:hidden}
   <div class="pile" data-pile>
     <figure data-open="xin-wen" style="--x:7.09;--y:0;--s:34;--r:-2;z-index:2"><img class="day" src="img/xw-day.jpg" width="1600" height="1066" alt="Xin Wen's front page by day"><img class="night" src="img/xw-night.jpg" width="1600" height="1066" alt="Xin Wen's front page by night"></figure>
     <figure data-open="eikona" style="--x:33.09;--y:3.2;--s:34;--r:2;z-index:3"><img class="day" src="img/ek-day.jpg" width="1600" height="1066" alt="Eikona's front page by day"><img class="night" src="img/ek-night.jpg" width="1600" height="1066" alt="Eikona's front page by night"></figure>
-    <figure class="plus" data-open="begin-sheet" role="button" tabindex="0" aria-label="Begin" style="--x:59.09;--y:6.4;--s:34;--r:-1;z-index:4"><span class="screen"><span class="sign" aria-hidden="true">+</span></span></figure>
+    <figure class="plus" data-open="begin-sheet" role="button" tabindex="0" aria-label="Begin" data-zh-label="开始" style="--x:59.09;--y:6.4;--s:34;--r:-1;z-index:4"><span class="screen"><span class="sign" aria-hidden="true">+</span></span></figure>
   </div>
 </header>
 
@@ -591,7 +617,7 @@ html.sheet-open{overflow:hidden}
     <p class="c-no">06</p>
     <h2 class="c-h" data-zh="开始">Begin</h2>
     <p class="c-sub" data-zh="告诉我们你需要什么。我们会在两个工作日内给你回信。">Tell us what you need. We’ll write back to you within two working days.</p>
-    <p class="c-more"><a class="button c-begin" data-open="begin-sheet" data-zh="开始 &rarr;">Begin &rarr;</a></p>
+    <p class="c-more"><button type="button" class="button c-begin" data-open="begin-sheet" data-zh="开始 &rarr;">Begin &rarr;</button></p>
   </section>
 </div>
 
@@ -604,15 +630,17 @@ html.sheet-open{overflow:hidden}
 </main>
 
 <footer class="foot">
-  <div class="btns"><a class="button" data-open="about" data-zh="关于">About</a><a class="button" href="https://studio.stoapress.workers.dev/sign-in" data-zh="客户登录">Client sign-in</a></div>
+  <!-- (Begin, 2026-12-09) About a button, as "Begin →" on its card -->
+  <div class="btns"><button type="button" class="button" data-open="about" data-zh="关于">About</button><a class="button" href="https://studio.stoapress.workers.dev/sign-in" data-zh="客户登录">Client sign-in</a></div>
   <div class="tools"><div class="light-switch" role="radiogroup" aria-label="Light"><button type="button" data-theme-set="dark" role="radio" aria-checked="false" aria-label="Night" title="Night"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M13.2 10.4A5.6 5.6 0 0 1 5.6 2.8a5.6 5.6 0 1 0 7.6 7.6z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></button><button type="button" data-theme-set="light" role="radio" aria-checked="false" aria-label="Day" title="Day"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8H3M13 8h1.8M3.2 3.2l1.3 1.3M11.5 11.5l1.3 1.3M3.2 12.8l1.3-1.3M11.5 4.5l1.3-1.3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" data-theme-set="system" role="radio" aria-checked="true" aria-label="Same as the computer" title="Same as the computer" class="on"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.8" y="2.6" width="12.4" height="8.4" rx=".6" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5.6 14h4.8M8 11v3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button></div></div>
 </footer>
 
 <div class="shade" data-close></div>
 
-<aside class="panel wide" id="xin-wen" aria-hidden="true">
+<!-- (Begin, 2026-12-09) every sheet a dialog named by its title, its [ X ] a button ("Close", 关闭, to a screen reader); the title takes the focus as it opens -->
+<aside class="panel wide" id="xin-wen" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="xin-wen-t">
   <div class="in">
-    <div class="p-head"><div data-zh="温欣，2026">Xin Wen, 2026</div><a class="x" data-close>[ X ]</a></div>
+    <div class="p-head"><div id="xin-wen-t" tabindex="-1" data-zh="温欣，2026">Xin Wen, 2026</div><button type="button" class="x" data-close aria-label="Close" data-zh-label="关闭">[ X ]</button></div>
     <hr>
     <div class="live" id="xw-1" data-live="/xin-wen/index.html#home" data-title="Xin Wen's site, its front page"></div>
     <hr>
@@ -626,9 +654,9 @@ html.sheet-open{overflow:hidden}
   </div>
 </aside>
 
-<aside class="panel wide" id="eikona" aria-hidden="true">
+<aside class="panel wide" id="eikona" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="eikona-t">
   <div class="in">
-    <div class="p-head"><div>Eikona, 2026</div><a class="x" data-close>[ X ]</a></div>
+    <div class="p-head"><div id="eikona-t" tabindex="-1">Eikona, 2026</div><button type="button" class="x" data-close aria-label="Close" data-zh-label="关闭">[ X ]</button></div>
     <hr>
     <div class="live" id="ek-1" data-live="https://eikona-preview.stoapress.workers.dev/" data-title="Eikona's site, its front page"></div>
     <div class="show big" data-slides data-speed="0">
@@ -647,7 +675,7 @@ html.sheet-open{overflow:hidden}
   </div>
 </aside>
 
-<aside class="panel" id="about" aria-hidden="true">
+<aside class="panel" id="about" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="about-t">
   <style>
   /* About's notes, folded (his pick C, 2026-12-06): only the numbers show; a number opens its note under its paragraph */
   #about sup{font-size:.62em;line-height:0;vertical-align:.62em;margin-left:.08em;color:var(--grey);cursor:pointer}
@@ -676,7 +704,7 @@ html.sheet-open{overflow:hidden}
   })();
   </script>
   <div class="in">
-    <div class="p-head"><div data-zh="关于">About</div><a class="x" data-close>[ X ]</a></div>
+    <div class="p-head"><div id="about-t" tabindex="-1" data-zh="关于">About</div><button type="button" class="x" data-close aria-label="Close" data-zh-label="关闭">[ X ]</button></div>
     <div class="spacer"></div>
     <hr>
     <div class="two">
@@ -694,12 +722,12 @@ html.sheet-open{overflow:hidden}
   </div>
 </aside>
 <!-- Kept by the month in full (his "I want to build what you say", 2026-12-07); each promise here is a working part of the studio -->
-<aside class="panel" id="begin-sheet" aria-hidden="true" aria-label="Begin">
+<aside class="panel" id="begin-sheet" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="begin-sheet-t">
   <div class="in">
-    <div class="p-head"><div><span data-zh="开始">Begin</span> <span class="b-count" aria-live="polite"></span></div><a class="x" data-close>[ X ]</a></div>
+    <div class="p-head"><div><span id="begin-sheet-t" tabindex="-1" data-zh="开始">Begin</span> <span class="b-count" aria-live="polite"></span></div><button type="button" class="x" data-close aria-label="Close" data-zh-label="关闭">[ X ]</button></div>
     <form class="b-steps" id="begin-form" novalidate>
       <fieldset class="b-step" data-step="1">
-        <legend class="b-q" data-zh="你需要什么？可以多选。">What do you need? Choose any.</legend>
+        <legend class="b-q" tabindex="-1" data-zh="你需要什么？可以多选。">What do you need? Choose any.</legend>
         <label class="b-opt"><input type="checkbox" name="needs" value="A name or a logo" data-k="mark"><span data-zh="一个名称或标志">A name or a logo</span></label>
         <label class="b-opt"><input type="checkbox" name="needs" value="A website" data-k="site"><span data-zh="一个网站">A website</span></label>
         <label class="b-opt"><input type="checkbox" name="needs" value="Print" data-k="print"><span data-zh="印刷品：海报、卡片、节目单或小册子">Print: posters, cards, programmes or booklets</span></label>
@@ -715,7 +743,7 @@ html.sheet-open{overflow:hidden}
         </dl>
       </fieldset>
       <fieldset class="b-step" data-step="2" hidden>
-        <legend class="b-q" data-zh="这是为谁做的？">Who is it for?</legend>
+        <legend class="b-q" tabindex="-1" data-zh="这是为谁做的？">Who is it for?</legend>
         <!-- in order of where the most money moves (his word, 2026-12-07): a shop, then a tea room or café -->
         <label class="b-opt"><input type="radio" name="kind" value="A company or firm"><span data-zh="公司或事务所">A company or firm</span></label>
         <label class="b-opt"><input type="radio" name="kind" value="A shop"><span data-zh="商店">A shop</span></label>
@@ -730,27 +758,28 @@ html.sheet-open{overflow:hidden}
         <label class="b-field"><span data-zh="它叫什么名字？">What is it called?</span><input name="place" maxlength="160"></label>
       </fieldset>
       <fieldset class="b-step" data-step="3" hidden>
-        <legend class="b-q" data-zh="它要为你做什么？">What should it do for you?</legend>
+        <legend class="b-q" tabindex="-1" data-zh="它要为你做什么？">What should it do for you?</legend>
         <p class="b-note" data-zh="例如：带来顾客、接收咨询、出售东西、让会员了解消息、宣布一场活动，或把你的书送到读者手里。这些都可以留空。">For example: bring in customers, take enquiries, sell, keep members informed, announce an event, or put your book in readers’ hands. You can leave any of these empty.</p>
         <label class="b-field"><span data-zh="用你自己的话告诉我们">Tell us in your own words</span><textarea name="words" rows="4" maxlength="2800"></textarea></label>
         <label class="b-field"><span data-zh="你现在的网站，如果有">Your website now, if you have one</span><input name="website" type="url" inputmode="url" maxlength="300"></label>
         <label class="b-field"><span data-zh="你需要在什么时候之前完成？">When do you need it by?</span><input name="whenby" maxlength="120"></label>
       </fieldset>
       <fieldset class="b-step" data-step="4" hidden>
-        <legend class="b-q" data-zh="我们怎样联系你？">How can we reach you?</legend>
+        <legend class="b-q" tabindex="-1" data-zh="我们怎样联系你？">How can we reach you?</legend>
         <label class="b-field"><span data-zh="你的名字">Your name</span><input name="name" autocomplete="name" maxlength="120"></label>
         <label class="b-field"><span data-zh="电子邮件">Your email</span><input name="email" type="email" autocomplete="email" maxlength="200"></label>
         <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
         <p class="b-note" data-zh="我们会在两个工作日内给你回信。">We’ll write back to you within two working days.</p>
       </fieldset>
-      <p class="b-row"><a class="b-back" href="#" hidden data-zh="&larr; 上一步">&larr; Back</a><span class="said" id="begin-said" role="status"></span><button type="submit" class="button b-next" data-zh="下一步 &rarr;">Next &rarr;</button></p>
+      <!-- (Begin, 2026-12-09) after a send, Write another in Send's place; under Next, a quiet line saying what is missing; each question takes the focus -->
+      <p class="b-row"><a class="b-back" href="#" hidden data-zh="&larr; 上一步">&larr; Back</a><span class="said" id="begin-said" role="status"></span><button type="submit" class="button b-next" aria-describedby="begin-why" data-zh="下一步 &rarr;">Next &rarr;</button><button type="button" class="button b-again" hidden data-zh="再写一封">Write another</button><span class="b-why" id="begin-why" aria-live="polite" hidden></span></p>
     </form>
   </div>
 </aside>
 
-<aside class="panel" id="kept" aria-hidden="true">
+<aside class="panel" id="kept" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="kept-t">
   <div class="in">
-    <div class="p-head"><div data-zh="托管与照看">Hosting and Care</div><a class="x" data-close>[ X ]</a></div>
+    <div class="p-head"><div id="kept-t" tabindex="-1" data-zh="托管与照看">Hosting and Care</div><button type="button" class="x" data-close aria-label="Close" data-zh-label="关闭">[ X ]</button></div>
     <div class="spacer"></div>
     <hr>
     <section><div class="two tight"><div></div><div data-zh="托管、维护和修理，都在其中。我们让你的网站一直正常运作。只要你与我们同在，网站上任何地方坏了，我们都会立刻着手，力争在两个工作日内免费修好。">Hosting, upkeep and repairs, all in one. We keep your site working. If anything on it breaks, we start at once and aim to fix it within two working days, at no cost, for as long as you are with us.</div></div></section>
@@ -825,6 +854,8 @@ const TITLE = { en: document.title, zh: 'Stoa · 网站、品牌与印刷，温�
 function tongue(t) {
   document.querySelectorAll('[data-zh]').forEach(el => { if (el.dataset.enHtml === undefined) el.dataset.enHtml = el.innerHTML; el.innerHTML = t === 'zh' ? el.dataset.zh : el.dataset.enHtml; });
   document.querySelectorAll('[data-theme-set]').forEach(x => { const L = { dark: ['Night', '夜间'], light: ['Day', '日间'], system: ['Same as the computer', '跟随电脑设置'] }[x.dataset.themeSet][t === 'zh' ? 1 : 0]; x.title = L; x.setAttribute('aria-label', L); });
+  /* (Begin, 2026-12-09) a button's spoken name follows the tongue too: [ X ] is "Close", 关闭 */
+  document.querySelectorAll('[data-zh-label]').forEach(el => { if (el.dataset.enLabel === undefined) el.dataset.enLabel = el.getAttribute('aria-label'); el.setAttribute('aria-label', t === 'zh' ? el.dataset.zhLabel : el.dataset.enLabel); });
   root.lang = t === 'zh' ? 'zh-Hans' : 'en'; document.title = TITLE[t]; year();
   document.querySelectorAll('.tongue .en').forEach(b => b.classList.toggle('on', t === 'en'));
   document.querySelectorAll('.tongue .zh').forEach(b => b.classList.toggle('on', t === 'zh'));
@@ -930,7 +961,28 @@ const shade = document.querySelector('.shade');
    A sheet takes one step of the browser's history, so a phone's Back closes it and stays on Stoa; [ X ], a click outside or Escape take that step back,
    so none is left over. A sheet opened from another (About's "Hosting and care") takes the same step's place: one Back closes it. */
 let sheetStep = false, skipPop = false;
-const shut = () => { document.querySelectorAll('.panel.open').forEach(p => { p.classList.remove('open'); p.setAttribute('aria-hidden', 'true'); }); shade.classList.remove('open'); root.classList.remove('sheet-open'); untry(); };
+/* (Begin, 2026-12-09) each sheet is a dialog: as it opens the focus goes into it (its title, or Begin's question), Tab stays inside it while it is open,
+   and as it closes the focus goes back to what opened it, without moving the page. A sheet opened from another keeps the first opener. */
+let opener = null, pressed = 0;
+addEventListener('pointerdown', () => { pressed = performance.now(); }, true);
+const into = p => { const t = p.querySelector('.b-step:not([hidden]) .b-q') || p.querySelector('.p-head [tabindex="-1"]'); if (t) t.focus({ preventScroll: true }); };
+const giveBack = () => { const o = opener; opener = null; if (!o || !document.contains(o)) return;
+  /* closed by a finger or a mouse: let go of the focus first, so the opener is not ringed as a keyboard's would be */
+  if (performance.now() - pressed < 1000 && document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  o.focus({ preventScroll: true }); };
+const shut = keep => { const was = !!document.querySelector('.panel.open');
+  document.querySelectorAll('.panel.open').forEach(p => { p.classList.remove('open'); p.setAttribute('aria-hidden', 'true'); }); shade.classList.remove('open'); root.classList.remove('sheet-open'); untry();
+  if (was && !keep) giveBack(); };
+const tabbable = p => [...p.querySelectorAll('a[href],button,input,textarea,select,iframe,[tabindex]')].filter(x => x.tabIndex >= 0 && !x.disabled && x.getClientRects().length && getComputedStyle(x).visibility !== 'hidden');
+addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return; const p = document.querySelector('.panel.open'); if (!p) return;
+  const all = tabbable(p); if (!all.length) { e.preventDefault(); return; }
+  const a = document.activeElement, first = all[0], last = all[all.length - 1];
+  const before = x => !!(x.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING), after = x => !!(x.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING);
+  if (!p.contains(a)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+  if (e.shiftKey && (a === first || before(first))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (a === last || (after(last) && !last.contains(a)))) { e.preventDefault(); first.focus(); }
+});
 const close = () => { const was = !!document.querySelector('.panel.open'); shut(); if (was && sheetStep) { sheetStep = false; skipPop = true; history.back(); } };
 addEventListener('popstate', () => {
   if (skipPop) { skipPop = false;   /* our own step back; a sheet opened again before it arrived takes a fresh step */
@@ -943,8 +995,9 @@ if (history.state && history.state.stoaSheet) history.replaceState(null, '');
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('[data-open]'); if (!a) return;
   const p = document.getElementById(a.dataset.open); if (!p) return;
-  e.preventDefault(); shut(); p.scrollTop = 0; p.classList.add('open'); p.setAttribute('aria-hidden', 'false'); shade.classList.add('open');
-  root.classList.add('sheet-open');
+  if (!document.querySelector('.panel.open')) opener = a;   /* (Begin, 2026-12-09) */
+  e.preventDefault(); shut(true); p.scrollTop = 0; p.classList.add('open'); p.setAttribute('aria-hidden', 'false'); shade.classList.add('open');
+  root.classList.add('sheet-open'); into(p);
   if (sheetStep) history.replaceState({ stoaSheet: p.id }, ''); else { history.pushState({ stoaSheet: p.id }, ''); sheetStep = true; }
 });
 document.querySelectorAll('[data-close]').forEach(x => x.addEventListener('click', e => { e.preventDefault(); close(); }));
@@ -1081,6 +1134,7 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   }, { passive: false });
   addEventListener('keydown', e => {
     if (!on() || e.target.closest('input,textarea,select,[contenteditable]')) return;
+    if (e.key === ' ' && e.target.closest('button,[role=button]')) return;   /* (Begin, 2026-12-09) a space on a button presses it, as "Begin →" now is one */
     const dir = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key];
     if (!dir) return;
     if (busy || turn(dir, true, e.key.startsWith('Arrow') ? 40 : innerHeight * .9)) e.preventDefault();
@@ -1131,43 +1185,142 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   }).catch(() => {});
   let at = 0, sent = false;
   const needs = () => [...f.querySelectorAll('input[name="needs"]:checked')], need = () => needs().length > 0;   // tick any (2026-12-08)
-  const ready = () => at === 0 ? !!need() : at === 3 ? !!f.elements.namedItem('name').value.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.elements.namedItem('email').value.trim()) : true;
+  const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/, field = n => f.elements.namedItem(n);
+  const ready = () => at === 0 ? !!need() : at === 3 ? !!field('name').value.trim() && EMAIL.test(field('email').value.trim()) : true;
   const label = () => { const last = at === steps.length - 1; next.dataset.zh = last ? '发送' : '下一步 &rarr;'; next.dataset.enHtml = last ? 'Send' : 'Next &rarr;'; next.innerHTML = last ? L('Send', '发送') : L('Next &rarr;', '下一步 &rarr;'); };
-  const show = i => {
+  /* (Begin, 2026-12-09) after a phone review (drafts/review-mobile-2026-12-09.md, D) */
+  const sheet = document.getElementById('begin-sheet'), why = document.getElementById('begin-why'), again = f.querySelector('.b-again');
+  const VV = window.visualViewport, hover = matchMedia('(hover:hover)');
+  /* what was written, and that it was sent, are kept for the visit (this tab, sessionStorage): a reload or a Back that closed the sheet loses nothing */
+  const KEPT = 'stoa-begin', SENT = 'stoa-begin-sent';
+  const store = (k, v) => { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const stored = k => { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const keep = () => { if (sent) return; const v = { at };
+    [...f.elements].forEach(x => { if (!x.name || x.name === 'company') return;
+      if (x.type === 'checkbox') { v[x.name] = v[x.name] || []; if (x.checked) v[x.name].push(x.value); }
+      else if (x.type === 'radio') { if (x.checked) v[x.name] = x.value; }
+      else v[x.name] = x.value; });
+    store(KEPT, v); };
+  /* the step's button and the words under it stay in sight with the on-screen keyboard up: the focused field and its button are scrolled into
+     the part of the screen the keyboard leaves (window.visualViewport), as the field takes the focus and as the keyboard comes and goes; and the words, when they change */
+  const inSight = always => {
+    if (!sheet.classList.contains('open')) return;
+    sheet.style.setProperty('--kb', (VV ? Math.max(0, Math.round(innerHeight - VV.height)) : 0) + 'px');   /* room to scroll the button above the keyboard */
+    sheet.style.setProperty('--kbb', (VV ? Math.max(0, Math.round(innerHeight - VV.offsetTop - VV.height)) : 0) + 'px');   /* what the keyboard covers at the foot */
+    const a = document.activeElement, fld = a && f.contains(a) && a.matches('input:not([type=checkbox]):not([type=radio]),textarea') ? a : null;
+    if (!fld && !always) return;
+    const top = Math.max(sheet.querySelector('.p-head').getBoundingClientRect().bottom, VV ? VV.offsetTop : 0) + 8;
+    const bottom = (VV ? VV.offsetTop + VV.height : innerHeight) - 8;
+    const waits = sheet.classList.contains('typing'); if (waits) sheet.classList.remove('typing');   /* measured in their own places */
+    const rs = [next, again, said, why].filter(x => !x.hidden && x.textContent.trim() && x.getClientRects().length).map(x => x.getBoundingClientRect());
+    if (!rs.length) { if (waits) sheet.classList.add('typing'); return; }
+    const rt = Math.min(...rs.map(r => r.top)), rb = Math.max(...rs.map(r => r.bottom));
+    let lo = rb - bottom, hi = rt - top;   /* scroll at least lo (the row's foot in sight), at most hi (its head) */
+    if (fld) { const fr = fld.getBoundingClientRect(), lr = (fld.closest('label') || fld).getBoundingClientRect();
+      const L = Math.max(lo, fr.bottom - bottom), H = Math.min(hi, lr.top - top);
+      if (L <= H) { lo = L; hi = H; }
+      else if (waits) {   /* not room for both: the row waits at the keyboard's edge (.typing), and the field is put in sight above it */
+        const b2 = bottom - (rb - rt) - 16, l2 = fr.bottom - b2, h2 = lr.top - top;
+        if (l2 <= h2) { lo = l2; hi = h2; } else lo = hi = Math.min(l2, fr.top - top); }
+      else lo = hi = Math.min(L, fr.bottom - top - 40); }   /* no keyboard's edge to wait at: the button, and the field's last 40px */
+    if (waits) sheet.classList.add('typing');
+    const d = lo > 0 ? lo : hi < 0 ? hi : 0;
+    if (Math.abs(d) > 1) sheet.scrollTop += d;
+  };
+  let kbT = 0, soonT = 0;
+  const soon = () => { cancelAnimationFrame(soonT); soonT = requestAnimationFrame(() => inSight(true)); };   /* after the focus has settled, if it is moving to another field */
+  const writing = () => { const a = document.activeElement; sheet.classList.toggle('typing', !hover.matches && !!a && f.contains(a) && a.matches('input:not([type=checkbox]):not([type=radio]),textarea')); };
+  f.addEventListener('focusout', () => setTimeout(writing, 0));
+  f.addEventListener('focusin', e => { writing(); if (!e.target.matches('input,textarea')) return; clearTimeout(kbT); requestAnimationFrame(() => inSight()); kbT = setTimeout(() => inSight(), 350); });
+  if (VV) VV.addEventListener('resize', () => inSight());
+  addEventListener('resize', () => inSight());
+  /* the words beside the button, kept in both tongues so a switch rewrites them */
+  let msg = null;
+  const say = (m, quiet) => { msg = m; said.textContent = m ? L(m[0], m[1]) : ''; said.classList.toggle('ok', !!(m && m[2])); if (m && !quiet) soon(); };
+  /* a quiet line under a greyed Next saying what is missing: once the reader has tried to go on, or has written in a field and left it */
+  let tried = false; const touched = new Set(), typed = new Set();
+  const missing = () => {
+    if (at === 0) return !need() && (tried || touched.has('needs')) ? ['Tick at least one.', '请至少选一项。'] : null;
+    if (at !== 3) return null;
+    const n = !field('name').value.trim() && (tried || touched.has('name')), m = !EMAIL.test(field('email').value.trim()) && (tried || touched.has('email'));
+    return n && m ? ['Your name and an email we can answer, please.', '请留下你的名字，和一个我们能回信的电子邮件地址。'] : n ? ['Your name, please.', '请留下你的名字。'] : m ? ['An email we can answer, please.', '请留下一个我们能回信的电子邮件地址。'] : null;
+  };
+  const hint = quiet => { const m = sent ? null : missing(), w = m ? L(m[0], m[1]) : ''; if (why.textContent === w) return; why.textContent = w; why.hidden = !w; if (w && !quiet) soon(); };
+  /* Next is greyed with aria-disabled, not disabled, so a press (or Enter) still reaches it and can be answered with the line */
+  const gate = quiet => { if (ready()) next.removeAttribute('aria-disabled'); else next.setAttribute('aria-disabled', 'true'); hint(quiet); };
+  /* sent: the thanks with the day it went, and Write another; it stays so for the visit, a reload or the sheet opened again */
+  let sentInfo = null;
+  const day = (iso, z) => new Date(iso).toLocaleDateString(z ? 'zh-CN' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const paintSent = () => { const d = sentInfo;
+    say([`Sent on ${day(d.on)}. Thank you. We’ll write back to you ${d.reply ? 'by ' + d.reply : 'within two working days'}.`, `已于${day(d.on, 1)}发出。谢谢你。我们会在两个工作日内给你回信。`, true], true);
+    f.querySelectorAll('input,textarea').forEach(x => x.disabled = true); next.hidden = true; again.hidden = false; back.hidden = true; why.textContent = ''; why.hidden = true; };
+  /* each new step: the sheet back to its top, and the focus on its question (on a computer, on its first field, as before, so typing can begin) */
+  const show = (i, fresh) => {
+    if (i !== at || fresh) tried = false;
     at = i; steps.forEach((s, k) => s.hidden = k !== i); back.hidden = i === 0 || sent; count.textContent = `${i + 1} / ${steps.length}`;
-    label(); next.disabled = !ready(); said.textContent = '';
-    const first = steps[i].querySelector('input:checked, input:not([type=radio]):not([tabindex="-1"]), textarea, input[type=radio]'); if (first && matchMedia('(hover:hover)').matches) first.focus({ preventScroll: true });
+    if (sent) paintSent(); else { label(); next.hidden = false; again.hidden = true; say(null); gate(true); }
+    keep();
+    if (!sheet.classList.contains('open')) return;
+    sheet.scrollTop = 0;
+    const q = steps[i].querySelector('.b-q'), first = steps[i].querySelector('input:checked, input:not([type=radio]):not([tabindex="-1"]), textarea, input[type=radio]');
+    const toField = !sent && first && hover.matches; if (toField) first.focus({ preventScroll: true });
+    if (!toField || document.activeElement !== first) q.focus({ preventScroll: true });
   };
   const price = () => { const ks = needs().map(x => x.dataset.k), p = f.querySelector('.b-price'); p.hidden = !ks.length;
     p.querySelectorAll('[data-for]').forEach(d => { d.hidden = !d.dataset.for.split(' ').some(k => ks.includes(k)); }); };
+  /* what was kept, put back as the page opens */
+  const bring = () => { const v = stored(KEPT); if (!v) return 0;
+    [...f.elements].forEach(x => { if (!x.name || x.name === 'company' || !(x.name in v)) return;
+      if (x.type === 'checkbox') x.checked = [].concat(v[x.name]).includes(x.value); else if (x.type === 'radio') x.checked = v[x.name] === x.value; else x.value = String(v[x.name]); });
+    price(); f.querySelector('.b-other').hidden = v.kind !== 'other';
+    return Math.max(0, Math.min(steps.length - 1, v.at | 0)); };
   f.addEventListener('change', e => {
-    if (e.target.name === 'needs') price();
+    if (e.target.name === 'needs') { price(); touched.add('needs'); }
     if (e.target.name === 'kind') { const o = f.querySelector('.b-other'); o.hidden = e.target.value !== 'other'; if (!o.hidden) o.querySelector('input').focus(); }
-    next.disabled = !ready();
+    gate(); keep();
   });
-  f.addEventListener('input', () => { next.disabled = !ready(); });
+  f.addEventListener('input', e => { if (e.target.name) typed.add(e.target.name); gate(); keep(); });
+  f.addEventListener('focusout', e => { const n = e.target.name; if ((n === 'name' || n === 'email') && typed.has(n)) { touched.add(n); gate(); } });
   back.addEventListener('click', e => { e.preventDefault(); if (at > 0) show(at - 1); });
   f.addEventListener('submit', async e => {
-    e.preventDefault(); if (sent || !ready()) return;
+    e.preventDefault(); if (sent || next.disabled) return;
+    if (!ready()) { tried = true; hint(); return; }
     if (at < steps.length - 1) { show(at + 1); return; }
     const v = Object.fromEntries(new FormData(f));
     const kind = v.kind === 'other' ? (v.kindOther || '').trim() : (v.kind || '');
     const list = needs().map(x => x.value).join(', ');
     const words = [`Needs: ${list}.`, (v.words || '').trim()].filter(Boolean).join('\n\n');
     const body = { name: v.name.trim(), email: v.email.trim(), place: v.place, kind, website: v.website, words, whenby: v.whenby, company: v.company, needs: list };
-    next.disabled = true; said.textContent = L('Sending…', '发送中……');
+    next.disabled = true; say(['Sending…', '发送中……']);
     try {
       const r = await fetch(API + '/api/begin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(j.error || 'not sent');
-      sent = true; f.querySelectorAll('input,textarea').forEach(x => x.disabled = true); back.hidden = true;
-      next.innerHTML = L('Sent', '已发送'); next.dataset.enHtml = 'Sent'; next.dataset.zh = '已发送'; said.classList.add('ok');
-      said.textContent = L(`Thank you. We’ll write back to you by ${j.reply || 'two working days from now'}.`, '谢谢你。我们会在两个工作日内给你回信。');
-    } catch (err) { said.textContent = L(`Not sent (${err.message}). Please try again in a moment.`, '没有发出。请稍后再试。'); next.disabled = false; }
+      if (!r.ok) { const e = new Error(j.error || 'not sent'); e.said = j.error || ''; throw e; }
+      sent = true; sentInfo = { on: new Date().toISOString(), reply: j.reply || '' }; store(SENT, sentInfo);
+      next.disabled = false; paintSent(); steps[at].querySelector('.b-q').focus({ preventScroll: true }); inSight(true);
+    } catch (err) {
+      /* the failure in plain words, with nothing technical; what was written stays. There is no public email address yet:
+         once Daniel gives one, it can be offered here as another way to write to us */
+      /* the studio's own plain answers are kept, with their Chinese: five a day already written, or a name and email missing (Begin, 2026-12-09) */
+      const OWN = { 'We have your words already. We will write back.': '你的话我们已经收到了。我们会给你回信。',
+        'Leave your name and an email we can write to.': '请留下你的名字，和一个我们能回信的电子邮件地址。' };
+      if (err.said && OWN[err.said]) say([err.said, OWN[err.said]]);
+      else say(['Not sent. Please try again in a moment. What you wrote is kept here.', '没有发出。请稍后再试。你写的内容都还在这里。']);
+      next.disabled = false;
+    }
   });
+  /* Write another: the form cleared, what was kept let go, and the first step again */
+  again.addEventListener('click', () => {
+    sent = false; sentInfo = null; store(SENT, null); store(KEPT, null);
+    f.reset(); f.querySelectorAll('input,textarea').forEach(x => x.disabled = false); f.querySelector('.b-other').hidden = true; price();
+    touched.clear(); typed.clear(); show(0, true);
+  });
+  new MutationObserver(() => { if (msg) said.textContent = L(msg[0], msg[1]); hint(true); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-open="begin-sheet"]')) setTimeout(() => show(at), 30); });
   document.addEventListener('keydown', e => { const c = e.target.closest && e.target.closest('.pile .plus'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); } });
-  show(0);
+  sentInfo = stored(SENT); let a = bring(); if (a > 0 && !need()) a = 0;
+  if (sentInfo) { sent = true; a = steps.length - 1; }
+  show(a, true);
 })();
 </script>
 <style id="panel-reel">
@@ -1257,6 +1410,7 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   }, { passive: false });
   addEventListener('keydown', e => {
     const p = open(); if (!p || e.target.closest('input,textarea,select,[contenteditable]')) return;
+    if (e.key === ' ' && e.target.closest('button,[role=button]')) return;   /* (Begin, 2026-12-09) a space on [ X ] presses it */
     const dir = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (!dir) return;
     if (busy || turn(p, dir, true, e.key.startsWith('Arrow') ? 40 : innerHeight * .9)) e.preventDefault();
   });
