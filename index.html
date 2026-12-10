@@ -106,7 +106,7 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 /* (Aa, 2026-12-09, his idea) the language, the type size and the light behind one button at the foot's right: a hover shows them (a tap on a
    touch screen, a press of Enter), rising above it; About stands at the top right, where the language was */
 .prefs{position:relative;display:flex}
-/* (batch 1, 2026-12-09) Begin in the foot, one press from anywhere: on every device, before Client sign-in (one way to begin, his yes, 2026-12-09) */
+/* (batch 1, 2026-12-09) Begin in the foot, one press from anywhere: on every device, before Sign in (once Client sign-in; one way to begin, his yes, 2026-12-09) */
 .prefs-btn{font:inherit;font-weight:500;line-height:1.1;padding:.4rem .5rem;border:.1rem solid var(--grey);background:none;color:var(--ink);cursor:pointer}
 .prefs-menu{position:absolute;right:0;bottom:calc(100% + .6rem);display:flex;flex-direction:column;align-items:flex-end;gap:.6rem;padding:.6rem;background:var(--paper);border:1px solid var(--hair);opacity:0;visibility:hidden;transform:translateY(.3rem);transition:opacity .18s,transform .18s,visibility 0s .18s}
 .prefs.on .prefs-menu{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
@@ -470,12 +470,33 @@ button.button{margin:0;border-radius:0;-webkit-appearance:none;appearance:none;f
 .reel-mark.down{bottom:4.2rem}.reel-mark.up{top:.8rem}
 /* (contents, 2026-12-09, his pick A) the chapters listed in the empty right sixth (the chapters' words end at five sixths), level with a chapter's number: the one you are on in ink,
    the rest grey; a click glides there, and 1 to 6 do the same. On a computer only, and not on the first screen with the pictures */
-.reel-toc{position:fixed;left:calc(1rem + (100vw - 2rem) / 6 * 5 + 1.6rem);top:22vh;z-index:6;width:calc((100vw - 2rem) / 6 - 1.6rem);margin:0;padding:0;list-style:none;opacity:0;pointer-events:none;transition:opacity .4s}
+/* (the page's lines, his word 2026-12-09: "hide like Eikona's does, with lines standing in for each section, opening when hovering"; and then,
+   of the lines in the middle of the empty column, "a very awkward placement. Think again") at the window's right edge, halfway down, as Eikona's
+   guide stands on its rail's line: a short line for each part of the page, the opening's included; those read in ink, the one you are in in ink
+   and longer, those ahead grey. A hand on them opens them a step apart from the foot up, each name and number reaching in from the edge on the
+   page's paper; a press glides there. The studio's pages carry the same (account/reel.css) */
+.reel-toc{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:6;display:block;margin:0;padding:.8rem .5rem .8rem .9rem;list-style:none;opacity:0;pointer-events:none;
+  background:transparent;border:1px solid transparent;border-right:0;transition:opacity .4s,background-color .3s,border-color .3s}
 .reel-toc.on{opacity:1;pointer-events:auto}
-.reel-toc li{margin:0 0 .35rem}
-.reel-toc button{display:grid;grid-template-columns:2.2em 1fr;width:100%;padding:0;border:0;background:none;color:var(--grey);font:inherit;font-size:var(--reading);line-height:1.3;text-align:left;cursor:pointer;transition:color .2s}
-.reel-toc button > span:first-child{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.reel-toc button:hover,.reel-toc button[aria-current="true"]{color:var(--ink)}
+.reel-toc.open{background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(1.2rem);backdrop-filter:blur(1.2rem);border-color:var(--hair)}
+.reel-toc li{display:block;position:relative;height:6px;margin:0;padding:0;list-style:none;transition:height .32s cubic-bezier(.32,.72,0,1) var(--d-shut,0s)}
+.reel-toc.open li{height:var(--h);transition:height .38s cubic-bezier(.32,.72,0,1) var(--d-open,0s)}
+.reel-toc button{display:flex;justify-content:flex-end;align-items:flex-start;margin-left:auto;padding:0;border:0;background:none;color:var(--grey);font:inherit;font-size:var(--reading);line-height:1.3;text-align:right;cursor:pointer;transition:color .2s}
+.reel-toc:not(.open) button{pointer-events:none}
+/* each line's place is 24px wide and the line keeps to its right, so the one you are in grows leftward and names and numbers stay in one column */
+.reel-toc .tick{display:block;flex:none;position:relative;width:24px;height:1px;margin:.65em 0 0 .9rem}
+.reel-toc:not(.open) .tick{margin-left:0}
+.reel-toc .tick::after{content:"";position:absolute;right:0;top:0;width:14px;height:1px;background:var(--grey);transition:width .2s cubic-bezier(.4,0,.2,1),background-color .2s}
+.reel-toc li.read .tick::after,.reel-toc button:hover .tick::after{background:var(--ink)}
+.reel-toc button[aria-current] .tick::after{background:var(--ink);width:24px}
+.reel-toc:not(.open) button > span{display:none}
+.reel-toc.open button > span{animation:reel-toc-in .3s ease-out both;animation-delay:calc(var(--d-open,0s) + .12s)}
+.reel-toc button > span:first-child{max-width:min(21rem,40vw);text-wrap:balance}
+.reel-toc button > span:nth-child(2){font-family:var(--mono);font-variant-numeric:tabular-nums;width:2.1em;text-align:right;flex:none}
+.reel-toc button:hover,.reel-toc button[aria-current]{color:var(--ink)}
+.reel-toc button:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+@keyframes reel-toc-in{from{opacity:0;transform:translateY(-.15em)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.reel-toc,.reel-toc li,.reel-toc .tick::after{transition:none!important}.reel-toc.open button > span{animation:none}}
 @media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){.reel-toc{display:none}}
 .reel-mark.on.nudge.down svg{animation:nudge-d .6s cubic-bezier(.3,0,.2,1)}.reel-mark.on.nudge.up svg{animation:nudge-u .6s cubic-bezier(.3,0,.2,1)}
 @keyframes nudge-d{50%{transform:translateY(.35rem)}}@keyframes nudge-u{50%{transform:translateY(-.35rem)}}
@@ -549,6 +570,17 @@ html.sheet-open{overflow:hidden}
 @media (hover:none) and (pointer:coarse) and (min-width:768px) and (max-width:1199px){html{font-size:calc(12px * var(--reader))}}
 /* held sideways (a phone turned, a tablet lying down): the three screens side by side, the foot on one line, so the first screen holds them all above it;
    a live site in a computer's shape, as wide as the window's height allows, since a phone's shape would be a sliver */
+/* (batch 3) on a narrow phone, in Chinese or at A+, each price under its label, so neither column is squeezed */
+@media (max-width:440px){
+  html:lang(zh) dl.price-rows,html.reader-big dl.price-rows{grid-template-columns:1fr}
+  html:lang(zh) dl.price-rows dt,html.reader-big dl.price-rows dt{border-bottom:0;padding-bottom:0}
+}
+/* (batch 3) a tablet held upright: the three pictures side by side, as on a computer, so the opening words are on the first screen */
+@media (hover:none) and (pointer:coarse) and (min-width:600px) and (max-width:1199px) and (orientation:portrait){
+  .pile{flex-direction:row;align-items:flex-start;gap:1.4rem}
+  .pile figure{flex:1 1 0;min-width:0}
+  .index{min-height:0}   /* the opening words follow the pictures, on the first screen */
+}
 @media (hover:none) and (pointer:coarse) and (min-width:560px) and (max-width:1199px) and (orientation:landscape){
   .pile{flex-direction:row;align-items:flex-start;gap:1.4rem}
   .pile figure{flex:1 1 0;min-width:0}
@@ -597,6 +629,33 @@ html.sheet-open{overflow:hidden}
   .prefs .prefs-menu{gap:0;padding:0}
   .prefs .prefs-menu > * > button{min-width:44px;height:44px}
   .prefs .prefs-menu > * > button::before{content:none}
+}
+</style>
+<style id="spread-B">
+/* (balance, direction B: a spread, his pick 2026-12-09; draft 2026-12-09, his "we don't need the text leaning left… design for balance")
+   On a computer each chapter is an open book across the page's grid of sixths: a sixth of margin each side, so both margins are equal and the
+   chapter's middle is the window's middle; the left side one sixth (the number and the heading, the heavy type on the narrow side), the right side
+   three sixths (the lead, then the list, the table, the kinds, the link), its first line on the heading's first line. Phones and touch tablets as before */
+@media (min-width:768px) and (hover:hover) and (pointer:fine){
+  .reel .card{display:grid;grid-template-columns:1fr 1fr 3fr 1fr;grid-auto-rows:auto;align-content:start;align-items:start}
+  .reel .card > *{grid-column:3;margin-left:0;max-width:none;min-width:0}
+  /* the number over its heading, at the left side's edge; it holds the first row on both sides, so the right side starts at the heading */
+  .reel .card > .c-no{grid-column:2 / 4;grid-row:1}
+  .reel .card > .c-h{grid-column:2;grid-row:2 / span 12;margin:0;padding-right:1.6rem;text-wrap:balance}
+  .reel .card > .c-h + *{margin-top:0}
+  /* at A+ the three kinds side by side take the whole spread, under the heading and the lead: on the right side alone their columns grow
+     too long for 01 to fit its screen, as it did before */
+  html.reader-big .reel .card > .c-tiers{grid-column:2 / 4}
+  .reel .card > .c-h{margin-bottom:2rem}
+  html:lang(zh) .reel .card > .c-h{word-break:keep-all}   /* a Chinese heading breaks after its commas, never inside a word (印刷) */
+  .reel .c-lead{max-width:none}
+  .reel .c-sub,.reel .c-list,.reel .c-prices{max-width:none}
+  .reel .card > .c-sub,.reel .card > .c-lead,.reel .c-list li,.reel .c-tiers p{text-wrap:pretty}   /* no word left alone on a last line */
+  /* the opening, the spread's title page: its statement across both sides, under the line of who we are; its sentence on the right side */
+  .reel .card > .c-no + .c-lead{grid-column:2 / 4;margin-top:0}
+  /* (a separate choice, for his word) the contents, opened, stay inside the right margin: a long name takes two lines, so the open list
+     no longer covers the right side's words. Without this rule the open list is 22% of the window wide and covers the ends of their lines */
+  .reel-toc button > span:first-child{max-width:calc((100vw - 2rem) / 6 - 5.2rem - 25px)}
 }
 </style>
 </head>
@@ -711,7 +770,7 @@ html.sheet-open{overflow:hidden}
 
 <footer class="foot">
   <!-- (Begin, 2026-12-09) About a button, as "Begin →" on its card -->
-  <div class="btns"><button type="button" class="button foot-begin" data-open="begin-sheet" data-zh="开始">Begin</button><a class="button" href="https://studio.stoapress.workers.dev/sign-in" data-zh="客户登录">Client sign-in</a></div>
+  <div class="btns"><button type="button" class="button foot-begin" data-open="begin-sheet" data-zh="开始">Begin</button><a class="button" href="https://studio.stoapress.workers.dev/sign-in" data-zh="登录">Sign in</a></div>
   <div class="tools"><div class="prefs"><button type="button" class="prefs-btn" aria-expanded="false" aria-label="Language, type size and light" data-zh-label="语言、字号与明暗">Aa</button><div class="prefs-menu"><div class="tongue"><button type="button" class="en on">EN</button><button type="button" class="zh">中文</button></div><div class="reader-size" role="group" aria-label="Type size" data-zh-label="字号"><button type="button" data-z=".9" title="Smaller type" aria-pressed="false">A−</button><button type="button" data-z="1" title="Type as set" aria-pressed="true" class="on">A</button><button type="button" data-z="1.18" title="Larger type" aria-pressed="false">A+</button></div><div class="light-switch" role="radiogroup" aria-label="Light"><button type="button" data-theme-set="dark" role="radio" aria-checked="false" aria-label="Night" title="Night"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M13.2 10.4A5.6 5.6 0 0 1 5.6 2.8a5.6 5.6 0 1 0 7.6 7.6z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></button><button type="button" data-theme-set="light" role="radio" aria-checked="false" aria-label="Day" title="Day"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 1.2v1.8M8 13v1.8M1.2 8H3M13 8h1.8M3.2 3.2l1.3 1.3M11.5 11.5l1.3 1.3M3.2 12.8l1.3-1.3M11.5 4.5l1.3-1.3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" data-theme-set="system" role="radio" aria-checked="true" aria-label="Same as the computer" title="Same as the computer" class="on"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1.8" y="2.6" width="12.4" height="8.4" rx=".6" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5.6 14h4.8M8 11v3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button></div></div></div></div>
 </footer>
 
@@ -791,12 +850,12 @@ html.sheet-open{overflow:hidden}
     <hr>
     <div class="two">
       <div data-zh="© <span data-year>2026</span><br>Stoa<br>一家新的出版社<br>温哥华">© <span data-year>2026</span><br>Stoa<br>A New Press<br>Vancouver</div>
-      <div class="prose"><div class="pg"><div class="fns"><div class="fn" data-n="1" data-zh="<span class=n>1</span>《箴言》9:1，武加大拉丁文译本，引自 Henry Corbin，<i>Temple and Contemplation</i>（Routledge &amp; Kegan Paul，1986），注96：“智慧建造房屋，凿成七根柱子”（和合本）。"><span class=n>1</span>Proverbs 9:1 in the Vulgate, as quoted by Henry Corbin, <i>Temple and Contemplation</i> (Routledge &amp; Kegan Paul, 1986), n. 96: &ldquo;Wisdom hath builded her house, she hath hewn out her seven pillars&rdquo; (King James Version).</div></div><div class="para epi" data-zh="<i>Sapientia aedificavit sibi domum, excidit columnas septem.</i><sup tabindex=0>1</sup>"><i>Sapientia aedificavit sibi domum, excidit columnas septem.</i><sup tabindex=0>1</sup></div></div><div class="pg"><div class="fns"><div class="fn" data-n="2" data-zh="<span class=n>2</span>雅典集市的柱廊：阿塔罗斯柱廊里排满商铺；彩绘柱廊挂着波利格诺托斯和米孔的画（保萨尼亚斯，《希腊志》1.15）；宙斯·埃琉忒里俄斯柱廊立在这位神的圣域里（保萨尼亚斯，1.3）；芝诺在彩绘柱廊授课（见注3）。参见 John M. Camp, <i>The Athenian Agora</i>（Thames &amp; Hudson，1986）。"><span class=n>2</span>The stoas of the Athenian agora: shops lined the Stoa of Attalos; the Painted Stoa hung pictures by Polygnotus and Mikon (Pausanias, <i>Description of Greece</i> 1.15); the Stoa of Zeus Eleutherios stood in the god&rsquo;s sanctuary (Pausanias 1.3); Zeno taught in the Painted Stoa (note 3). See John M. Camp, <i>The Athenian Agora</i> (Thames &amp; Hudson, 1986).</div></div><div class="para" data-zh="斯多亚是一道门廊，一排柱子撑起的长廊顶，向古希腊的集市敞开；商人在那里买卖，画家挂出画作，人们敬拜，教师授课：<sup tabindex=0>2</sup>一座城为它要展示的一切所搭起的舞台。">A stoa was a portico, a long roof on pillars open to a Greek marketplace, where merchants sold, painters hung their pictures, people worshipped and teachers taught:<sup tabindex=0>2</sup> the stage a city set for whatever it had to show.</div></div><div class="pg"><div class="fns"><div class="fn" data-n="3" data-zh="<span class=n>3</span>第欧根尼·拉尔修，《名哲言行录》7.2–5，C. D. Yonge 英译（Bohn，1853），第259–261页。"><span class=n>3</span>Diogenes La&euml;rtius, <i>Lives of Eminent Philosophers</i> 7.2&ndash;5, tr. C. D. Yonge (Bohn, 1853), pp. 259&ndash;61.</div></div><div class="para" data-zh="斯多亚学派的名字就来自一道门廊。芝诺是贩卖紫色染料的商人，在雅典附近遇上船难，在一个书摊旁找到了哲学，后来在彩绘柱廊里、在画作之间授课。<sup tabindex=0>3</sup>">The Stoics took their name from one. Zeno, a trader in purple dye, was shipwrecked near Athens, found philosophy at a bookseller&rsquo;s stall, and taught in the Painted Stoa among its pictures.<sup tabindex=0>3</sup></div></div><div class="pg"><div class="fns"><div class="fn" data-n="4" data-zh="<span class=n>4</span>瓦尔特·本雅明，《拱廊计划》，Howard Eiland、Kevin McLaughlin 英译（Harvard，1999），第3页，引自1852年的《巴黎图解指南》；又见卷宗 A，[A1,1]。"><span class=n>4</span>Walter Benjamin, <i>The Arcades Project</i>, tr. Howard Eiland and Kevin McLaughlin (Harvard, 1999), p. 3, quoting an <i>Illustrated Guide to Paris</i> of 1852; again in Convolute A, [A1,1].</div><div class="fn" data-n="5" data-zh="<span class=n>5</span>本雅明，《单行道》（1928），〈加油站〉，Edmund Jephcott 英译，引自 Robin Kinross 为《新文字设计》所写的〈英文版导言〉（见注7），第 xv 页，出自 <i>Einbahnstra&szlig;e</i>（柏林：Rowohlt，1928），第7页。"><span class=n>5</span>Benjamin, <i>One-Way Street</i> (1928), &ldquo;Filling Station,&rdquo; tr. Edmund Jephcott, as quoted by Robin Kinross in his &ldquo;Introduction to the English-Language Edition&rdquo; of <i>The New Typography</i> (note 7), p. xv, citing <i>Einbahnstra&szlig;e</i> (Berlin: Rowohlt, 1928), p. 7.</div><div class="fn" data-n="6" data-zh="<span class=n>6</span>本雅明，〈机械复制时代的艺术作品〉（1936），第十节，谈报纸的读者来信，Harry Zohn 英译，收于 <i>Illuminations</i>（Schocken，1968）；同样的想法见〈作为生产者的作者〉（1934）。"><span class=n>6</span>Benjamin, &ldquo;The Work of Art in the Age of Mechanical Reproduction&rdquo; (1936), section X, on the letters to the editor, tr. Harry Zohn, in <i>Illuminations</i> (Schocken, 1968); the same thought in &ldquo;The Author as Producer&rdquo; (1934).</div><div class="fn" data-n="7" data-zh="<span class=n>7</span>扬·契肖尔德，<i>Die neue Typographie</i>（柏林：Bildungsverband der Deutschen Buchdrucker，即德国印刷工会的教育协会，1928）；<i>The New Typography</i>，Ruari McLean 英译（University of California Press，1995），“主要字体设计类别”，第109–217页：商业信笺、明信片、广告品（包括传单）、字体海报、报纸和新书。"><span class=n>7</span>Jan Tschichold, <i>Die neue Typographie</i> (Berlin: Bildungsverband der Deutschen Buchdrucker, 1928), the educational society of the printing-trade union; <i>The New Typography</i>, tr. Ruari McLean (University of California Press, 1995), its &ldquo;Principal Typographic Categories,&rdquo; pp. 109&ndash;217: the business letterhead, the postcard, advertising matter with leaflets among it, the typo-poster, the newspaper and the new book.</div></div><div class="para" data-zh="瓦尔特·本雅明在巴黎的拱廊里重新找到了它：玻璃顶的通道，两旁排满商店，每一条都是“一个微缩的世界”。<sup tabindex=0>4</sup>他看到文字在“传单、小册子、文章和海报”中发挥作用，<sup tabindex=0>5</sup>也看到，自从报纸刊登读者来信，人人都能发表：读者“随时准备成为作者”。<sup tabindex=0>6</sup>1928年，扬·契肖尔德的《新文字设计》为这些形式定下了现代的字体。<sup tabindex=0>7</sup>">Walter Benjamin found it again in the arcades of Paris, glass-roofed passages lined with shops, each &ldquo;a world in miniature.&rdquo;<sup tabindex=0>4</sup> He saw writing do its work in &ldquo;leaflets, brochures, articles, and posters,&rdquo;<sup tabindex=0>5</sup> and saw that once newspapers printed their readers&rsquo; letters, anyone could publish: the reader was &ldquo;ready to turn into a writer.&rdquo;<sup tabindex=0>6</sup> In 1928 Jan Tschichold&rsquo;s <i>The New Typography</i> gave those forms their modern type.<sup tabindex=0>7</sup></div></div><div class="pg"><div class="fns"><div class="fn" data-n="8" data-zh="<span class=n>8</span>关于出版社何以是现代的：Robin Kinross，<i>Modern Typography: An Essay in Critical History</i>，第二版（Hyphen，2004），第15–16页，印刷“随着关于自身的知识的传播而成为现代的”；把现代性看作“对实践的讨论、描述与整理”，第19页。"><span class=n>8</span>On what makes a press modern: Robin Kinross, <i>Modern Typography: An Essay in Critical History</i>, 2nd ed. (Hyphen, 2004), pp. 15&ndash;16, where printing &ldquo;becomes modern with the spreading of knowledge about itself&rdquo;; modernity as &ldquo;the discussion, description and ordering of practice,&rdquo; p. 19.</div></div><div class="para" data-zh="Stoa 重新立起那些柱子，为那些通过自己的事业建立群体、并愿意属于一个更大群体的商家而设。<sup tabindex=0>8</sup>我们设计你的名称和标志，建造并照看你的网站，也印刷、出版你所写的东西。你的网站用你自己的域名和名字，立在我们做的其他网站旁边：公司挨着咖啡馆，学校挨着画家。在网上市场里，你只是千万条商品中的一条，套着它的模板；在这里，每一家在柱子之间都有自己的位置，它们共用的设计语言，说出了这个整体的品格。你的消息和活动，也会和他们的一起出现在我们的首页上；来看别家的人，也会找到你。">Stoa raises those pillars again, for businesses that build a community through their work and want to belong to a wider one.<sup tabindex=0>8</sup> We design your name and logo, build and look after your site, and print and publish what you write. Your site stands at your own web address, under your own name, beside the others we make: a firm beside a café, a school beside a painter. A marketplace makes you one listing among thousands, in its template; here each has its own place between the pillars, and the design language they share speaks for the character of the whole. Your news and events reach our front page beside theirs, so people who come for another business find yours too.</div></div><div class="pg"><div class="fns"><div class="fn" data-n="9" data-zh="<span class=n>9</span>瓦尔特·格罗皮乌斯，<i>Programm des Staatlichen Bauhauses in Weimar</i>（1919年4月）的第一句：“一切造型活动的最终目的是建筑”，常译作“完整的建筑是视觉艺术的最终目的”。全文引于 Renato De Fusco，<i>Hist&oacute;ria da arte contempor&acirc;nea</i>（葡萄牙文），第264页。"><span class=n>9</span>Walter Gropius, <i>Programm des Staatlichen Bauhauses in Weimar</i> (April 1919), its first line: &ldquo;the final aim of all shaping work is the building,&rdquo; often rendered &ldquo;the complete building is the final aim of the visual arts.&rdquo; Quoted in full in Renato De Fusco, <i>Hist&oacute;ria da arte contempor&acirc;nea</i> (in Portuguese), p. 264.</div></div><div class="para epi" data-zh="<i>Das Endziel aller bildnerischen T&auml;tigkeit ist der Bau!</i><sup tabindex=0>9</sup>"><i>Das Endziel aller bildnerischen T&auml;tigkeit ist der Bau!</i><sup tabindex=0>9</sup></div></div><div class="pg"><div class="fns"><div class="fn" data-n="10" data-zh="<span class=n>10</span>约翰·卡斯韦尔，<i>Coptic Tattoo Designs</i>（贝鲁特，1958），第89号，“A Lion”；又见第19 A号关于狮子的说明，狮子是“圣马可的标志，传统上认为他是埃及科普特教会的创立者”。"><span class=n>10</span>John Carswell, <i>Coptic Tattoo Designs</i> (Beirut, 1958), no. 89, &ldquo;A Lion,&rdquo; and the note on lions at no. 19 A, where the lion is &ldquo;the emblem of St. Mark, traditionally the founder of the Coptic Church in Egypt.&rdquo;</div></div><div class="para" data-zh="我们的门上立着我们的标志：一头狮子，取自拉祖克家族的一块木刻版，收在约翰·卡斯韦尔的《科普特纹身图案》中，编号89。它向右走，抬起一只前腿。这是圣马可的狮子；马可创立了亚历山大的教会。<sup tabindex=0>10</sup>">Over our door stands our mark, a lion from one of the Razzouk family&rsquo;s wood-blocks, printed as no. 89 in John Carswell&rsquo;s <i>Coptic Tattoo Designs</i>. It walks to the right, one foreleg raised. It is the lion of St Mark, who founded the church of Alexandria.<sup tabindex=0>10</sup></div></div><div class="pg"><div class="fns"><div class="fn" data-n="11" data-zh="<span class=n>11</span>威尼斯市政府（Comune di Venezia），“Il leone di San Marco”。宫殿的拱廊和它的大门纸门（Porta della Carta，乔瓦尼与巴尔托洛梅奥·邦，1438–1442）：威尼斯市立博物馆基金会（Fondazione Musei Civici di Venezia），<i>Palazzo Ducale</i> 导览。门上，总督弗朗切斯科·福斯卡里跪在狮子面前；这组雕像是1885年的复制品，原作毁于1797年。国家的印玺 <i>sigillum Sancti Marci</i>：“Mamluk Lions and Venetian Lions, 1260–1261”，<i>Electronic Journal of Oriental Studies</i>。阿尔杜斯和他的袖珍本（第一部是1501年的维吉尔）：Martin Lowry，<i>The World of Aldus Manutius</i>（Blackwell，1979）。"><span class=n>11</span>Comune di Venezia, &ldquo;Il leone di San Marco.&rdquo; The palace&rsquo;s arcade and its gate, the Porta della Carta (Giovanni and Bartolomeo Bon, 1438&ndash;42): Fondazione Musei Civici di Venezia, <i>Palazzo Ducale</i> guide. Over the gate, Doge Francesco Foscari kneels before the lion; the group is a copy of 1885, the original destroyed in 1797. The state&rsquo;s seal, the <i>sigillum Sancti Marci</i>: &ldquo;Mamluk Lions and Venetian Lions, 1260&ndash;1261,&rdquo; <i>Electronic Journal of Oriental Studies</i>. Aldus and his pocket editions (the first, a Virgil, in 1501): Martin Lowry, <i>The World of Aldus Manutius</i> (Blackwell, 1979).</div></div><div class="para" data-zh="威尼斯也认了这头狮子。传说马可曾在潟湖遇上船难，正如芝诺在雅典附近一样；一位天使向他问候：<i>Pax tibi, Marce, evangelista meus</i>，愿你平安，马可，我的福音使者；你的身体将安息于此。828年，威尼斯商人把他的遗体从亚历山大运到那里，这句话也就写上了狮子手中打开的书。共和国把狮子立在宫殿的门上，那座宫殿以一道柱廊面向广场；又把它压印在纸和蜡上，使公文成为真凭。印刷术传来后，威尼斯成了印刷业最早的重镇：阿尔杜斯·马努蒂乌斯在1490年代于此开设印刷所，把古典著作印成可以随身携带的小书。<sup tabindex=0>11</sup>">Venice took the same lion. The story goes that Mark was once shipwrecked in the lagoon, as Zeno was near Athens, and an angel greeted him: <i>Pax tibi, Marce, evangelista meus</i>, peace to you, Mark, my evangelist; here your body shall rest. In 828 Venetian merchants carried his body there from Alexandria, and the words went onto the lion&rsquo;s open book. The Republic set the lion over the door of its palace, which meets the square with a portico, and pressed it into paper and wax to make its documents true. When printing came, Venice became its first great city: Aldus Manutius set up his press there in the 1490s, and sent the classics out in books small enough to carry.<sup tabindex=0>11</sup></div></div><div class="pg"><div class="fns"><div class="fn" data-n="12" data-zh="<span class=n>12</span>Online Etymology Dictionary，“lionize”条：<i>lion</i> 作此义始见于1715年，动词始见于1809年（沃尔特·司各特）。"><span class=n>12</span>Online Etymology Dictionary, &ldquo;lionize&rdquo;: <i>lion</i> in this sense from 1715, the verb from 1809 (Walter Scott).</div><div class="fn" data-n="13" data-zh="<span class=n>13</span>第欧根尼·拉尔修，《名哲言行录》7.5–6、7.10–11，C. D. Yonge 英译（Bohn，1853），第261–263页。这道法令只见于第欧根尼的记载，编目为 IG II&sup3; 1 980。"><span class=n>13</span>Diogenes La&euml;rtius, <i>Lives of Eminent Philosophers</i> 7.5&ndash;6, 7.10&ndash;11, tr. C. D. Yonge (Bohn, 1853), pp. 261&ndash;63. The decree survives only in Diogenes; it is catalogued as IG II&sup3; 1 980.</div></div><div class="para" data-zh="后来在英语里，“狮子”也指人人都想见的那个人，因为伦敦塔里养的狮子是每位来客都要被带去看的；把人当作这样的狮子，就叫 lionize。<sup tabindex=0>12</sup> 雅典就这样看待芝诺，尽管他在柱廊授课，正是为了避开人群。城邦把城墙的钥匙交给他，赠他金冠和铜像，并以公费为他修墓，好让众人知道，雅典人无论生前死后都尊敬好人。<sup tabindex=0>13</sup>">A lion was also, in time, the person everyone came to see, after the lions kept at the Tower of London, which every visitor was taken to see. To lionize someone is to make them that.<sup tabindex=0>12</sup> Athens lionized Zeno, though he taught in the Stoa to keep the crowds away. The city gave him the keys of its walls, a golden crown, a bronze statue and a tomb at public cost, so that all would know it &ldquo;honours good men both while they are living and after they are dead.&rdquo;<sup tabindex=0>13</sup></div></div><div class="pg"><div class="fns"><div class="fn" data-n="14" data-zh="<span class=n>14</span>塞涅卡，《道德书简》41.6–7，Richard M. Gummere 英译（Loeb，1917）。"><span class=n>14</span>Seneca, <i>Moral Letters to Lucilius</i> 41.6&ndash;7, tr. Richard M. Gummere (Loeb, 1917).</div></div><div class="para" data-zh="塞涅卡写过竞技场上的两头狮子：一头被驯服，鬃毛镀了金；一头保持天生的样子。观众偏爱后者。他说，称赞一个人，只该称赞真正属于他自己的东西。<sup tabindex=0>14</sup> 我们让你的作品成为人们专程来看的东西，不加镀金。">Seneca set two lions in the arena, one tamed with a gilded mane, the other as nature made it, and said the crowd favours the second: praise in anyone only what is their own.<sup tabindex=0>14</sup> We make your work the thing people come to see, without the gilding.</div></div></div>
+      <div class="prose"><div class="pg"><div class="fns"><div class="fn" data-n="1" data-zh="<span class=n>1</span>《箴言》9:1，武加大拉丁文译本，引自 Henry Corbin，<i>Temple and Contemplation</i>（Routledge &amp; Kegan Paul，1986），注96：“智慧建造房屋，凿成七根柱子”（和合本）。"><span class=n>1</span>Proverbs 9:1 in the Vulgate, as quoted by Henry Corbin, <i>Temple and Contemplation</i> (Routledge &amp; Kegan Paul, 1986), n. 96: &ldquo;Wisdom hath builded her house, she hath hewn out her seven pillars&rdquo; (King James Version).</div></div><div class="para epi" data-zh="<i>Sapientia aedificavit sibi domum, excidit columnas septem.</i><sup tabindex=0>1</sup>"><i>Sapientia aedificavit sibi domum, excidit columnas septem.</i><sup tabindex=0>1</sup></div></div><div class="pg"><div class="fns"><div class="fn" data-n="2" data-zh="<span class=n>2</span>雅典集市的柱廊：阿塔罗斯柱廊里排满商铺；彩绘柱廊挂着波利格诺托斯和米孔的画（保萨尼亚斯，《希腊志》1.15）；宙斯·埃琉忒里俄斯柱廊立在这位神的圣域里（保萨尼亚斯，1.3）；芝诺在彩绘柱廊授课（见注3）。参见 John M. Camp, <i>The Athenian Agora</i>（Thames &amp; Hudson，1986）。"><span class=n>2</span>The stoas of the Athenian agora: shops lined the Stoa of Attalos; the Painted Stoa hung pictures by Polygnotus and Mikon (Pausanias, <i>Description of Greece</i> 1.15); the Stoa of Zeus Eleutherios stood in the god&rsquo;s sanctuary (Pausanias 1.3); Zeno taught in the Painted Stoa (note 3). See John M. Camp, <i>The Athenian Agora</i> (Thames &amp; Hudson, 1986).</div></div><div class="para" data-zh="斯多亚是一道门廊，一排柱子撑起的长廊顶，向古希腊的集市敞开；商人在那里买卖，画家挂出画作，人们敬拜，教师授课：<sup tabindex=0>2</sup>一座城为它要展示的一切所搭起的舞台。Stoa 就是这样的舞台，为你和你的作品而设。">A stoa was a portico, a long roof on pillars open to a Greek marketplace, where merchants sold, painters hung their pictures, people worshipped and teachers taught:<sup tabindex=0>2</sup> the stage a city set for whatever it had to show. Stoa is that stage, for you and your work.</div></div><div class="pg"><div class="fns"><div class="fn" data-n="3" data-zh="<span class=n>3</span>第欧根尼·拉尔修，《名哲言行录》7.2–5，C. D. Yonge 英译（Bohn，1853），第259–261页。"><span class=n>3</span>Diogenes La&euml;rtius, <i>Lives of Eminent Philosophers</i> 7.2&ndash;5, tr. C. D. Yonge (Bohn, 1853), pp. 259&ndash;61.</div><div class="fn" data-n="4" data-zh="<span class=n>4</span>瓦尔特·本雅明，《拱廊计划》，Howard Eiland、Kevin McLaughlin 英译（Harvard，1999），第3页，引自1852年的《巴黎图解指南》；又见卷宗 A，[A1,1]。"><span class=n>4</span>Walter Benjamin, <i>The Arcades Project</i>, tr. Howard Eiland and Kevin McLaughlin (Harvard, 1999), p. 3, quoting an <i>Illustrated Guide to Paris</i> of 1852; again in Convolute A, [A1,1].</div><div class="fn" data-n="5" data-zh="<span class=n>5</span>本雅明，《单行道》（1928），〈加油站〉，Edmund Jephcott 英译，引自 Robin Kinross 为扬·契肖尔德《新文字设计》（Ruari McLean 英译，University of California Press，1995）所写的〈英文版导言〉，第 xv 页，出自 <i>Einbahnstraße</i>（柏林：Rowohlt，1928），第7页。"><span class=n>5</span>Benjamin, <i>One-Way Street</i> (1928), &ldquo;Filling Station,&rdquo; tr. Edmund Jephcott, as quoted by Robin Kinross in his &ldquo;Introduction to the English-Language Edition&rdquo; of Jan Tschichold&rsquo;s <i>The New Typography</i>, tr. Ruari McLean (University of California Press, 1995), p. xv, citing <i>Einbahnstra&szlig;e</i> (Berlin: Rowohlt, 1928), p. 7.</div><div class="fn" data-n="6" data-zh="<span class=n>6</span>本雅明，〈机械复制时代的艺术作品〉（1936），第十节，谈报纸的读者来信，Harry Zohn 英译，收于 <i>Illuminations</i>（Schocken，1968）；同样的想法见〈作为生产者的作者〉（1934）。"><span class=n>6</span>Benjamin, &ldquo;The Work of Art in the Age of Mechanical Reproduction&rdquo; (1936), section X, on the letters to the editor, tr. Harry Zohn, in <i>Illuminations</i> (Schocken, 1968); the same thought in &ldquo;The Author as Producer&rdquo; (1934).</div></div><div class="para" data-zh="斯多亚学派的名字就来自一道门廊：芝诺在彩绘柱廊里、在画作之间授课。<sup tabindex=0>3</sup>瓦尔特·本雅明在巴黎的拱廊里重新找到了斯多亚：玻璃顶的通道，两旁排满商店，每一条都是“一个微缩的世界”。<sup tabindex=0>4</sup>他看到文字在“传单、小册子、文章和海报”中发挥作用，<sup tabindex=0>5</sup>也看到，自从报纸刊登读者来信，人人都能发表：读者“随时准备成为作者”。<sup tabindex=0>6</sup>">The Stoics took their name from one: Zeno taught in the Painted Stoa, among its pictures.<sup tabindex=0>3</sup> Walter Benjamin found the stoa again in the arcades of Paris, glass-roofed passages lined with shops, each &ldquo;a world in miniature.&rdquo;<sup tabindex=0>4</sup> He saw writing do its work in &ldquo;leaflets, brochures, articles, and posters,&rdquo;<sup tabindex=0>5</sup> and saw that once newspapers printed their readers&rsquo; letters, anyone could publish: the reader was &ldquo;ready to turn into a writer.&rdquo;<sup tabindex=0>6</sup></div></div><div class="pg"><div class="fns"><div class="fn" data-n="7" data-zh="<span class=n>7</span>瓦尔特·格罗皮乌斯，<i>Programm des Staatlichen Bauhauses in Weimar</i>（1919年4月）的第一句：“一切造型活动的最终目的是建筑”，常译作“完整的建筑是视觉艺术的最终目的”。全文引于 Renato De Fusco，<i>História da arte contemporânea</i>（葡萄牙文），第264页。"><span class=n>7</span>Walter Gropius, <i>Programm des Staatlichen Bauhauses in Weimar</i> (April 1919), its first line: &ldquo;the final aim of all shaping work is the building,&rdquo; often rendered &ldquo;the complete building is the final aim of the visual arts.&rdquo; Quoted in full in Renato De Fusco, <i>Hist&oacute;ria da arte contempor&acirc;nea</i> (in Portuguese), p. 264.</div></div><div class="para epi" data-zh="<i>Das Endziel aller bildnerischen Tätigkeit ist der Bau!</i><sup tabindex=0>7</sup>"><i>Das Endziel aller bildnerischen T&auml;tigkeit ist der Bau!</i><sup tabindex=0>7</sup></div></div><div class="pg"><div class="fns"></div><div class="para" data-zh="Stoa 重新立起那些柱子，为你而设：如果你的事业在建立一个群体，并愿意属于一个更大的群体。我们设计你的名称和标志，建造并照看你的网站，也印刷、出版你所写的东西。你的网站用你自己的域名和名字，立在我们做的其他网站旁边：公司挨着咖啡馆，学校挨着画家。在网上市场里，你只是千万条商品中的一条，套着它的模板。在这里，每一家在柱子之间都有自己的位置。你的消息和活动，也会和他们的一起出现在我们的首页上；来看别家的人，也会找到你。">Stoa raises those pillars again, for you, if your business builds a community through its work and wants to belong to a wider one. We design your name and logo, build and look after your site, and print and publish what you write. Your site stands at your own web address, under your own name, beside the others we make: a firm beside a café, a school beside a painter. An online marketplace makes you one listing among thousands, in its template. Here each has its own place between the pillars. Your news and events reach our front page beside theirs, so people who come for another business find yours too.</div></div><div class="pg"><div class="fns"><div class="fn" data-n="8" data-zh="<span class=n>8</span>约翰·卡斯韦尔，<i>Coptic Tattoo Designs</i>（贝鲁特，1958），第89号，“A Lion”；又见第19 A号关于狮子的说明，狮子是“圣马可的标志，传统上认为他是埃及科普特教会的创立者”。"><span class=n>8</span>John Carswell, <i>Coptic Tattoo Designs</i> (Beirut, 1958), no. 89, &ldquo;A Lion,&rdquo; and the note on lions at no. 19 A, where the lion is &ldquo;the emblem of St. Mark, traditionally the founder of the Coptic Church in Egypt.&rdquo;</div><div class="fn" data-n="9" data-zh="<span class=n>9</span>威尼斯市政府（Comune di Venezia），“Il leone di San Marco”。宫殿的拱廊和它的大门纸门（Porta della Carta，乔瓦尼与巴尔托洛梅奥·邦，1438–1442）：威尼斯市立博物馆基金会（Fondazione Musei Civici di Venezia），<i>Palazzo Ducale</i> 导览。门上，总督弗朗切斯科·福斯卡里跪在狮子面前；这组雕像是1885年的复制品，原作毁于1797年。国家的印玺 <i>sigillum Sancti Marci</i>：“Mamluk Lions and Venetian Lions, 1260–1261”，<i>Electronic Journal of Oriental Studies</i>。阿尔杜斯和他的袖珍本（第一部是1501年的维吉尔）：Martin Lowry，<i>The World of Aldus Manutius</i>（Blackwell，1979）。"><span class=n>9</span>Comune di Venezia, &ldquo;Il leone di San Marco.&rdquo; The palace&rsquo;s arcade and its gate, the Porta della Carta (Giovanni and Bartolomeo Bon, 1438&ndash;42): Fondazione Musei Civici di Venezia, <i>Palazzo Ducale</i> guide. Over the gate, Doge Francesco Foscari kneels before the lion; the group is a copy of 1885, the original destroyed in 1797. The state&rsquo;s seal, the <i>sigillum Sancti Marci</i>: &ldquo;Mamluk Lions and Venetian Lions, 1260&ndash;1261,&rdquo; <i>Electronic Journal of Oriental Studies</i>. Aldus and his pocket editions (the first, a Virgil, in 1501): Martin Lowry, <i>The World of Aldus Manutius</i> (Blackwell, 1979).</div></div><div class="para" data-zh="我们的门上立着我们的标志：一头狮子，取自一块科普特木刻版，是圣马可的狮子；马可创立了亚历山大的教会。<sup tabindex=0>8</sup>威尼斯也认了这头狮子。共和国把它立在宫殿的门上，那座宫殿以一道柱廊面向广场；又把它压印在纸和蜡上，使公文成为真凭。印刷术传来后，阿尔杜斯·马努蒂乌斯在1490年代于此开设印刷所，把古典著作印成可以随身携带的小书。<sup tabindex=0>9</sup>">Over our door stands our mark, a lion from a Coptic wood-block: the lion of St Mark, who founded the church of Alexandria.<sup tabindex=0>8</sup> Venice took the same lion. The Republic set it over the door of its palace, which meets the square with a portico, and pressed it into paper and wax to make its documents true. When printing came, Aldus Manutius set up his press there in the 1490s, and sent the classics out in books small enough to carry.<sup tabindex=0>9</sup></div></div><div class="pg"><div class="fns"><div class="fn" data-n="10" data-zh="<span class=n>10</span>Online Etymology Dictionary，“lionize”条：<i>lion</i> 作此义始见于1715年，动词始见于1809年（沃尔特·司各特）。"><span class=n>10</span>Online Etymology Dictionary, &ldquo;lionize&rdquo;: <i>lion</i> in this sense from 1715, the verb from 1809 (Walter Scott).</div><div class="fn" data-n="11" data-zh="<span class=n>11</span>塞涅卡，《道德书简》41.6–7，Richard M. Gummere 英译（Loeb，1917）。"><span class=n>11</span>Seneca, <i>Moral Letters to Lucilius</i> 41.6&ndash;7, tr. Richard M. Gummere (Loeb, 1917).</div></div><div class="para" data-zh="后来在英语里，“狮子”也指人人都想见的那个人。<sup tabindex=0>10</sup>塞涅卡写过竞技场上的两头狮子：一头被驯服，鬃毛镀了金；一头保持天生的样子。观众偏爱后者。他说，称赞一个人，只该称赞真正属于他自己的东西。<sup tabindex=0>11</sup>我们让你的作品成为人们专程来看的东西，不加镀金，在柱子之间有它自己的位置。">In time, a lion also came to mean the person everyone came to see.<sup tabindex=0>10</sup> Seneca set two lions in the arena, one tamed with a gilded mane, the other as nature made it, and said the crowd favours the second: praise in anyone only what is their own.<sup tabindex=0>11</sup> We make your work the thing people come to see, without the gilding, in its own place between the pillars.</div></div></div>
     </div>
     <section><hr><div class="two tight"><div data-zh="合作方式">Working with Us</div><div class="stack"><div data-zh="Folio<br><span class=&quot;g&quot;>作品集网站</span><br>为一个人和他们的作品。作品完整地呈现在几页之中，让客户和雇主找到你、聘请你。<br><span class=&quot;g&quot;>适合：建筑师、设计师、摄影师、画家、作家，以及任何有简历要展示的人</span><br><br>Studio<br><span class=&quot;g&quot;>小型企业网站</span><br>为不断制作和销售的企业。你的作品、产品与消息汇于一处，随着企业的成长而保持更新。<br><span class=&quot;g&quot;>适合：小公司、商店、茶室和咖啡馆、工作室、教师</span><br><br>House<br><span class=&quot;g&quot;>机构网站</span><br>为聚集众人的机构：会员、活动、消息、可读与可买之物，都在一个网站上，你自己的人也能随时添加。<br><span class=&quot;g&quot;>适合：较大的公司、学校、画廊和场馆、礼拜场所、协会</span>">Folio<br><span class="g">A portfolio site</span><br>For one person and their work, set out whole in a few pages, so clients and employers can find you and hire you.<br><span class="g">For architects, designers, photographers, painters, writers, and anyone with a CV to show</span><br><br>Studio<br><span class="g">A small-business site</span><br>For a business that keeps making and selling. Your work, products and news in one place, kept current as the business grows.<br><span class="g">For small firms, shops, tea rooms and cafés, workshops, teachers</span><br><br>House<br><span class="g">An organisation’s site</span><br>For an organisation that gathers people: members, events, news, things to read and to buy, on one site your own people can add to.<br><span class="g">For larger companies, schools, galleries and venues, houses of worship, associations</span></div><br><div data-zh="每个网站都由我们亲手建造。你在一个只有你能登录的私人页面上看着网站成形，并亲自选择它的颜色和字体。<br><br>在那个页面上，你可以在自己的网站上留下便条；我们会在原处一一回复。<br><br>如你愿意，我们也为你<a data-open=&quot;kept&quot; class=&quot;u&quot; href=&quot;#kept&quot;>托管与照看</a>网站。<br><br>由我们照看期间，我们在任何一个网站上学到的（什么能吸引人来，怎样保持网站安全），也会用到你的网站上。<br><br>你随时可以离开，带走你的域名、文字和图片，以及一份网站副本。我们为你的网站授权的字体，以及我们的托管与照看，会留在我们这里。我们为你做的名称或标志属于你，每一个版本都是。<br><br>名称、标志、印刷品和书，做好之后都放在只属于你的一页上交给你；每一份校样都先给你看，你说可以，才付印。">We build every site ourselves. You watch yours take shape on a private page only you sign in to, and choose its colours and type yourself.<br><br>From that page you can leave notes on your own site; we answer each one there.<br><br>We <a data-open="kept" class="u" href="#kept">host and care for your site</a> too, if you wish.<br><br>While we look after it, what we learn on any site (what brings people in, what keeps a site safe) comes to yours too.<br><br>You can leave at any time, with your web address, your words and pictures, and a copy of your site. The typefaces we license for your site, and our hosting and care, stay with us. A name or a logo we make for you is yours, in every version.<br><br>A name, a logo, print or a book arrives on one page of your own, and you see every proof first: nothing is printed until you say yes.</div></div></div></section>
     <section><hr></section>
     <div class="p-end"><p data-zh="告诉我们你需要什么，我们会在两个工作日内回信。">Tell us what you need, and we’ll write back within two working days.</p><a class="button" href="#begin" data-open="begin-sheet" data-zh="开始 &rarr;">Begin &rarr;</a></div>
-    <p class="updated" data-zh="最后更新 08.12.26">Last Updated 08.12.26</p>
+    <p class="updated" data-zh="最后更新 09.12.26">Last Updated 09.12.26</p>
     <div class="spacer"></div>
   </div>
 </aside>
@@ -929,7 +988,7 @@ document.querySelectorAll('.prefs').forEach(box => {
   box.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('on')) { e.stopPropagation(); set(false); btn.focus(); } });
 });
 /* (type size, 2026-12-09) A− A A+: smaller, as set, larger; kept in this browser, as in the studio */
-function setReader(z) { root.style.setProperty('--reader', z);
+function setReader(z) { root.style.setProperty('--reader', z); root.classList.toggle('reader-big', +z > 1);   /* (batch 3) for the narrow price table */
   document.querySelectorAll('.reader-size [data-z]').forEach(x => { const on = +x.dataset.z === +z; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); }
 try { const z = +localStorage.getItem('stoa-reader'); if (z) setReader(z); } catch (e) {}
 document.querySelectorAll('.reader-size [data-z]').forEach(b => b.addEventListener('click', () => { setReader(b.dataset.z); try { localStorage.setItem('stoa-reader', b.dataset.z); } catch (e) {} dispatchEvent(new Event('resize')); }));
@@ -1241,6 +1300,38 @@ document.querySelectorAll('[data-slides]').forEach(box => {
    than the screen scrolls as usual; its end is a stop; a fresh push turns to the next card, gliding a second, the card left thinning and the one
    arriving coming clear. A fresh push up at a card's head goes back. The boundary holds whatever moved the page (his word: "I shouldn't be able
    to sit between sections"). Carets at the foot and head say there is more. On a computer only: a phone or touch tablet scrolls freely. */
+/* (scroll fix, 2026-12-09) where a new gesture begins, for both reels on this page. One flick of a trackpad sends a burst of pushes and then, once
+   the finger lifts, a second or three of coasting that dies away unevenly (3, 2, 4, 3, 1, 5…), merged into fewer, bigger events when the page is
+   busy. The old test (a push 30% bigger than the one before, after the pushes had died away) read that unevenness as a new gesture, and one flick
+   turned two chapters. Now:
+   - a browser that marks the coasting (Chrome and Dia since 151: WheelEvent.momentum) is believed: coasting never begins a gesture, and a push
+     after coasting always does, for the finger has come back;
+   - elsewhere, as lethargy.js does, the speed of the last four events is set against the four before (on the events' own clock, so merged
+     events count as what they are, and a gap in the events as no more than two frames): coasting only slows, so a gesture begins where, after
+     falling to half its height, the speed comes back at over two and a half times what it just was and over half a pixel a millisecond, and
+     not within 200 ms of the last beginning;
+   - a pause of over 220 ms on the events' clock begins one, whatever the device (a page busy for a moment is not a pause);
+   - a beginning counts once it has moved 4 px, one notch of a Mac's wheel, so a stray push at a tail's very end is not one.
+   Each reel makes its own; called for every wheel event, true on the one where a new gesture counts. */
+window.stoaGesture = () => {
+  let lt = -1e9, marked = false, wasMom = false, h = [], peak = 0, fell = false, since = -1e9, moved = 0, pend = false, need = 4;
+  return e => {
+    const t = e.timeStamp || performance.now(), dt = t - lt, mom = e.momentum === true;
+    const px = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+    lt = t; if (mom) marked = true;
+    h.push([px, Math.min(Math.max(dt, 1), 120)]); if (h.length > 8) h.shift();
+    const speed = a => a.reduce((s, x) => s + x[0], 0) / (a.reduce((s, x) => s + x[1], 0) || 1);   /* px a millisecond */
+    const now = speed(h.slice(-4)), before = h.length > 4 ? speed(h.slice(0, -4)) : now;
+    let begins = dt > 220;
+    if (marked) begins = !mom && (begins || wasMom);
+    else if (!begins) { peak = Math.max(peak, now); if (now < peak / 2) fell = true; begins = fell && t - since > 200 && now > .5 && now > 2.5 * before; }
+    const fromCoast = marked && wasMom && !mom; wasMom = mom;
+    if (begins) { since = t; peak = 0; fell = false; moved = 0; pend = true; need = fromCoast ? 12 : 4; }
+    moved += px;
+    if (pend && moved >= need) { pend = false; return true; }
+    return false;
+  };
+};
 (() => {
   const offer = document.getElementById('offer'); if (!offer) return;
   const desk = matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
@@ -1252,12 +1343,18 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   const end = c => Math.max(top(c), Math.round(c.getBoundingClientRect().bottom + scrollY - innerHeight));
   const at = () => { const cs = cards(), y = scrollY; let i = 0; cs.forEach((c, k) => { if (top(c) <= y + 2) i = k; }); return i; };
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const free = () => { if (performance.now() - last > 220) { busy = false; mark(); } else setTimeout(free, 60); };   /* wait out a trackpad's coasting */
+  let gen = 0;   /* each glide's own wait: an older wait never frees a newer glide */
+  const free = (g = gen) => { if (g !== gen) return; if (performance.now() - last > 220) { busy = false; queued = 0; mark(); } else setTimeout(() => free(g), 60); };
+  /* (review) a key or a press during a swipe's tail acts at once (the wheel's tail is still swallowed); during a glide it waits */
+  const ready = () => { if (busy && !gliding) { busy = false; queued = 0; } return !busy; };
+   /* wait out a trackpad's coasting */
   const glide = (to, from, into) => {
-    busy = true; mark(true);
+    busy = true; gliding = true; queued = 0; gen++; mark(true);
     if (from) from.classList.add('thin');
     if (into) { into.classList.add('thin'); requestAnimationFrame(() => requestAnimationFrame(() => into.classList.remove('thin'))); }
-    const done = () => { if (from) from.classList.remove('thin'); free(); };
+    const done = () => { gliding = false; if (from) from.classList.remove('thin'); coast = true;
+      if (queued) { const q = queued; queued = 0; busy = false; if (turn(q, true, 0) && busy) return; }   /* (batch 3) the second swipe's turn */
+      busy = true; free(); };
     if (still.matches) { scrollTo(0, to); setTimeout(done, 60); return; }
     const y0 = scrollY, d = to - y0, t0 = performance.now(), ms = 1000;
     const step = now => { const k = Math.min(1, (now - t0) / ms); scrollTo(0, y0 + d * ease(k)); k < 1 ? requestAnimationFrame(step) : done(); };
@@ -1277,21 +1374,28 @@ document.querySelectorAll('[data-slides]').forEach(box => {
     if (i > 0) { if (fresh) glide(end(cs[i - 1]), c, cs[i - 1]); return true; }
     return false;
   };
+  /* (batch 3) a gesture is told from the next one (above: scroll fix, 2026-12-09). A new one during a glide is kept and turns once more when the
+     glide lands, at most once; after a landing the rest of a gesture moves nothing, so a chapter's heading stays where it landed */
+  let queued = 0, coast = false, gliding = false;
+  const isNew = window.stoaGesture();
   addEventListener('wheel', e => {
-    const now = performance.now(), fresh = now - last > 220; last = now;
+    last = performance.now();
+    const abs = Math.abs(e.deltaY), renewed = isNew(e);
     if (!on() || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-    if (busy) { e.preventDefault(); return; }
-    if (turn(Math.sign(e.deltaY), fresh, Math.abs(e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1))) e.preventDefault();
+    /* (review) a new swipe during a glide is kept for its landing; one while the last swipe's tail is waited out turns at once */
+    if (busy) { e.preventDefault(); if (renewed) { if (gliding) { if (!queued) queued = Math.sign(e.deltaY); } else { busy = false; coast = false; turn(Math.sign(e.deltaY), true, 0); } } return; }
+    if (coast) { if (renewed) coast = false; else { e.preventDefault(); return; } }
+    if (turn(Math.sign(e.deltaY), renewed, abs * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1))) e.preventDefault();
   }, { passive: false });
   addEventListener('keydown', e => {
     if (!on() || e.target.closest('input,textarea,select,[contenteditable]')) return;
     if (e.key === ' ' && e.target.closest('button,[role=button]')) return;   /* (Begin, 2026-12-09) a space on a button presses it, as "Begin →" now is one */
     if (e.key === 'Home' || e.key === 'End') {   /* (batch 1) Home to the pictures, End to Begin */
-      e.preventDefault(); if (busy) return; const cs = cards(), from = cs[at()], to = e.key === 'Home' ? cs[0] : document.getElementById('begin') || cs[cs.length - 1];
+      e.preventDefault(); if (!ready()) return; const cs = cards(), from = cs[at()], to = e.key === 'Home' ? cs[0] : document.getElementById('begin') || cs[cs.length - 1];
       if (to && to !== from) glide(top(to), from, to); return; }
     const dir = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key];
     if (!dir) return;
-    if (busy || turn(dir, true, e.key.startsWith('Arrow') ? 40 : innerHeight * .9)) e.preventDefault();
+    if (!ready() || turn(dir, true, e.key.startsWith('Arrow') ? 40 : innerHeight * .9)) e.preventDefault();
   });
   /* (batch 1) what Tab reaches is brought into view: the page glides to its chapter, and within a tall one to the thing itself */
   document.addEventListener('focusin', e => setTimeout(() => seen(e), 60));   /* after the browser's own scroll to it, and the boundary's answer to that */
@@ -1319,36 +1423,71 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   /* the carets */
   const svg = d => `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
   const make = (cls, d, label, dir) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'reel-mark ' + cls; b.setAttribute('aria-label', label); b.innerHTML = svg(d); b.tabIndex = -1; b.setAttribute('aria-hidden', 'true');
-    b.addEventListener('click', () => { if (!busy) turn(dir, true, 0); }); document.body.appendChild(b); return b; };
+    b.addEventListener('click', () => { if (ready()) turn(dir, true, 0); }); document.body.appendChild(b); return b; };
   const down = make('down', 'M9 13l7 7 7-7', 'Next', 1), up = make('up', 'M9 19l7-7 7 7', 'Back', -1);
+  window.stoaReelMark = () => { if (!busy) mark(); };
+  /* (batch 3) a chapter only a little taller than the screen is fitted to it: its empty space below, then above, is taken in (never under 7.5rem
+     below, for the caret and the foot, nor 4.5rem above), so one push reads it whole. A truly long one keeps its space and scrolls before it turns */
+  const fit = () => {
+    offer.querySelectorAll('[data-card]').forEach(c => { c.style.paddingTop = c.style.paddingBottom = ''; });
+    if (!desk.matches) return;
+    const H = innerHeight, rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    offer.querySelectorAll('[data-card]').forEach(c => {
+      const cs = getComputedStyle(c), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+      const words = c.scrollHeight - pt - pb, over = words + pt + pb - H; if (over <= 0) return;
+      const canB = Math.max(0, pb - 7.5 * rem), canT = Math.max(0, pt - 4.5 * rem); if (over > canB + canT) return;
+      const b = Math.min(over, canB), t = over - b;
+      c.style.paddingBottom = (pb - b) + 'px'; if (t > 0) c.style.paddingTop = (pt - t - 1) + 'px';
+    });
+    if (typeof tocMark === 'function') tocMark();
+  };
+  let fitT = 0; const refit = () => { clearTimeout(fitT); fitT = setTimeout(fit, 80); };
+  addEventListener('resize', refit); addEventListener('load', refit); if (document.fonts) document.fonts.ready.then(refit);
+  new MutationObserver(refit).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'style'] });
+  refit();
   function mark(hide) {
     const show = (b, yes) => { b.tabIndex = yes ? 0 : -1; b.setAttribute('aria-hidden', !yes); if (yes && !b.classList.contains('on')) { b.classList.add('on', 'nudge'); setTimeout(() => b.classList.remove('nudge'), 700); } else if (!yes) b.classList.remove('on'); };   /* hidden, out of the Tab order (batch 1) */
     if (typeof tocMark === 'function' && !hide) tocMark();
     if (hide || !on()) { show(down, false); show(up, false); return; }
     const cs = cards(), i = at(), y = scrollY;
-    show(down, i > 0 && i < cs.length - 1 && y >= end(cs[i]) - 2);
+    show(down, i < cs.length - 1 && y >= end(cs[i]) - 2);   /* (batch 3) the first screen too, once the lion has landed */
     show(up, i > 0 && y <= top(cs[i]) + 2);
   }
   addEventListener('resize', () => mark()); setTimeout(() => mark(), 500);
   /* (contents, 2026-12-09, his pick A) the numbered chapters in the margin; a click or a number key glides there */
   const numbered = [...offer.querySelectorAll('[data-card]')].filter(c => c.querySelector(':scope > .c-no + .c-h'));
+  /* (guide, his word 2026-12-09) the page above 01 too: the opening, under our name, its line the longest as the page's own */
+  const opening = [...offer.querySelectorAll('[data-card]')].find(c => !numbered.includes(c)), entries = [opening, ...numbered].filter(Boolean);
   const toc = document.createElement('ol'); toc.className = 'reel-toc';
-  toc.innerHTML = numbered.map((c, k) => { const h = c.querySelector('.c-h'), no = c.querySelector('.c-no').textContent.trim();
-    return `<li><button type="button" data-k="${k}"><span>${no}</span><span data-zh="${(h.dataset.zh || '').replace(/"/g, '&quot;')}">${h.innerHTML}</span></button></li>`; }).join('');
-  const nav = document.createElement('nav'); nav.setAttribute('aria-label', 'Contents'); nav.dataset.zhLabel = '目录'; nav.appendChild(toc); document.body.appendChild(nav);
+  toc.innerHTML = entries.map((c, k) => { const own = c === opening, h = c.querySelector('.c-h'), no = own ? '' : c.querySelector('.c-no').textContent.trim();
+    const name = own ? 'Stoa' : (h.dataset.enHtml ?? h.innerHTML), zh = own ? 'Stoa' : (h.dataset.zh || '').replace(/"/g, '&quot;');
+    return `<li><button type="button" data-k="${k}"><span data-zh="${zh}">${name}</span><span>${no}</span><i class="tick" aria-hidden="true"></i></button></li>`; }).join('');
+  const nav = document.createElement('nav'); nav.setAttribute('aria-label', 'Contents'); nav.dataset.zhLabel = '目录'; nav.appendChild(toc); document.querySelector('header.index').after(nav);   /* (review) in the Tab order after the opening, not after the foot */
   if (document.documentElement.lang.startsWith('zh')) { nav.setAttribute('aria-label', '目录'); nav.dataset.enLabel = 'Contents';
     toc.querySelectorAll('[data-zh]').forEach(x => { x.dataset.enHtml = x.innerHTML; x.innerHTML = x.dataset.zh; }); }
-  const jump = k => { const c = numbered[k], cs = cards(), from = cs[at()]; if (!c || busy || from === c) return; glide(top(c), from, c); tocMark(c); };
-  toc.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) jump(+b.dataset.k); });
+  const jump = k => { const c = entries[k], cs = cards(), from = cs[at()]; if (!c || !ready() || from === c) return; glide(top(c), from, c); tocMark(c); };
+  /* the ladder: each line's open height measured with its name (a long one wraps), the foot drawn first on the way out, the head first on the way back */
+  const lis = [...toc.children], measure = () => { lis.forEach(li => { li.style.setProperty('--h', Math.ceil(li.querySelector('button').scrollHeight + 4) + 'px'); });
+    const n = lis.length; lis.forEach((li, k) => { li.style.setProperty('--d-open', ((n - 1 - k) * .026) + 's'); li.style.setProperty('--d-shut', (k * .012) + 's'); }); };
+  let shutT = 0; const openUp = yes => { clearTimeout(shutT); if (yes) { toc.classList.add('open'); measure(); } else shutT = setTimeout(() => toc.classList.remove('open'), 300); };
+  toc.addEventListener('mouseenter', () => openUp(true)); toc.addEventListener('mouseleave', () => openUp(false));
+  toc.addEventListener('focusin', () => openUp(true)); toc.addEventListener('focusout', e => { if (!toc.contains(e.relatedTarget)) openUp(false); });
+  toc.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; jump(+b.dataset.k);
+    if (e.detail === 0) { const h = entries[+b.dataset.k].querySelector('.c-h, .c-lead, h1, h2, p'); if (h) { h.tabIndex = -1; setTimeout(() => h.focus({ preventScroll: true }), 1050); } } });   /* by keyboard, the reader goes with the page */
+  /* (review) Escape closes the names; the arrows go up and down them */
+  toc.addEventListener('keydown', e => { const bs = [...toc.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); clearTimeout(shutT); toc.classList.remove('open'); document.activeElement.blur(); }
+    else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && i >= 0) { e.preventDefault(); e.stopPropagation(); bs[Math.max(0, Math.min(bs.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus(); } });
   addEventListener('keydown', e => { if (!on() || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select,[contenteditable]')) return;
-    if (/^[1-9]$/.test(e.key) && numbered[+e.key - 1]) { e.preventDefault(); jump(+e.key - 1); } });
+    if (/^[1-9]$/.test(e.key) && numbered[+e.key - 1]) { e.preventDefault(); jump(entries.indexOf(numbered[+e.key - 1])); } });
   function tocMark(want) {
     const c = want || cards()[at()], show = on() && c && c !== document.querySelector('header.index') && c.id !== 'commons';
     toc.classList.toggle('on', !!show); nav.inert = !show;   /* hidden, out of the Tab order (batch 1) */
-    toc.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-current', numbered[+b.dataset.k] === c));
+    const here = entries.indexOf(c); toc.querySelectorAll('[data-k]').forEach(b => { if (+b.dataset.k === here) b.setAttribute('aria-current', 'location'); else b.removeAttribute('aria-current'); b.parentElement.classList.toggle('read', here >= 0 && +b.dataset.k < here); });
+    if (!show) { clearTimeout(shutT); toc.classList.remove('open'); }
   }
   addEventListener('scroll', () => { if (!busy) tocMark(); }, { passive: true }); addEventListener('resize', () => tocMark()); setTimeout(() => tocMark(), 500);
-  new MutationObserver(() => tocMark()).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(() => { tocMark(); if (typeof window.stoaReelMark === 'function') window.stoaReelMark(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   document.querySelectorAll('.panel').forEach(p => new MutationObserver(() => tocMark()).observe(p, { attributes: true, attributeFilter: ['class'] }));
 })();
 </script>
@@ -1580,13 +1719,18 @@ document.querySelectorAll('[data-slides]').forEach(box => {
     state.set(p, { cards, S, E });
   }
   const at = (st, y) => { let i = 0; st.S.forEach((s, k) => { if (s <= y + 2) i = k; }); return i; };
-  let busy = false, last = 0;
-  const free = () => { if (performance.now() - last > 220) { busy = false; mark(); } else setTimeout(free, 60); };
+  /* (review) as the front page's reel: a second swipe during a glide is kept for its landing, one during the tail turns at once, and after a
+     landing the rest of a gesture is swallowed */
+  let busy = false, last = 0, gliding = false, queued = 0, coast = false, gen = 0;
+  const free = (g = gen) => { if (g !== gen) return; if (performance.now() - last > 220) { busy = false; queued = 0; mark(); } else setTimeout(() => free(g), 60); };
+  const ready = () => { if (busy && !gliding) { busy = false; queued = 0; } return !busy; };
   function glide(p, to, from, into) {
-    busy = true; mark(true);
+    busy = true; gliding = true; queued = 0; gen++; mark(true);
     if (from) from.classList.add('thin');
     if (into) { into.classList.add('thin'); requestAnimationFrame(() => requestAnimationFrame(() => into.classList.remove('thin'))); }
-    const done = () => { if (from) from.classList.remove('thin'); free(); };
+    const done = () => { gliding = false; if (from) from.classList.remove('thin'); coast = true;
+      if (queued) { const q = queued; queued = 0; busy = false; if (turn(p, q, true, 0) && busy) return; }
+      busy = true; free(); };
     if (still.matches) { p.scrollTo(0, to); setTimeout(done, 60); return; }
     const y0 = p.scrollTop, d = to - y0, t0 = performance.now();
     const step = now => { const k = Math.min(1, (now - t0) / 1000); p.scrollTo(0, y0 + d * ease(k)); k < 1 ? requestAnimationFrame(step) : done(); };
@@ -1606,20 +1750,22 @@ document.querySelectorAll('[data-slides]').forEach(box => {
     if (i > 0) { if (fresh) glide(p, st.E[i - 1], st.cards[i], st.cards[i - 1]); return true; }
     return false;
   }
+  const isNew = window.stoaGesture();   /* (scroll fix, 2026-12-09) as the front page's reel: a gesture begins where it truly does */
   addEventListener('wheel', e => {
-    const p = open(); const now = performance.now(), fresh = now - last > 220; last = now;
+    const p = open(); last = performance.now(); const fresh = isNew(e);
     if (!p || !p.contains(e.target) || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
     if (e.target.closest('.live.trying')) return;   /* a site being tried scrolls itself; one only looked at lets the wheel move the preview (batch 1) */
-    if (busy) { e.preventDefault(); return; }
+    if (busy) { e.preventDefault(); if (fresh) { if (gliding) { if (!queued) queued = Math.sign(e.deltaY); } else { busy = false; coast = false; turn(p, Math.sign(e.deltaY), true, 0); } } return; }
+    if (coast) { if (fresh) coast = false; else { e.preventDefault(); return; } }
     if (turn(p, Math.sign(e.deltaY), fresh, Math.abs(e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1))) e.preventDefault();
   }, { passive: false });
   addEventListener('keydown', e => {
     const p = open(); if (!p || e.target.closest('input,textarea,select,[contenteditable]')) return;
     if (e.key === ' ' && e.target.closest('button,[role=button]')) return;   /* (Begin, 2026-12-09) a space on [ X ] presses it */
-    if (e.key === 'Home' || e.key === 'End') { const st = state.get(p); if (!st) return; e.preventDefault(); if (busy) return;   /* (batch 1) to its top, to its last part */
+    if (e.key === 'Home' || e.key === 'End') { const st = state.get(p); if (!st) return; e.preventDefault(); if (!ready()) return;   /* (batch 1) to its top, to its last part */
       const i = at(st, p.scrollTop), k = e.key === 'Home' ? 0 : st.S.length - 1; if (i !== k || p.scrollTop !== st.S[k]) glide(p, st.S[k], st.cards[i], i === k ? null : st.cards[k]); return; }
     const dir = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (!dir) return;
-    if (busy || turn(p, dir, true, e.key.startsWith('Arrow') ? 40 : innerHeight * .9)) e.preventDefault();
+    if (!ready() || turn(p, dir, true, e.key.startsWith('Arrow') ? 40 : innerHeight * .9)) e.preventDefault();
   });
   /* (batch 1) what Tab reaches inside a preview is brought into view: the preview glides to the part that holds it */
   document.addEventListener('focusin', e => setTimeout(() => seen(e), 60));   /* after the browser's own scroll to it, and the boundary's answer to that */
@@ -1662,7 +1808,7 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   }, true);
   const svg = d => `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
   const make = (cls, d, label, dir) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'reel-mark p ' + cls; b.setAttribute('aria-label', label); b.innerHTML = svg(d); b.tabIndex = -1; b.setAttribute('aria-hidden', 'true');
-    b.addEventListener('click', () => { const p = open(); if (p && !busy) turn(p, dir, true, 0); }); document.body.appendChild(b); return b; };
+    b.addEventListener('click', () => { const p = open(); if (p && ready()) turn(p, dir, true, 0); }); document.body.appendChild(b); return b; };
   const down = make('down', 'M9 13l7 7 7-7', 'Next', 1), up = make('up', 'M9 19l7-7 7 7', 'Back', -1);
   function mark(hide) {
     const show = (b, yes) => { b.tabIndex = yes ? 0 : -1; b.setAttribute('aria-hidden', !yes); if (yes && !b.classList.contains('on')) { b.classList.add('on', 'nudge'); setTimeout(() => b.classList.remove('nudge'), 700); } else if (!yes) b.classList.remove('on'); };   /* hidden, out of the Tab order (batch 1) */
@@ -1958,7 +2104,8 @@ document.querySelectorAll('[data-slides]').forEach(box => {
   const pace = () => ready ? SLOWLY + (1 - SLOWLY) * ss(ready, ready + QUICKEN, t) : SLOWLY;
   // the page does not scroll while the paper is down (wheel, touch, the scrolling keys)
   const KEYS = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '], EVS = ['wheel', 'touchmove', 'keydown'];
-  const hold = e => { if (e.type !== 'keydown' || KEYS.includes(e.key)) e.preventDefault(); };
+  let hurry = false;   /* (batch 3, 2026-12-09) a push while it runs hurries it to its place */
+  const hold = e => { if (e.type !== 'keydown' || KEYS.includes(e.key)) { e.preventDefault(); hurry = true; } };
   EVS.forEach(n => addEventListener(n, hold, { passive: false }));
   const land = () => { EVS.forEach(n => removeEventListener(n, hold, { passive: false })); html.classList.remove('veiled'); veil.remove(); if (home) home.style.visibility = ''; };
   function glide() {
@@ -1987,8 +2134,8 @@ document.querySelectorAll('[data-slides]').forEach(box => {
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; t += dt;
     if (step === 0 && t > .05) { veil.classList.add('shown'); step = 1; }
     if (step === 1 && t > .35) { if (lion && !still) { if (lion.pace) lion.pace(pace); lion.hold(true); } step = 2; }
-    if (step === 2 && !ready && t > .35 + (still ? .9 : STEADY) && (document.readyState === 'complete' || t > LONGEST)) ready = t;
-    if (step === 2 && ready && t > ready + (still ? 0 : QUICKEN + FULL)) { if (lion) lion.hold(false); step = 4; return glide(); }   // its legs come to rest on the way
+    if (step === 2 && !ready && (hurry || t > .35 + (still ? .9 : STEADY)) && (hurry || document.readyState === 'complete' || t > LONGEST)) ready = t;
+    if (step === 2 && ready && t > ready + (still || hurry ? .2 : QUICKEN + FULL)) { if (lion) lion.hold(false); step = 4; return glide(); }   // its legs come to rest on the way
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
