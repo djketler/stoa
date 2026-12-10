@@ -154,17 +154,10 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 
 /* the details below a live site (his ask, 2026-12-06, after a studio's project pages): a contents list, then the site's pages as numbered plates,
    one wide with its caption held at the left, three across for the phone, and a run of three with Previous and Next */
-/* (contents, 2026-12-09, his ask) a preview's Contents beside its title: a hover or a click shows its parts, the one you are on in ink; a line glides there */
-.p-head:has(.p-toc){grid-template-columns:auto 1fr auto}
-.p-toc{position:relative;justify-self:start;margin-left:1.6rem}
-.p-toc > button{font:inherit;color:var(--grey);background:none;border:0;padding:0;cursor:pointer}
-.p-toc > button:focus-visible,.p-toc a:focus-visible,.contents a:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
-.p-toc > button:hover,.p-toc.on > button{color:var(--ink)}
-.p-toc ol{display:none;position:absolute;left:-1rem;top:100%;margin:0;padding:.8rem 1rem 1rem;list-style:none;min-width:22em;background:var(--paper);box-shadow:0 .6rem 1.6rem -1rem var(--shadow)}
-.p-toc.on ol{display:block}
-.p-toc a{display:grid;grid-template-columns:5em 1fr;padding:.15rem 0;color:var(--grey);cursor:pointer}
-.p-toc a:hover,.p-toc a[aria-current="true"]{color:var(--ink)}
-@media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){.p-toc{display:none}.p-head:has(.p-toc){grid-template-columns:9fr 3fr}}
+/* (contents, 2026-12-09) a preview's parts in the right-hand margin as the page's own chapters are (the .reel-toc lines); see the panels' script */
+.contents a:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.reel-toc.p-ticks button > span:nth-child(2){width:3.4em}   /* a preview's parts run to 01.10 */
+.reel-toc.p-ticks{z-index:22}   /* above the open sheet */
 .panel .p-head{position:sticky;top:-1rem;z-index:3;margin:-1rem -1rem 0;padding:1rem;background:color-mix(in srgb,var(--paper) 60%,transparent);-webkit-backdrop-filter:blur(1rem);backdrop-filter:blur(1rem)}
 .contents{margin-top:3.3em}
 .contents ol{list-style:none;margin:0;padding:0}
@@ -244,6 +237,13 @@ a.u{text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 /* the commons (his "Yes, build them", 2026-12-06): the guild's roll, what is on, notices, and things for sale, beneath Stoa's own work.
    It comes from the studio's board, only what Stoa has read; a part with nothing in it is not shown. The foot takes a ground of paper so the band passes under it. */
 .foot{background:color-mix(in srgb,var(--paper) 72%,transparent);-webkit-backdrop-filter:blur(1rem);backdrop-filter:blur(1rem)}
+/* (his "Fix all eight", 2026-12-09) one footer on every page: on a computer it comes up when the pointer nears the bottom, a key reaches it,
+   or the page is at its first screen or its end (Begin and Sign in are how people start), and goes again after; on a phone it stays as it was */
+@media (min-width:768px) and (hover:hover) and (pointer:fine){
+  .foot.reel-foot{opacity:0;filter:blur(.25rem);transform:translateY(.4rem);pointer-events:none;transition:opacity .45s cubic-bezier(.3,0,.2,1),filter .45s cubic-bezier(.3,0,.2,1),transform .45s cubic-bezier(.3,0,.2,1)}
+  .foot.reel-foot.up{opacity:1;filter:none;transform:none;pointer-events:auto;transition-duration:.9s}
+}
+@media (prefers-reduced-motion:reduce){.foot.reel-foot{filter:none;transform:none}}
 .commons{padding:0 1rem 9rem}
 .commons section{margin-top:3.3em}
 /* one screen, then another (his ask, 2026-12-06): the front page is a whole screen of its own, and a scroll glides to the commons,
@@ -408,7 +408,11 @@ dl.price-rows dd{font-variant-numeric:tabular-nums}
   #begin-sheet .b-field input,#begin-sheet .b-field textarea{font-size:16px}#begin-sheet .b-row{margin-bottom:9rem}}
 /* (Begin, 2026-12-09) after a phone review (drafts/review-mobile-2026-12-09.md, D) */
 /* [ X ], the foot's About and the card's "Begin →" are buttons now, so a keyboard reaches them and a screen reader says what they are; they look as the links did */
-.p-head button.x{font:inherit;color:inherit;background:none;border:0;border-radius:0;margin:0;padding:0;text-align:right;cursor:pointer;-webkit-appearance:none;appearance:none}
+.p-head button.x:not(.button){font:inherit;color:inherit;background:none;border:0;border-radius:0;margin:0;padding:0;text-align:right;cursor:pointer;-webkit-appearance:none;appearance:none}
+/* (his "Fix all eight", 2026-12-09) a sheet closes with a boxed Close, as every other button is; it keeps the head's height and its line with the title */
+.p-head .x.button{justify-self:end}
+.p-head:has(.x.button){align-items:center}
+.panel .p-head:has(.x.button){top:-.5rem}   /* the box keeps a little air above it when the head is held at the top */
 button.button{margin:0;border-radius:0;-webkit-appearance:none;appearance:none;font-style:inherit;letter-spacing:inherit}
 .p-head button.x:active,.foot button.button:active,button.c-begin:active{opacity:.7}
 /* a sheet's title and each question take the focus as they open, without a ring (they are not things to press) */
@@ -792,7 +796,7 @@ html.sheet-open{overflow:hidden}
 <!-- (Begin, 2026-12-09) every sheet a dialog named by its title, its [ X ] a button ("Close", 关闭, to a screen reader); the title takes the focus as it opens -->
 <aside class="panel wide" id="xin-wen" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="xin-wen-t">
   <div class="in">
-    <div class="p-head"><div id="xin-wen-t" tabindex="-1" data-zh="温欣，2026">Xin Wen, 2026</div><button type="button" class="x" data-close aria-label="Close" data-zh-label="关闭">[ X ]</button></div>
+    <div class="p-head"><div id="xin-wen-t" tabindex="-1" data-zh="温欣，2026">Xin Wen, 2026</div><button type="button" class="button x" data-close data-zh="关闭">Close</button></div>
     <hr>
     <div class="live" id="xw-1" data-live="/xin-wen/index.html#home" data-title="Xin Wen's site, its front page"></div>
     <hr>
@@ -809,7 +813,7 @@ html.sheet-open{overflow:hidden}
 
 <aside class="panel wide" id="eikona" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="eikona-t">
   <div class="in">
-    <div class="p-head"><div id="eikona-t" tabindex="-1">Eikona, 2026</div><button type="button" class="x" data-close aria-label="Close" data-zh-label="关闭">[ X ]</button></div>
+    <div class="p-head"><div id="eikona-t" tabindex="-1">Eikona, 2026</div><button type="button" class="button x" data-close data-zh="关闭">Close</button></div>
     <hr>
     <div class="live" id="ek-1" data-live="https://eikona-preview.stoapress.workers.dev/" data-title="Eikona's site, its front page"></div>
     <div class="show big" data-slides data-speed="0">
@@ -858,7 +862,7 @@ html.sheet-open{overflow:hidden}
   })();
   </script>
   <div class="in">
-    <div class="p-head"><div id="about-t" tabindex="-1" data-zh="关于">About</div><button type="button" class="x" data-close aria-label="Close" data-zh-label="关闭">[ X ]</button></div>
+    <div class="p-head"><div id="about-t" tabindex="-1" data-zh="关于">About</div><button type="button" class="button x" data-close data-zh="关闭">Close</button></div>
     <div class="spacer"></div>
     <hr>
     <div class="two">
@@ -875,7 +879,7 @@ html.sheet-open{overflow:hidden}
 <!-- Kept by the month in full (his "I want to build what you say", 2026-12-07); each promise here is a working part of the studio -->
 <aside class="panel" id="begin-sheet" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="begin-sheet-t">
   <div class="in">
-    <div class="p-head"><div><span id="begin-sheet-t" tabindex="-1" data-zh="开始">Begin</span> <span class="b-count" aria-live="polite"></span></div><button type="button" class="x" data-close aria-label="Close" data-zh-label="关闭">[ X ]</button></div>
+    <div class="p-head"><div><span id="begin-sheet-t" tabindex="-1" data-zh="开始">Begin</span> <span class="b-count" aria-live="polite"></span></div><button type="button" class="button x" data-close data-zh="关闭">Close</button></div>
     <form class="b-steps" id="begin-form" novalidate>
       <fieldset class="b-step" data-step="1">
         <legend class="b-q" tabindex="-1" data-zh="你需要什么？可以多选。">What do you need? Choose any.</legend>
@@ -931,7 +935,7 @@ html.sheet-open{overflow:hidden}
 
 <aside class="panel" id="kept" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="kept-t">
   <div class="in">
-    <div class="p-head"><div id="kept-t" tabindex="-1" data-zh="托管与照看">Hosting and Care</div><button type="button" class="x" data-close aria-label="Close" data-zh-label="关闭">[ X ]</button></div>
+    <div class="p-head"><div id="kept-t" tabindex="-1" data-zh="托管与照看">Hosting and Care</div><button type="button" class="button x" data-close data-zh="关闭">Close</button></div>
     <div class="spacer"></div>
     <hr>
     <section><div class="two tight"><div></div><div data-zh="托管、维护和修理，都在其中。我们让你的网站一直正常运作。只要你与我们同在，网站上任何地方坏了，我们都会立刻着手，力争在两个工作日内免费修好。">Hosting, upkeep and repairs, all in one. We keep your site working. If anything on it breaks, we start at once and aim to fix it within two working days, at no cost, for as long as you are with us.</div></div></section>
@@ -1274,7 +1278,7 @@ document.querySelectorAll('[data-carousel]').forEach(c => {
     const p = img.closest('.panel'); lb = document.createElement('div'); lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
     lb.setAttribute('aria-label', img.alt || 'Picture');
     const big = new Image(); big.src = img.currentSrc || img.src; big.alt = img.alt; lb.appendChild(big);
-    const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '[ X ]'; x.setAttribute('aria-label', root.lang.startsWith('zh') ? '关闭' : 'Close'); lb.appendChild(x);
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'button x'; x.dataset.zh = '关闭'; x.textContent = root.lang.startsWith('zh') ? '关闭' : 'Close'; if (root.lang.startsWith('zh')) x.dataset.enHtml = 'Close'; lb.appendChild(x);
     lb.addEventListener('click', ev => { ev.stopPropagation(); shut(true); });
     document.body.appendChild(lb); requestAnimationFrame(() => lb && lb.classList.add('on')); x.focus({ preventScroll: true });
     history.pushState({ stoaSheet: p.id, picture: 1 }, '');
@@ -1839,35 +1843,71 @@ window.stoaGesture = () => {
   function mark(hide) {
     const show = (b, yes) => { b.tabIndex = yes ? 0 : -1; b.setAttribute('aria-hidden', !yes); if (yes && !b.classList.contains('on')) { b.classList.add('on', 'nudge'); setTimeout(() => b.classList.remove('nudge'), 1500); } else if (!yes) b.classList.remove('on'); };   /* hidden, out of the Tab order (batch 1) */
     const p = open(), st = p && state.get(p);
-    if (hide || !st) { show(down, false); show(up, false); return; }
+    if (hide || !st) { show(down, false); show(up, false); pTocHide(); return; }
     const y = p.scrollTop, i = at(st, y);
     pTocMark(p, st, i);
     show(down, i < st.S.length - 1 && y >= st.E[i] - 2);
     show(up, i > 0 && y <= st.S[i] + 2);
   }
   desk.addEventListener('change', () => document.querySelectorAll('.panel.open').forEach(p => PARTS[p.id] && layout(p)));
-  /* (contents, 2026-12-09, his ask) a preview's Contents in its head, made from the list on its first screen */
+  /* (contents, 2026-12-09, his ask; one kind of contents, his "Fix all eight", 2026-12-09) a preview's parts as the page's own contents are:
+     lines at the right edge that open into their names under a hand; a press glides there. Made from the list on its first screen, hidden there */
   document.querySelectorAll('.panel').forEach(p => {
-    const list = p.querySelector('.two.contents ol'), head = p.querySelector('.p-head'); if (!list || !head) return;
-    const box = document.createElement('div'); box.className = 'p-toc';
-    box.innerHTML = '<button type="button" aria-expanded="false" data-zh="目录">Contents</button>';
-    const ol = list.cloneNode(true); ol.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); box.appendChild(ol);
-    if (document.documentElement.lang.startsWith('zh')) box.querySelectorAll('[data-zh]').forEach(x => { x.dataset.enHtml = x.innerHTML; x.innerHTML = x.dataset.zh; });
-    head.insertBefore(box, head.querySelector('.x'));
+    const list = p.querySelector('.two.contents ol'); if (!list) return;
     p.querySelectorAll('a[data-goto]').forEach(a => { a.tabIndex = 0; a.setAttribute('role', 'link'); });   /* (batch 1) Tab reaches every contents line; Enter follows it */
     p.addEventListener('keydown', e => { const a = e.key === 'Enter' && e.target.closest && e.target.closest('a[data-goto]'); if (a) { e.preventDefault(); a.click(); } });
-    const btn = box.querySelector('button'), set = on => { box.classList.toggle('on', on); btn.setAttribute('aria-expanded', on); };
-    let t = 0;
-    box.addEventListener('mouseenter', () => { clearTimeout(t); if (desk.matches) set(true); });
-    box.addEventListener('mouseleave', () => { t = setTimeout(() => set(false), 250); });
-    btn.addEventListener('click', () => set(!box.classList.contains('on')));
-    window.addEventListener('click', e => { if (e.target.closest && box.contains(e.target) && e.target.closest('a')) setTimeout(() => set(false), 0); }, true);   /* before the glide's own handler, which stops the click */
-    p.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('on')) { e.stopPropagation(); set(false); btn.focus(); } }, true);
+    const links = [...list.querySelectorAll('a[data-goto]')], zhNow = document.documentElement.lang.startsWith('zh');
+    const toc = document.createElement('ol'); toc.className = 'reel-toc p-ticks';
+    toc.innerHTML = links.map((a, k) => { const n = a.querySelector('.n').textContent.trim(), t = a.querySelector('span:not(.n)');
+      const en = t.dataset.enHtml ?? t.innerHTML, zh = (t.dataset.zh || '').replace(/"/g, '&quot;');
+      return `<li><button type="button" data-k="${k}"><span data-zh="${zh}">${en}</span><span>${n}</span><i class="tick" aria-hidden="true"></i></button></li>`; }).join('');
+    const nav = document.createElement('nav'); nav.setAttribute('aria-label', zhNow ? '目录' : 'Contents'); nav.dataset.zhLabel = '目录'; if (zhNow) nav.dataset.enLabel = 'Contents';
+    nav.inert = true; nav.appendChild(toc); document.body.appendChild(nav);   /* outside the sheet, which scrolls (and its blur would carry a fixed child with it) */
+    if (zhNow) toc.querySelectorAll('[data-zh]').forEach(x => { x.dataset.enHtml = x.innerHTML; x.innerHTML = x.dataset.zh; });
+    const lis = [...toc.children], measure = () => { lis.forEach(li => li.style.setProperty('--h', Math.ceil(li.querySelector('button').scrollHeight + 4) + 'px'));
+      const n = lis.length; lis.forEach((li, k) => { li.style.setProperty('--d-open', ((n - 1 - k) * .026) + 's'); li.style.setProperty('--d-shut', (k * .012) + 's'); }); };
+    let shutT = 0; const openUp = yes => { clearTimeout(shutT); if (yes) { toc.classList.add('open'); measure(); } else shutT = setTimeout(() => toc.classList.remove('open'), 300); };
+    toc.addEventListener('mouseenter', () => openUp(true)); toc.addEventListener('mouseleave', () => openUp(false));
+    toc.addEventListener('focusin', () => openUp(true)); toc.addEventListener('focusout', e => { if (!toc.contains(e.relatedTarget)) openUp(false); });
+    toc.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) links[+b.dataset.k].click(); });
+    toc.addEventListener('keydown', e => { const bs = [...toc.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+      if (e.key === 'Escape' && toc.classList.contains('open')) { e.preventDefault(); e.stopPropagation(); clearTimeout(shutT); toc.classList.remove('open'); document.activeElement.blur(); }
+      else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && i >= 0) { e.preventDefault(); e.stopPropagation(); bs[Math.max(0, Math.min(bs.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus(); } });
+    p._ticks = { toc, nav, links, shut: () => { clearTimeout(shutT); toc.classList.remove('open'); } };
   });
+  function pTocHide() { document.querySelectorAll('.panel').forEach(p => { const t = p._ticks; if (!t) return; t.toc.classList.remove('on'); t.nav.inert = true; t.shut(); }); }
   function pTocMark(p, st, i) {
-    const c = st.cards[i]; p.querySelectorAll('.p-toc a[data-goto]').forEach(a => { const t = document.getElementById(a.dataset.goto);
-      const here = !!t && !!c && (c === t || c.contains(t)) && !(t.matches('.slide') && t.hidden); a.setAttribute('aria-current', here); });
+    const tk = p._ticks; if (!tk) return; const c = st.cards[i]; let here = -1;
+    tk.links.forEach((a, k) => { const t = document.getElementById(a.dataset.goto);
+      if (here < 0 && !!t && !!c && (c === t || c.contains(t)) && !(t.matches('.slide') && t.hidden)) here = k; });
+    const show = desk.matches && i > 0; tk.toc.classList.toggle('on', show); tk.nav.inert = !show; if (!show) tk.shut();
+    tk.toc.querySelectorAll('[data-k]').forEach(b => { const k = +b.dataset.k; if (k === here) b.setAttribute('aria-current', 'location'); else b.removeAttribute('aria-current');
+      b.parentElement.classList.toggle('read', here >= 0 && k < here); });
   }
+})();
+</script>
+<script>
+/* (his "Fix all eight", 2026-12-09) the footer comes and goes as the studio's does: up near the bottom, at the first screen and at the end */
+(() => {
+  const desk = matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
+  const ft = document.querySelector('.foot'); if (!ft) return;
+  let near = false, hideT = 0;
+  const live = () => desk.matches && document.querySelectorAll('[data-card]').length > 1;
+  const edge = () => scrollY < innerHeight / 2 || scrollY >= document.documentElement.scrollHeight - innerHeight - 2;
+  const set = () => {
+    const want = live(); if (want !== ft.classList.contains('reel-foot')) ft.classList.toggle('reel-foot', want);
+    if (!want) { ft.classList.remove('up'); return; }
+    ft.classList.toggle('up', near || edge() || ft.matches(':hover, :focus-within'));
+  };
+  addEventListener('mousemove', e => {
+    if (!ft.classList.contains('reel-foot')) return;
+    const n = e.clientY >= innerHeight - Math.max(ft.offsetHeight + 28, 96);
+    if (n) { clearTimeout(hideT); if (!near) { near = true; set(); } }
+    else if (near) { clearTimeout(hideT); hideT = setTimeout(() => { near = false; set(); }, 450); }
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { clearTimeout(hideT); hideT = setTimeout(() => { near = false; set(); }, 450); });
+  ft.addEventListener('focusin', set); ft.addEventListener('focusout', () => setTimeout(set, 0));
+  addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); desk.addEventListener('change', set); set();
 })();
 </script>
 <script>
