@@ -500,8 +500,13 @@ button.button{margin:0;border-radius:0;-webkit-appearance:none;appearance:none;f
 @keyframes reel-toc-in{from{opacity:0;transform:translateY(-.15em)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.reel-toc,.reel-toc li,.reel-toc .tick::after{transition:none!important}.reel-toc.open button > span{animation:none}}
 @media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){.reel-toc{display:none}}
-.reel-mark.on.nudge.down svg{animation:nudge-d .6s cubic-bezier(.3,0,.2,1)}.reel-mark.on.nudge.up svg{animation:nudge-u .6s cubic-bezier(.3,0,.2,1)}
-@keyframes nudge-d{50%{transform:translateY(.35rem)}}@keyframes nudge-u{50%{transform:translateY(-.35rem)}}
+/* (his ask, 2026-12-09: "let this appear less abruptly") a caret comes slowly, out of a blur, and settles a little way into its place
+   instead of bobbing; it still goes at once */
+.reel-mark{filter:blur(.25rem)}
+.reel-mark.on{filter:none;transition:opacity 1.4s cubic-bezier(.3,0,.2,1),filter 1.4s cubic-bezier(.3,0,.2,1)}
+.reel-mark.on.nudge.down svg{animation:nudge-d 1.4s cubic-bezier(.3,0,.2,1)}.reel-mark.on.nudge.up svg{animation:nudge-u 1.4s cubic-bezier(.3,0,.2,1)}
+@keyframes nudge-d{from{transform:translateY(-.3rem)}to{transform:none}}@keyframes nudge-u{from{transform:translateY(.3rem)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.reel-mark,.reel-mark.on{filter:none}.reel-mark.on.nudge svg{animation:none}}
 @media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){
   .reel{padding:0 .7rem}
   .reel .card{min-height:0;padding:4.5rem 0 1rem}
@@ -1463,7 +1468,7 @@ window.stoaGesture = () => {
   refit();
   let firstT = 0, firstOk = false;
   function mark(hide) {
-    const show = (b, yes) => { b.tabIndex = yes ? 0 : -1; b.setAttribute('aria-hidden', !yes); if (yes && !b.classList.contains('on')) { b.classList.add('on', 'nudge'); setTimeout(() => b.classList.remove('nudge'), 700); } else if (!yes) b.classList.remove('on'); };   /* hidden, out of the Tab order (batch 1) */
+    const show = (b, yes) => { b.tabIndex = yes ? 0 : -1; b.setAttribute('aria-hidden', !yes); if (yes && !b.classList.contains('on')) { b.classList.add('on', 'nudge'); setTimeout(() => b.classList.remove('nudge'), 1500); } else if (!yes) b.classList.remove('on'); };   /* hidden, out of the Tab order (batch 1) */
     if (typeof tocMark === 'function' && !hide) tocMark();
     if (hide || !on()) { show(down, false); show(up, false); return; }
     const cs = cards(), i = at(), y = scrollY;
@@ -1832,7 +1837,7 @@ window.stoaGesture = () => {
     b.addEventListener('click', () => { const p = open(); if (p && ready()) turn(p, dir, true, 0); }); document.body.appendChild(b); return b; };
   const down = make('down', 'M9 13l7 7 7-7', 'Next', 1), up = make('up', 'M9 19l7-7 7 7', 'Back', -1);
   function mark(hide) {
-    const show = (b, yes) => { b.tabIndex = yes ? 0 : -1; b.setAttribute('aria-hidden', !yes); if (yes && !b.classList.contains('on')) { b.classList.add('on', 'nudge'); setTimeout(() => b.classList.remove('nudge'), 700); } else if (!yes) b.classList.remove('on'); };   /* hidden, out of the Tab order (batch 1) */
+    const show = (b, yes) => { b.tabIndex = yes ? 0 : -1; b.setAttribute('aria-hidden', !yes); if (yes && !b.classList.contains('on')) { b.classList.add('on', 'nudge'); setTimeout(() => b.classList.remove('nudge'), 1500); } else if (!yes) b.classList.remove('on'); };   /* hidden, out of the Tab order (batch 1) */
     const p = open(), st = p && state.get(p);
     if (hide || !st) { show(down, false); show(up, false); return; }
     const y = p.scrollTop, i = at(st, y);
