@@ -701,8 +701,17 @@ html.sheet-open{overflow:hidden}
     <p class="c-lead" data-zh="我们是一家出版社。我们设计名称、标志和字体，建造并照看网站，也印刷、出版你所写的东西，从一张传单到一本书：为公司、商店、咖啡馆、学校、慈善机构、会众，或艺术家。">We are a press. We design names, marks and type, build and look after websites, and print and publish what you write, from a leaflet to a book: for a firm, a shop, a café, a school, a charity, a congregation or an artist.</p>
     <p class="c-sub c-why" data-zh="我们为你做的一切，都用你自己的名字。由我们照看的网站，还会从我们做的每一个网站中受益；你随时可以离开，带走你的文字、图片和域名。">Everything we make for you carries your own name. A site we look after also gains from every other site we make, and you can leave whenever you like, with your words, pictures and web address.</p>
   </section>
-  <section class="card" data-card>
+  <!-- Now at Stoa (his "Go for it", 2026-12-09): everyone we work with as one whole, the first chapter after the opening and in the contents,
+       named as the window on every client's site is; what they post appears here and on every site we make. One run of cards: events and news first, then the sites -->
+  <section class="card" data-card id="commons">
     <p class="c-no">01</p>
+    <h2 class="c-h" data-zh="此刻在 Stoa">Now at Stoa</h2>
+    <p class="c-sub" data-zh="与我们合作的每一位，都在这里：他们的活动、消息和出售的物品，与他们的网站并列。他们发布的内容会出现在这里，也会出现在我们所做的每个网站上的一个小窗口里，让一处的读者找到其他各处。与我们合作，你的内容也会出现在这里。">Everyone we work with, in one place: what each of them has on, their news and things for sale, beside their sites. What they post appears here and in a small window on every site we make, so the readers of one find the others. Work with us, and yours appears here too.</p>
+    <div class="c-cards" data-cards></div>
+    <p class="c-more" hidden><a href="#" class="u" data-cal data-zh="把这些活动加入你的日历">Add these events to your calendar</a></p>
+  </section>
+  <section class="card" data-card>
+    <p class="c-no">02</p>
     <h2 class="c-h" data-zh="三种网站">Three kinds of site</h2>
     <p class="c-sub" data-zh="不确定需要哪一种？<a class=&quot;u&quot; data-open=&quot;begin-sheet&quot; href=&quot;#begin&quot;>告诉我们你的企业或机构</a>，我们来推荐。">Not sure which you need? <a class="u" data-open="begin-sheet" href="#begin">Tell us about your business or organisation</a>, and we’ll recommend one.</p>
     <div class="c-tiers"><!-- by who each serves, not by the sites built so far (his pick, 2026-12-06) -->
@@ -713,7 +722,7 @@ html.sheet-open{overflow:hidden}
   </section>
   <!-- names, logos, print and books (his "we're offering graphics too", 2026-12-08); delivered as one page of their own, as in the post he sent ("how it's packaged") -->
   <section class="card" data-card>
-    <p class="c-no">02</p>
+    <p class="c-no">03</p>
     <h2 class="c-h" data-zh="名称、标志、印刷与出版">Names, logos, print and books</h2>
     <p class="c-sub" data-zh="不论有没有网站。我们做好的一切，都放在只属于你的一页上交给你：每一个版本都可以下载，旁边是它的颜色、字体、它需要的留白，以及不该怎样用它。">With a website or without one. Whatever we make arrives on one page of your own: every version ready to download, beside its colours, its type, the room it needs and how not to use it.</p>
     <div class="c-tiers">
@@ -724,7 +733,7 @@ html.sheet-open{overflow:hidden}
   </section>
   <!-- Kept by the month (his "I want to build what you say", 2026-12-07): the promise in four lines, the whole of it in its panel -->
   <section class="card" data-card>
-    <p class="c-no">03</p>
+    <p class="c-no">04</p>
     <h2 class="c-h" data-zh="托管与照看">Hosting and care</h2>
     <p class="c-sub" data-zh="网站建好之后，由我们托管、保障安全，坏了的地方由我们修好。">Once your site is built, we host it, keep it safe and fix anything that breaks.</p>
     <ol class="c-list">
@@ -739,7 +748,7 @@ html.sheet-open{overflow:hidden}
   </section>
   <!-- Prices (2026-12-07): one rule, no stacking, the arithmetic shown; the figures are mine, his to change -->
   <section class="card" data-card id="prices">
-    <p class="c-no">04</p>
+    <p class="c-no">05</p>
     <h2 class="c-h" data-zh="费用">What it costs</h2>
     <p class="c-sub" data-zh="网站按页付费，之后按月支付托管与照看，其中包括你的域名和字体授权。印刷品的设计有固定价格，印刷按每一份工作报价。名称、标志或书，我们先报价，由你决定。">A site is priced by the page, then by the month for hosting and care, which includes your web address and your typefaces’ licences. Designing print has a set price, and the printing is priced for each job. A name, a logo or a book we price before we begin, and you decide.</p>
     <dl class="price-rows c-prices">
@@ -758,7 +767,7 @@ html.sheet-open{overflow:hidden}
     <p class="c-more"><a data-open="begin-sheet" class="u" href="#begin" data-zh="向我们询价">Ask us for a price</a></p>
   </section>
   <section class="card" data-card>
-    <p class="c-no">05</p>
+    <p class="c-no">06</p>
     <h2 class="c-h" data-zh="我们怎样与你合作">How we work with you</h2>
     <ol class="c-list">
       <li><span>01</span><span data-zh="每个网站都由我们亲手建造，也由我们亲自回复你。">We build every site ourselves, and answer you ourselves.</span></li>
@@ -769,21 +778,12 @@ html.sheet-open{overflow:hidden}
   </section>
   <!-- Begin: the one way in; the sheet lands on Daniel's desk as an enquiry, and he writes back -->
   <section class="card" data-card id="begin">
-    <p class="c-no">06</p>
+    <p class="c-no">07</p>
     <h2 class="c-h" data-zh="开始">Begin</h2>
     <p class="c-sub" data-zh="告诉我们你需要什么。我们会在两个工作日内给你回信。">Tell us what you need. We’ll write back to you within two working days.</p>
     <p class="c-more"><button type="button" class="button c-begin" data-open="begin-sheet" data-zh="开始 &rarr;">Begin &rarr;</button></p>
   </section>
 </div>
-
-<main class="commons" id="commons" hidden>
-  <section><hr><div class="two lead"><div data-zh="我们的客户">Our Clients</div><div><p data-zh="我们为之建站的商家和个人，每一位都以自己的一张图片呈现。以下是他们的活动、消息和出售的物品。">The businesses and people we make sites for, each shown by one picture of their own. Below are their events, news and things for sale.</p><p><a href="#" data-cal data-zh="把客户的活动加入你的日历">Add our clients’ events to your calendar</a></p></div></div></section>
-  <section data-part="roll" hidden><hr><div class="two tight"><div data-zh="他们的网站">Their Sites</div><div class="c-cards" data-cards></div></div></section>
-  <section data-part="on" hidden><hr><div class="two tight"><div data-zh="活动">Events</div><div class="c-cards" data-cards></div></div></section>
-  <section data-part="notice" hidden><hr><div class="two tight"><div data-zh="消息">News</div><div class="c-cards" data-cards></div></div></section>
-  <section data-part="item" hidden><hr><div class="two tight"><div data-zh="出售">For Sale</div><div class="c-cards" data-cards></div></div></section>
-  <section class="c-end"><hr><div class="two tight"><div></div><div class="p-end"><p data-zh="告诉我们你需要什么，我们会在两个工作日内回信。">Tell us what you need, and we’ll write back within two working days.</p><a class="button" href="#begin" data-open="begin-sheet" data-zh="开始 &rarr;">Begin &rarr;</a></div></div></section>
-</main>
 
 <footer class="foot">
   <!-- (Begin, 2026-12-09) About a button, as "Begin →" on its card -->
@@ -1025,16 +1025,16 @@ document.querySelectorAll('.reader-size [data-z]').forEach(b => b.addEventListen
   const date = (v, zh) => new Date(v.length > 10 ? v : v + 'T12:00').toLocaleDateString(zh ? 'zh-CN' : 'en-CA', { day: 'numeric', month: 'long', year: 'numeric' }) + (v.length > 10 ? ' ' + v.slice(11, 16) : '');
   const when = p => p.starts ? L(date(p.starts) + (p.ends ? ' – ' + date(p.ends) : ''), date(p.starts, 1) + (p.ends ? ' – ' + date(p.ends, 1) : '')) : '';
   const card = (href, img, k, n, w, by) => `<${href ? `a href="${e(href)}" target="_blank" rel="noopener"` : 'div'} class="c-card">${img ? `<img src="${e(img)}" alt="" loading="lazy">` : ''}<div class="k">${k}</div><div class="n">${e(n)}</div>${w ? `<div class="w">${e(w)}</div>` : ''}${by ? `<div class="by">${by}</div>` : ''}</${href ? 'a' : 'div'}>`;
-  const fill = (part, html) => { if (!html) return; const sec = box.querySelector(`[data-part="${part}"]`); sec.querySelector('[data-cards]').innerHTML = html; sec.hidden = false; };
+  const parts = {}, fill = (part, html) => { if (html) parts[part] = html; };   /* one run of cards (his "Go for it", 2026-12-09): events and news first, then the sites */
   fill('roll', members.map(m => card(m.url, m.piece, `${m.founding ? L('Founding', '创始') + ' · ' : ''}${e(TIER[m.tier] || '')}${m.trade ? ' · ' + e(m.trade) : ''} · ${L('since ' + m.since, m.since + ' 年起')}`, m.name,
     m.piece_title ? m.piece_title + (m.piece_year ? ', ' + m.piece_year : '') : '', '')).join(''));
   const post = p => card(p.link || (sites[p.site] || {}).url, p.picture, [L(...KIND[p.kind]), when(p), p.price && e(p.price), p.place && e(p.place)].filter(Boolean).join(' · '), p.title, p.body, [(sites[p.site] || {}).name || '', ...(p.with || []).map(w => w.name)].filter(Boolean).map(e).join(L(' and ', '与')));   /* a shared event: both hosts (2026-12-07) */
   fill('on', posts.filter(p => p.kind === 'event' || p.kind === 'class').map(post).join(''));
   fill('notice', posts.filter(p => p.kind === 'notice').map(post).join(''));
   fill('item', posts.filter(p => p.kind === 'item').map(post).join(''));
+  box.querySelector('[data-cards]').innerHTML = ['on', 'notice', 'item', 'roll'].map(k => parts[k] || '').join('');
   const cal = box.querySelector('[data-cal]');
-  if (posts.some(p => p.starts)) cal.href = API.replace(/^http/, 'webcal').replace('webcal://localhost', 'http://localhost') + '/board.ics'; else cal.closest('p').hidden = true;
-  box.hidden = false;
+  if (posts.some(p => p.starts)) { cal.href = API.replace(/^http/, 'webcal').replace('webcal://localhost', 'http://localhost') + '/board.ics'; cal.closest('p').hidden = false; }
 })();
 /* Begin: the enquiry goes to the studio, which keeps it for Daniel and says when he will write back */
 /* the tongue: each [data-zh] holds its Chinese; the English is kept on first switch */
@@ -1353,7 +1353,7 @@ window.stoaGesture = () => {
   const offer = document.getElementById('offer'); if (!offer) return;
   const desk = matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
   const still = matchMedia('(prefers-reduced-motion:reduce)');
-  const cards = () => [document.querySelector('header.index'), ...offer.querySelectorAll('[data-card]'), ...[document.getElementById('commons')].filter(c => c && !c.hidden)];
+  const cards = () => [document.querySelector('header.index'), ...offer.querySelectorAll('[data-card]')];
   let busy = false, last = 0;
   const on = () => desk.matches && !document.querySelector('.panel.open') && !document.documentElement.classList.contains('veiled');
   const top = c => Math.round(c.getBoundingClientRect().top + scrollY);
@@ -1511,7 +1511,7 @@ window.stoaGesture = () => {
   addEventListener('keydown', e => { if (!on() || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select,[contenteditable]')) return;
     if (/^[1-9]$/.test(e.key) && numbered[+e.key - 1]) { e.preventDefault(); jump(entries.indexOf(numbered[+e.key - 1])); } });
   function tocMark(want) {
-    const c = want || cards()[at()], show = on() && c && c !== document.querySelector('header.index') && c.id !== 'commons';
+    const c = want || cards()[at()], show = on() && c && c !== document.querySelector('header.index');
     toc.classList.toggle('on', !!show); nav.inert = !show;   /* hidden, out of the Tab order (batch 1) */
     const here = entries.indexOf(c); toc.querySelectorAll('[data-k]').forEach(b => { if (+b.dataset.k === here) b.setAttribute('aria-current', 'location'); else b.removeAttribute('aria-current'); b.parentElement.classList.toggle('read', here >= 0 && +b.dataset.k < here); });
     if (!show) { clearTimeout(shutT); toc.classList.remove('open'); }
