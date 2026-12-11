@@ -264,6 +264,8 @@ a.c-card:hover{border-color:var(--ink)}
 .c-card .w{margin:0 .2rem;white-space:pre-line}
 .c-card .by{color:var(--grey);margin:.5rem .2rem 0}
 @media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){.commons{padding:0 .7rem 12rem}.c-cards{grid-template-columns:1fr}.commons .two{grid-template-columns:1fr;gap:.6rem}}
+/* Now at Stoa on a phone held sideways and a tablet: two across or three, so one card's picture never outgrows the screen (phone review, 2026-12-10) */
+@media (hover:none) and (pointer:coarse) and (min-width:600px) and (max-width:1199px){.c-cards{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}}
 @media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){
   body{font-size:var(--reading)}
   .index{padding:.7rem .7rem 9rem}
@@ -280,6 +282,7 @@ a.c-card:hover{border-color:var(--ink)}
   .foot .button,.light-switch button,.reader-size button,.tongue button{position:relative}
   .foot .button::before,.light-switch button::before,.reader-size button::before,.tongue button::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
   .crown{top:.7rem;right:.7rem}
+  .crown .button{position:relative}.crown .button::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}   /* About, a thumb's full room, its look unchanged (phone review, 2026-12-10) */
   .button{font-size:var(--reading)}
   .live .screen{aspect-ratio:390/844}
   .panel .live{width:min(75%,calc((100svh - 14rem) * 390 / 844));margin-left:auto;margin-right:auto}
@@ -851,6 +854,8 @@ html.sheet-open{overflow:hidden}
   /* the epigraph, Proverbs 9:1 in Latin (his ask, 2026-12-07: "a nod to the stoa/portico") */
   #about .epi{color:var(--grey)}
   #about .epi i{color:var(--ink)}
+  /* on an upright phone About runs the full width, each label above its words (his yes, 2026-12-10); half a phone held about 24 letters a line */
+  @media (max-width:767px){#about .two,#about .two.tight{grid-template-columns:1fr;gap:1.1em}}
   </style>
   <script>
   (function () {
