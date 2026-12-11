@@ -682,6 +682,26 @@ html.sheet-open{overflow:hidden}
   .reel-toc button > span:first-child{max-width:calc((100vw - 2rem) / 6 - 5.2rem - 25px)}
 }
 </style>
+<style id="prices-css">
+/* 2026-12-10: the prices in four groups, two beside two on a computer, one under another on a phone */
+.c-prs{display:grid;grid-template-columns:1fr;row-gap:2.2rem}
+.c-prs h3{font:400 1.5rem/1.1 var(--mono);letter-spacing:-.02em;margin:0 0 .7rem}
+.c-prs dl.price-rows{max-width:none;font-size:var(--reading)}
+.c-prs .places-left{flex-wrap:wrap;margin-top:0;row-gap:.1em}
+html:lang(zh) .c-prs dt,html:lang(zh) .c-prs dd{word-break:keep-all;overflow-wrap:anywhere}
+.reel .c-prs + .c-more{margin-top:2rem}
+/* the visitor's own currency */
+.c-money{margin:0 0 2rem;color:var(--grey)}
+.c-money select{font:inherit;color:var(--ink);background:var(--paper,transparent);border:0;border-bottom:1px solid currentColor;border-radius:0;padding:.1em 0;cursor:pointer}
+@media (hover:none) and (pointer:coarse){.c-money select{min-height:44px;font-size:max(16px,1em)}}
+@media (min-width:768px) and (hover:hover) and (pointer:fine){
+  .c-prs{grid-template-columns:1fr 1fr;column-gap:2.4rem}
+  .c-prs dl.price-rows{grid-template-columns:minmax(6em,2fr) 3fr}
+  .c-prs dl.price-rows dt,.c-prs dl.price-rows dd{padding:.4rem 0}
+  .c-prs dl.price-rows dt{padding-right:.8rem}
+  .c-prs .pr:nth-child(2){order:3}.c-prs .pr:nth-child(3){order:2}.c-prs .pr:nth-child(4){order:4}   /* tall beside tall, short beside short */
+}
+</style>
 </head>
 <body>
 <div class="veil" id="veil" aria-hidden="true">
@@ -753,24 +773,39 @@ html.sheet-open{overflow:hidden}
     </ol>
     <p class="c-more"><a data-open="kept" class="u" href="#kept" data-zh="阅读全文">Read it in full</a></p>
   </section>
-  <!-- Prices (2026-12-07): one rule, no stacking, the arithmetic shown; the figures are mine, his to change -->
+  <!-- Prices (2026-12-07): one rule, no stacking, the arithmetic shown; the figures are mine, his to change. The prices approved 2026-12-10, in four groups -->
   <section class="card" data-card id="prices">
     <p class="c-no">05</p>
     <h2 class="c-h" data-zh="费用">What it costs</h2>
-    <p class="c-sub" data-zh="网站按页付费，之后按月支付托管与照看，其中包括你的域名和字体授权。印刷品的设计有固定价格，印刷按每一份工作报价。名称、标志或书，我们先报价，由你决定。">A site is priced by the page, then by the month for hosting and care, which includes your web address and your typefaces’ licences. Designing print has a set price, and the printing is priced for each job. A name, a logo or a book we price before we begin, and you decide.</p>
-    <dl class="price-rows c-prices">
-      <dt data-zh="第一页">The first page</dt><dd>$900</dd>
-      <dt data-zh="之后每页">Each page after</dt><dd>$300</dd>
-      <dt data-zh="六页的网站">A site of six pages</dt><dd>$2,400</dd>
-      <dt data-zh="托管与照看">Hosting and care</dt><dd data-zh="每月 50 美元，或每年 500 美元（省 100 美元），含每月一小时的修改，以及我们的每一项改进">$50 a month, or $500 a year (you save $100), with an hour of changes each month and every improvement we make</dd>
-      <dt data-zh="海报或卡片">A poster or a card</dt><dd>$150</dd>
-      <dt data-zh="印刷的节目单或小册子">A printed programme or booklet</dt><dd>$450</dd>
-      <dt data-zh="印刷">The printing</dt><dd data-zh="按每一份工作报价，下单之前由你决定">Priced for each job, and you decide before we order it</dd>
-      <dt data-zh="品牌，或要出版的书">Branding, or a book to publish</dt><dd data-zh="我们先报价，由你决定">We price it first, and you decide</dd>
-      <dt data-zh="第二种语言">A second language</dt><dd data-zh="建站费用再加一半">Half as much again to build</dd>
-      <dt data-zh="其他一切">Anything else</dt><dd data-zh="每小时 100 美元，事先报价">$100 an hour, quoted first</dd>
-      <dt><span class="fe-words" data-zh="最早的八位">The first eight</span><span class="places-left" hidden></span></dt><dd data-zh="网站半价，同样的工作；只要你留下，月费就不变">Half price on your website, the same work; the monthly price stays the same for as long as you stay</dd>
-    </dl>
+    <p class="c-sub" data-zh="每一项都先与你说定价格，再开始：说定时付一半，你认可成品时付另一半。托管与照看包括你的域名，以及我们的每一项改进。税另计。">We agree every price before we begin: you pay half then, and half when you approve the finished work. Hosting and care includes your web address and every improvement we make. Any tax is extra.</p>
+    <p class="c-money"><label for="money" data-zh="价格货币：">Prices in</label> <select id="money"><option value="cad" data-zh="加元">Canadian dollars</option><option value="usd" data-zh="美元">US dollars</option><option value="eur" data-zh="欧元">Euros</option><option value="gbp" data-zh="英镑">Pounds</option><option value="cny" data-zh="人民币">Chinese yuan</option></select></p>
+    <div class="c-prs">
+     <div class="pr"><h3 data-zh="网站">A website</h3><dl class="price-rows">
+      <dt data-zh="六页">Six pages</dt><dd data-zh="2,400 加元">$2,400</dd>
+      <dt data-zh="按页计">By the page</dt><dd data-zh="第一页 900 加元，之后每页 300 加元；沿用已设计好的页面，每页 100 加元">$900 for the first, $300 for each one after; $100 if it repeats a page we’ve designed</dd>
+      <dt data-zh="第二种语言">A second language</dt><dd data-zh="建站费用加三分之一；由我们翻译，则加一半">A third more to build; half more if we translate it</dd>
+      <dt data-zh="艺术家和小型慈善机构">Artists and small charities</dt><dd data-zh="减四分之一：六页 1,800 加元，可分十二个月付">A quarter off: $1,800 for six pages, which you may pay over twelve months</dd>
+      <dt><span class="fe-words" data-zh="最早的八位">The first eight</span><span class="places-left" hidden></span></dt><dd data-zh="网站减三分之一：六页 1,600 加元；只要你留下，月费就不变">A third off your website: $1,600 for six pages. Your monthly price stays the same for as long as you stay</dd>
+     </dl></div>
+     <div class="pr"><h3 data-zh="托管与照看">Hosting and care</h3><dl class="price-rows">
+      <dt data-zh="含每季一小时的修改">With an hour of changes a season</dt><dd data-zh="每月 50 加元，或每年 500 加元">$50 a month, or $500 a year</dd>
+      <dt data-zh="含每月一小时的修改">With an hour of changes a month</dt><dd data-zh="每月 95 加元，或每年 950 加元">$95 a month, or $950 a year</dd>
+      <dt data-zh="其他一切">Anything else</dt><dd data-zh="每小时 100 加元，事先报价">$100 an hour, quoted first</dd>
+     </dl></div>
+     <div class="pr"><h3 data-zh="名称、标志与书">A name, a logo and books</h3><dl class="price-rows">
+      <dt data-zh="名称">A name</dt><dd data-zh="900 加元">$900</dd>
+      <dt data-zh="标志">A logo</dt><dd data-zh="1,000 加元">$1,000</dd>
+      <dt data-zh="使用说明一页">A page of guidelines</dt><dd data-zh="300 加元">$300</dd>
+      <dt data-zh="以上三项，加一页网站和名片">All three, with a one-page website and cards</dt><dd data-zh="2,800 加元（单独计为 3,250 加元）">$2,800, for $3,250 of work</dd>
+      <dt data-zh="约 150 页的书">A book of about 150 pages</dt><dd data-zh="1,800 加元起；全书配图约 2,850 加元。编辑另计">From $1,800; about $2,850 with pictures throughout. Editing is extra</dd>
+     </dl></div>
+     <div class="pr"><h3 data-zh="印刷品">Print</h3><dl class="price-rows">
+      <dt data-zh="卡片">A card</dt><dd data-zh="150 加元">$150</dd>
+      <dt data-zh="海报">A poster</dt><dd data-zh="250 加元；网站由我们建造，或沿用做过的设计，150 加元；另加一种尺寸 75 加元">$250; $150 if we built your website or it repeats one we made; $75 for another size</dd>
+      <dt data-zh="节目单或小册子">A programme or booklet</dt><dd data-zh="八页以内 450 加元，之后每页 40 加元；下一份同样的，250 加元">$450 up to eight pages, then $40 a page; $250 for the next one like it</dd>
+      <dt data-zh="印刷">The printing</dt><dd data-zh="按我们的成本，另加 50 加元订印和检查；先由你决定">What it costs us, plus $50 to order and check it; you decide first</dd>
+     </dl></div>
+    </div>
     <p class="c-more"><a data-open="begin-sheet" class="u" href="#begin" data-zh="向我们询价">Ask us for a price</a></p>
   </section>
   <section class="card" data-card>
@@ -899,13 +934,17 @@ html.sheet-open{overflow:hidden}
         <label class="b-opt"><input type="checkbox" name="needs" value="A book to publish" data-k="book"><span data-zh="一本要出版的书">A book to publish</span></label>
         <label class="b-opt"><input type="checkbox" name="needs" value="Not sure yet, or a question" data-k="ask"><span data-zh="还不确定，或者有个问题">Not sure yet, or a question</span></label>
         <dl class="b-price" hidden>
-          <div data-for="site"><dt data-zh="一个六页的网站">A website of six pages</dt><dd data-zh="2,400 美元：第一页 900 美元，之后每页 300 美元">$2,400: $900 for the first page, $300 for each one after</dd></div>
-          <div data-for="site"><dt data-zh="之后由我们照看">Then we look after it</dt><dd data-zh="每月 50 美元，或每年 500 美元（省 100 美元），包括每月一小时的修改，以及我们的每一项改进">$50 a month, or $500 a year (you save $100), with an hour of changes each month and every improvement we make</dd></div>
-          <div data-for="print"><dt data-zh="海报或卡片">A poster or a card</dt><dd>$150</dd></div>
-          <div data-for="print"><dt data-zh="印刷的节目单或小册子">A printed programme or booklet</dt><dd>$450</dd></div>
-          <div data-for="print"><dt data-zh="印刷">The printing</dt><dd data-zh="按每一份工作报价，下单之前由你决定">Priced for each job, and you decide before we order it</dd></div>
-          <div data-for="mark book"><dt data-zh="名称、标志或书">A name, a logo or a book</dt><dd data-zh="我们先报价，由你决定">We price it first, and you decide</dd></div>
-          <div data-for="site"><dt><span class="fe-words" data-zh="最早的八位">The first eight</span><span class="places-left" hidden></span></dt><dd data-zh="网站半价，同样的工作">Half price on your website, the same work</dd></div>
+          <div data-for="site"><dt data-zh="一个六页的网站">A website of six pages</dt><dd data-zh="2,400 加元：第一页 900 加元，之后每页 300 加元">$2,400: $900 for the first page, $300 for each one after</dd></div>
+          <div data-for="site"><dt data-zh="之后由我们照看">Then we look after it</dt><dd data-zh="每月 50 加元，含每季一小时的修改；或每月 95 加元，含每月一小时的修改">$50 a month with an hour of changes each season, or $95 with an hour each month</dd></div>
+          <div data-for="site"><dt data-zh="艺术家和小型慈善机构">Artists and small charities</dt><dd data-zh="网站减四分之一">A quarter off the website</dd></div>
+          <div data-for="site"><dt><span class="fe-words" data-zh="最早的八位">The first eight</span><span class="places-left" hidden></span></dt><dd data-zh="网站减三分之一，同样的工作">A third off your website, the same work</dd></div>
+          <div data-for="mark"><dt data-zh="名称">A name</dt><dd data-zh="900 加元">$900</dd></div>
+          <div data-for="mark"><dt data-zh="标志">A logo</dt><dd data-zh="1,000 加元">$1,000</dd></div>
+          <div data-for="print"><dt data-zh="卡片">A card</dt><dd data-zh="150 加元">$150</dd></div>
+          <div data-for="print"><dt data-zh="海报">A poster</dt><dd data-zh="250 加元">$250</dd></div>
+          <div data-for="print"><dt data-zh="节目单或小册子">A programme or booklet</dt><dd data-zh="八页以内 450 加元">$450 up to eight pages</dd></div>
+          <div data-for="print"><dt data-zh="印刷">The printing</dt><dd data-zh="按我们的成本，另加 50 加元；下单之前由你决定">What it costs us, plus $50; you decide before we order it</dd></div>
+          <div data-for="book"><dt data-zh="约 150 页的书">A book of about 150 pages</dt><dd data-zh="1,800 加元起">From $1,800</dd></div>
         </dl>
       </fieldset>
       <fieldset class="b-step" data-step="2" hidden>
@@ -952,7 +991,7 @@ html.sheet-open{overflow:hidden}
     <section><hr><div class="two tight"><div data-zh="我们照看的">What We Look After</div><div data-zh="你的域名。我们以你的名义登记，每年续期，并留意日期，不让它过期；它每年的费用包含在托管与照看之中。<br><br>你的字体。我们为你的网站授权字体，授权费也包含在托管与照看之中。<br><br>你的网站，安全稳妥。它由简单的网页组成，没有插件，公开的网站上也没有登录入口，所以几乎无从闯入。浏览器里网址旁的锁，由我们保持更新。<br><br>一切都有副本。我们保存你网站的每一个版本，每晚为你的帖子存一份副本，随时可以恢复其中任何一份。<br><br>有东西被夺走时帮你。如果你的域名被人夺走，我们会尽一切努力把它取回；如果你的邮箱或其他账号丢失，我们帮你一步步找回。">Your web address. We register it in your name and renew it every year, watching the date so it does not lapse. Its yearly fee is part of hosting and care.<br><br>Your typefaces. We license them for your site, and the licences are part of hosting and care too.<br><br>Your site, kept safe. It is made of plain pages, with no plugins and no sign-in on the public site, so there is very little to break into. We keep the lock beside your web address in the browser renewed.<br><br>A copy of everything. We keep every version of your site, and a copy of your posts each night, and can put any of them back.<br><br>Help when something is taken. If your web address is ever taken over, we do all we can to get it back. If your email or another account is lost, we help you through getting it back.</div></div></section>
     <section><hr><div class="two tight"><div data-zh="每个网站教给我们的">What Every Site Teaches Us</div><div data-zh="我们做的每一个网站都教会我们一些东西：什么能吸引人来、什么好读、怎样保持网站安全。一旦我们找到更好的做法，就会把它用到我们照看的每一个网站上，这是托管与照看的一部分，并告诉你改了什么；较大的改动，我们先给你看。">Every site we make teaches us something: what brings people in, what reads well, what keeps a site safe. When we find a better way, we bring it to every site we look after, as part of hosting and care, and tell you what changed. Larger changes we show you first.</div></div></section>
     <section><hr><div class="two tight"><div data-zh="你自己做的">What You Do Yourself</div><div data-zh="在你的私人页面上发布消息、活动和出售的东西。我们为你的网站设置好之后，它们会立刻出现在网站上，经我们读过之后也出现在我们的首页上。<br><br>在为你的网站定下的范围内，选择你的颜色和字体。<br><br>在你网站的任何地方给我们留言，我们就在原处回复。<br><br>有问题时告诉我们：私人页面上一个按钮，我们会告诉你何时修好。">Post your news, events and things for sale from your private page. Once we have set your site up for them, they show on it at once, and on our front page once we have read them.<br><br>Choose your colours and type from your site’s range.<br><br>Leave us a note anywhere on your site. We answer it there.<br><br>Tell us when something is wrong: one button on your private page, and we tell you by when it will be fixed.</div></div></section>
-    <section><hr><div class="two tight"><div data-zh="修改">Changes</div><div data-zh="小的修改包含在托管与照看之中：一个词、一张图片、一则帖子的更正，每月最多一小时。若某项修改会超过这一小时，我们先告诉你价格（每小时 100 美元），由你决定。按网站原有形式新加一个页面是 300 美元；较大的工作，比如新的版块或新的页面类型，我们先报价，由你决定。">Small changes are part of hosting and care: a word, a picture, a post put right, up to an hour each month. If a change would take you past the hour, we tell you the price first ($100 an hour), and you decide. A new page in your site’s own form is $300; larger work, such as a new section or a new kind of page, we price first, and you decide.</div></div></section>
+    <section><hr><div class="two tight"><div data-zh="修改">Changes</div><div data-zh="小的修改包含在托管与照看之中：一个词、一张图片、一则帖子的更正，每季最多一小时；若选择每月 95 加元，则每月最多一小时。若某项修改会超过这一小时，我们先告诉你价格（每小时 100 加元），由你决定。新加一个页面，沿用已设计好的是 100 加元，重新设计的是 300 加元；较大的工作，比如新的版块或新的页面类型，我们先报价，由你决定。">Small changes are part of hosting and care: a word, a picture, a post put right, up to an hour each season, or an hour each month at $95 a month. If a change would take you past the hour, we tell you the price first ($100 an hour), and you decide. A new page that repeats one we’ve designed is $100, and one we design afresh is $300; larger work, such as a new section or a new kind of page, we price first, and you decide.</div></div></section>
     <section><hr><div class="two tight"><div data-zh="创始客户">Founding Clients</div><div data-zh="Stoa 最早的八位客户：在留下的期间，每月的价格始终不变；在我们的首页上排在最前；一同决定 Stoa 怎样成长：它的活动、它的印刷品、下一位加入的人。">Our first eight clients keep their monthly price for as long as they stay, come first on our front page, and help decide how Stoa grows: its events, its print, who joins next.</div></div></section>
     <section><hr><div class="two tight"><div data-zh="如果你离开">If You Leave</div><div data-zh="你随时可以离开。你带走你的域名、文字和图片，以及一份网站副本。字体由我们授权，所以留在我们这里；我们的托管与照看也一样。你的网站将需要新的字体、新的托管和照看它的人，也不再从我们做的每一个网站中受益。我们的狮子和那扇小窗也会取下。">You can leave at any time. You take your web address, your words and pictures, and a copy of your site. The typefaces stay with us, since we license them, and so do our hosting and care: your site would need new fonts, a new host and someone to look after it, and it would no longer gain from every site we make. Our lion and the window come off.</div></div></section>
     <section><hr></section>
@@ -2223,6 +2262,31 @@ window.stoaGesture = () => {
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* 2026-12-10: each visitor's own currency (his word: Americans in US dollars, Europeans in euros, the Chinese in yuan). It follows the
+   country, never the tongue: the studio says which (/api/places), and the visitor may choose another. PRICES is worker/money.js's; change both. */
+(() => {
+  const PRICES = {usd:{40:28,50:35,75:55,95:70,100:70,150:105,250:175,300:210,450:315,500:350,900:630,950:700,1000:700,1600:1120,1800:1260,2400:1680,2800:1950,2850:2000,3250:2275},eur:{40:26,50:33,75:50,95:62,100:65,150:100,250:165,300:195,450:290,500:330,900:585,950:620,1000:650,1600:1040,1800:1170,2400:1560,2800:1825,2850:1850,3250:2115},gbp:{40:22,50:27,75:42,95:52,100:55,150:85,250:135,300:165,450:245,500:270,900:495,950:520,1000:550,1600:880,1800:990,2400:1320,2800:1525,2850:1550,3250:1790},cny:{40:190,50:240,75:360,95:450,100:480,150:720,250:1200,300:1440,450:2160,500:2400,900:4320,950:4500,1000:4800,1600:7680,1800:8640,2400:11520,2800:13400,2850:13600,3250:15600}};
+  const SIGN = { usd: 'US$', eur: '\u20ac', gbp: '\u00a3', cny: '\u00a5' }, ZH = { usd: ' 美元', eur: ' 欧元', gbp: ' 英镑', cny: ' 元' };
+  const pick = document.getElementById('money'), was = new Map(), zh = () => document.documentElement.lang.startsWith('zh');
+  document.querySelectorAll('#prices [data-zh], #begin-sheet [data-zh], #kept [data-zh]').forEach(el => {
+    const en = el.dataset.enHtml !== undefined ? el.dataset.enHtml : el.innerHTML, z = el.dataset.zh;
+    if (/\$\d/.test(en) || /\d 加元/.test(z)) was.set(el, [en, z]); });
+  function show(m) {
+    const p = PRICES[m], n = (all, x, f) => { const v = p[+x.replace(/,/g, '')]; return v ? f(v.toLocaleString('en-CA')) : all; };
+    was.forEach(([en, z], el) => {
+      el.dataset.enHtml = p ? en.replace(/\$(\d[\d,]*\d|\d)/g, (all, x) => n(all, x, v => SIGN[m] + v)) : en;
+      el.dataset.zh = p ? z.replace(/(\d[\d,]*) 加元/g, (all, x) => n(all, x, v => v + ZH[m])) : z;
+      el.innerHTML = zh() ? el.dataset.zh : el.dataset.enHtml; });
+    pick.value = p ? m : 'cad';
+  }
+  pick.addEventListener('change', () => { show(pick.value); try { localStorage.setItem('stoa-money', pick.value); } catch (e) {} });
+  let kept = ''; try { kept = localStorage.getItem('stoa-money') || ''; } catch (e) {}
+  if (kept) show(kept);
+  else fetch((/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://studio.stoapress.workers.dev') + '/api/places').then(x => x.ok ? x.json() : null).then(d => { if (d && PRICES[d.money] && !pick.dataset.touched) show(d.money); }).catch(() => {});
+  pick.addEventListener('change', () => { pick.dataset.touched = '1'; });
 })();
 </script>
 </body>
