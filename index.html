@@ -2133,16 +2133,18 @@ window.stoaGesture = () => {
       group.setAttribute('transform', `translate(0 ${dy.toFixed(2)}) rotate(${pitch.toFixed(3)} ${cx} ${cy})`);
     }
 
-    // the clock (his words, 2026-12-09: "more aggressive, from slow to fast"): it begins in slow motion and at once gathers speed,
-    // hardest at first, so it lunges into its gallop: full speed after about two seconds; taken away, the strength falls in half a second
-    const SLOW = 0.3, BUILD = 2.2;
-    let ph = .29, amp = 0, want = 0, held = false, last = 0, raf = 0, stay = 0;   // the first hover opens on the raised forepaw striking down, not on a held reach
+    // the clock: a hover runs exactly as the opening does (his word, 2026-12-10: "the exact same as the one which appears when I reload the page"):
+    // slow and steady, then quickening to full speed, and it keeps on at full while the hand stays; taken away, the legs come to rest in half a second.
+    // these are the opening's own SLOWLY, STEADY and QUICKEN: change one, change the other
+    const SLOWLY = .22, STEADY = 1.6, QUICKEN = .8, SLOW = .3;   // SLOW: the speed above which the stride starts to shorten
+    const START = .29;   // every run opens on the raised forepaw striking down, not on a held reach
+    let ph = START, amp = 0, want = 0, held = false, last = 0, raf = 0, stay = 0;
     function tick(t) {
       const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
       const sp = window.StoaLion.speed;
       const target = (want || held) ? 1 : 0;
-      stay = target ? stay + dt * sp : Math.max(0, stay - dt * sp * 2);   // how long the hand has stayed; it runs down after
-      const gather = api.pace ? api.pace(stay) : SLOW + (1 - SLOW) * (1 - Math.pow(1 - Math.min(1, stay / BUILD), 2.2));
+      if (target) stay += dt * sp;   // how long the hand has stayed
+      const gather = api.pace ? api.pace(stay) : SLOWLY + (1 - SLOWLY) * ss(STEADY, STEADY + QUICKEN, stay);
       const rate = 1 / .5;   // the legs come into stride, and go out of it, in half a second
       amp = target ? Math.min(1, amp + dt * sp * rate) : Math.max(0, amp - dt * sp * rate);
       const e = amp * amp * (3 - 2 * amp);
@@ -2150,7 +2152,7 @@ window.stoaGesture = () => {
       pose(ph, e);
       if (amp > 0 || target) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; stay = 0; }
     }
-    const go = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
+    const go = () => { if (!raf) { last = 0; ph = START; raf = requestAnimationFrame(tick); } };
     const api = { pose, state: () => ({ ph, amp, stay }), hold(v) { held = v; if (v) go(); }, start() { want = 1; go(); }, stop() { want = 0; go(); }, svg };
     return api;
   }
