@@ -37,7 +37,9 @@
    "(max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px)" (touch, 2026-12-09: at the computer's 0.9vw its words were 8.6 to 9.5px) */
 /* (type size, 2026-12-09) the reader's own size, A− A A+ at the foot as in the studio, kept in this browser (stoa-reader): every rem follows it */
 :root{--reader:1}
-html{font-size:calc(.9vw * var(--reader))}
+/* (type size B, his pick, 2026-12-10) on a computer the type is set a step smaller: A is what A− was, A+ is what A was, A− a step under again;
+   the switches keep their values (.9, 1, 1.18), which still hold on a phone; here 1.18 is read as 1/.9, so A+ lands exactly on the old size */
+html{font-size:calc(.81vw * min(var(--reader), 1 + (var(--reader) - 1) * .6173))}
 @media (max-width:767px), (hover:none) and (pointer:coarse) and (max-width:1199px){html{font-size:calc(11.2px * var(--reader))}}
 /* the reading size, closer to Eikona's (his ask, 2026-12-06): 1.25rem is 16px at 1440 wide and 21.6px at 1920; 14.5px on a phone. Was .85rem (11px). */
 :root{--reading:1.25rem}
@@ -1008,7 +1010,9 @@ document.querySelectorAll('.prefs').forEach(box => {
 /* (type size, 2026-12-09) A− A A+: smaller, as set, larger; kept in this browser, as in the studio */
 function setReader(z) { root.style.setProperty('--reader', z); root.classList.toggle('reader-big', +z > 1);   /* (batch 3) for the narrow price table */
   document.querySelectorAll('.reader-size [data-z]').forEach(x => { const on = +x.dataset.z === +z; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); }
-try { const z = +localStorage.getItem('stoa-reader'); if (z) setReader(z); } catch (e) {}
+try { let z = +localStorage.getItem('stoa-reader');
+  if (z === .9 && !localStorage.getItem('stoa-reader-b') && matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)').matches) { z = 1; localStorage.setItem('stoa-reader', '1'); }   /* the old A− is the new A (2026-12-10) */
+  localStorage.setItem('stoa-reader-b', '1'); if (z) setReader(z); } catch (e) {}
 document.querySelectorAll('.reader-size [data-z]').forEach(b => b.addEventListener('click', () => { setReader(b.dataset.z); try { localStorage.setItem('stoa-reader', b.dataset.z); } catch (e) {} dispatchEvent(new Event('resize')); }));
 /* the commons: the roll and the board, read from the studio (only what Stoa has read); here on this Mac, online from the studio's address */
 (async () => {
