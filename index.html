@@ -150,6 +150,8 @@ hr{border:0;height:1px;background:var(--rule);margin:.4rem 0 .5rem}
 .live iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;background:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .two.tight{gap:.5rem}
+/* Hosting and Care on an upright phone, full width as About is (his yes, 2026-12-10); its lead's empty label takes no room */
+@media (max-width:767px){#kept .two.tight{grid-template-columns:1fr;gap:1.1em}#kept .two > div:empty{display:none}}
 .panel section{margin-top:3.3em}
 .panel .spacer{height:2.2em}
 .updated{color:var(--faint);margin-top:5.5em}
